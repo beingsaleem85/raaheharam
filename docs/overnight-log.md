@@ -19,3 +19,9 @@
 | 2026-10-24 03:06 | Phase 3.5: PWA | Created `manifest.webmanifest`, `sw.js` (caching assets & network-first with offline fallback), and `offline.html`. | Service worker lint & route | PASS |
 | 2026-10-24 03:07 | Phase 3.6: Body Files | Added body directories (`bodies/services/`, `bodies/guides/`), `ContentRepository::getBody()`, auto TOC, and `.verify` tag suppression. | PHP unit & TOC check | PASS |
 | 2026-10-24 03:08 | Phase 3: Checkpoint | Ran master `tools/run-checks.ps1`: 43 PHP files syntax passed, 42 routes verified, 16 screenshots generated, 0 failures. Tagged `phase3-done`. | Master suite exit 0 | PASS |
+| 2026-10-24 03:10 | Content Batch 1 | Authored Pillar 1 `/services/umrah-packages` (2,500+ words) and all 4 tier clusters (`economy`, `3-star`, `4-star`, `5-star-vip`). | File creation & audit | PASS |
+| 2026-10-24 03:11 | Content Batch 1 | Authored all 4 duration clusters (`7-days`, `10-days`, `15-days`, `21-days`). | File creation & audit | PASS |
+| 2026-10-24 03:12 | Content Batch 1 | Authored Pillars 2, 3, 5 (`umrah-visa-from-pakistan`, `how-to-perform-umrah`, `avoid-fake-umrah-agents-pakistan`). | File creation & audit | PASS |
+| 2026-10-24 03:13 | Content Batch 1 | Expanded FAQ repository in `site-content.json` to 21 comprehensive categorized questions. | `tools/expand-faqs.php` | PASS |
+| 2026-10-24 03:15 | Content Batch 1: Bug Fix | Resolved TOC double-escaping bug on `&` by decoding HTML entities before slug generation. | Automated regex fix | PASS |
+| 2026-10-24 03:16 | Content Batch 1: Verify | Ran master `tools/run-checks.ps1`: 45 PHP files passed, 42 routes verified, 0 console errors, 0px overflow, 0 double escapes. | Master suite exit 0 | PASS |

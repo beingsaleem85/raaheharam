@@ -192,7 +192,7 @@ class ContentRepository {
         $html = preg_replace_callback('/<h2([^>]*)>(.*?)<\/h2>/i', function ($matches) {
             $attrs = $matches[1];
             $title = $matches[2];
-            $cleanTitle = strip_tags($title);
+            $cleanTitle = html_entity_decode(strip_tags($title), ENT_QUOTES, 'UTF-8');
             $slug = preg_replace('/[^a-z0-9]+/i', '-', strtolower(trim($cleanTitle)));
             $slug = trim($slug, '-');
 
@@ -214,12 +214,12 @@ class ContentRepository {
             foreach ($matches as $m) {
                 $toc[] = [
                     'id' => $m[1],
-                    'title' => strip_tags($m[2])
+                    'title' => html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8')
                 ];
             }
         } elseif (preg_match_all('/<h2[^>]*>(.*?)<\/h2>/i', $html, $matches, PREG_SET_ORDER)) {
             foreach ($matches as $m) {
-                $cleanTitle = strip_tags($m[1]);
+                $cleanTitle = html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8');
                 $slug = trim(preg_replace('/[^a-z0-9]+/i', '-', strtolower($cleanTitle)), '-');
                 $toc[] = [
                     'id' => $slug,
