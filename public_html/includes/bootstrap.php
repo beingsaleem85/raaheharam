@@ -1,0 +1,88 @@
+<?php
+/**
+ * Marvelous Travel Services — Core Bootstrap
+ */
+
+// Define directory constants
+define('PUBLIC_ROOT', dirname(__DIR__));
+define('APP_ROOT', dirname(PUBLIC_ROOT));
+define('STORAGE_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'storage');
+define('INCLUDES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'includes');
+define('TEMPLATES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'templates');
+
+// Error reporting settings
+error_reporting(E_ALL);
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
+/**
+ * Configuration Registry
+ */
+class Config {
+    private static ?array $config = null;
+
+    public static function load(): void {
+        if (self::$config !== null) {
+            return;
+        }
+
+        $configPath = APP_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.php';
+        $examplePath = APP_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.example.php';
+
+        if (file_exists($configPath)) {
+            self::$config = require $configPath;
+        } elseif (file_exists($examplePath)) {
+            self::$config = require $examplePath;
+        } else {
+            self::$config = [];
+        }
+    }
+
+    public static function get(string $key, mixed $default = null): mixed {
+        self::load();
+        $segments = explode('.', $key);
+        $current = self::$config;
+
+        foreach ($segments as $segment) {
+            if (is_array($current) && array_key_exists($segment, $current)) {
+                $current = $current[$segment];
+            } else {
+                return $default;
+            }
+        }
+
+        return $current;
+    }
+
+    public static function all(): array {
+        self::load();
+        return self::$config ?? [];
+    }
+}
+
+// Initialize config & timezone
+Config::load();
+$timezone = Config::get('site.timezone', 'Asia/Karachi');
+date_default_timezone_set($timezone);
+
+// Secure Session Initialization
+if (session_status() === PHP_SESSION_NONE) {
+    $lifetime = (int) Config::get('security.session_lifetime', 86400);
+    session_set_cookie_params([
+        'lifetime' => $lifetime,
+        'path'     => '/',
+        'domain'   => '',
+        'secure'   => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on',
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
+    session_start();
+}
+
+// Load core modules
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'csrf.php';
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'validators.php';
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'content-repository.php';
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'supabase-client.php';
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'mailer.php';
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'router.php';

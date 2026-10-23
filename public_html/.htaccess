@@ -1,0 +1,37 @@
+# Marvelous Travel Services — Apache Configuration
+
+# 1. Basic Options & Directory Protection
+Options -Indexes
+Options +FollowSymLinks
+
+# 2. Security Headers (Baseline)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 3. Block Sensitive Files and Hidden Assets
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(json|md|sql|log|bak|env)$">
+    Require all denied
+</FilesMatch>
+
+# 4. Deny Direct Access to Internal PHP Folders
+RewriteEngine On
+
+# Block access to storage, includes, and templates
+RewriteRule ^(storage|includes|templates)/ - [F,L,NC]
+
+# 5. Front Controller Routing
+# If the requested file or directory physically exists, serve it directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Otherwise, route everything through front controller
+RewriteRule ^ index.php [L,QSA]

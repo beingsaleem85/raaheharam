@@ -1,0 +1,1570 @@
+{
+    "settings": {
+        "site_name": "Marvelous Travel Services",
+        "short_name": "MTS",
+        "tagline": "Your Trusted Umrah & Travel Partner",
+        "seo_year": "2027",
+        "logo_header": "/assets/img/logo.svg",
+        "logo_footer": "/assets/img/logo-footer.svg",
+        "favicon": "/assets/img/favicon.svg",
+        "apple_touch_icon": "/assets/img/favicon.svg",
+        "og_image": "/assets/img/hero-placeholder.svg",
+        "logo_email": "http://localhost/assets/img/logo.svg",
+        "logo_version": "1.0.0",
+        "assets_version": "1.0.0",
+        "phone": "03XX-XXXXXXX",
+        "email": "info@example.com",
+        "address": "[Office Address, Pakistan]",
+        "working_hours": "[Working Hours]",
+        "whatsapp_number": "03XXXXXXXXX",
+        "social_links": {
+            "facebook": "",
+            "instagram": "",
+            "twitter": "",
+            "youtube": ""
+        },
+        "navigation_menu": [
+            {
+                "title": "Home",
+                "url": "/"
+            },
+            {
+                "title": "Services",
+                "url": "/services"
+            },
+            {
+                "title": "Guides",
+                "url": "/guides"
+            },
+            {
+                "title": "About",
+                "url": "/about"
+            },
+            {
+                "title": "FAQs",
+                "url": "/faqs"
+            },
+            {
+                "title": "Contact",
+                "url": "/contact"
+            },
+            {
+                "title": "Lucky Draw",
+                "url": "/umrah-package-lucky-draw",
+                "highlight": true
+            }
+        ],
+        "footer_links": [
+            {
+                "title": "Umrah Packages",
+                "url": "/services/umrah-packages"
+            },
+            {
+                "title": "Visa Assistance",
+                "url": "/services/visa-assistance"
+            },
+            {
+                "title": "How to Perform Umrah",
+                "url": "/guides/how-to-perform-umrah"
+            },
+            {
+                "title": "Lucky Draw",
+                "url": "/umrah-package-lucky-draw"
+            },
+            {
+                "title": "Privacy Policy",
+                "url": "/privacy-policy"
+            },
+            {
+                "title": "Terms & Conditions",
+                "url": "/terms"
+            }
+        ],
+        "app_download_enabled": true,
+        "app_download_title": "Download our app",
+        "app_download_url": "",
+        "app_qr_image": "/assets/img/app-qr-placeholder.svg",
+        "app_play_store_url": "",
+        "app_app_store_url": "",
+        "feature_flags": {
+            "lucky_draw_enabled": true
+        },
+        "theme_color": "#061D2F",
+        "background_color": "#FFFFFF",
+        "default_og_image": "/assets/img/hero-placeholder.svg",
+        "gsc_verification": "",
+        "ga4_id": ""
+    },
+    "pages": {
+        "home": {
+            "title": "Home",
+            "h1": "Trusted Umrah & Travel Services Across Pakistan",
+            "h2_outline": [
+                "Umrah Package Lucky Draw — Special Promotion",
+                "Our Featured Travel & Pilgrimage Services",
+                "Why Choose {{site_name}}",
+                "Pilgrim Testimonials",
+                "Start Your Sacred Journey Today"
+            ],
+            "hero": {
+                "title": "Complete Umrah Solutions & Travel Services Across Pakistan",
+                "subtitle": "Affordable packages, seamless visa assistance, and personalized guidance for pilgrims and families.",
+                "cta_text": "Explore Umrah Packages",
+                "cta_url": "/services/umrah-packages"
+            },
+            "promo_banner": {
+                "enabled": true,
+                "title": "Umrah Package Lucky Draw — Enter for only Rs. 500!",
+                "text": "umrah kijiye sirf 500 rupy mein. abi apni qismat azamayen aur umrah ka moqa hasil kren",
+                "cta_text": "Enter Lucky Draw",
+                "cta_url": "/umrah-package-lucky-draw"
+            },
+            "why_choose_us": [
+                {
+                    "title": "Customized Pilgrimage Itineraries",
+                    "desc": "Package tiers arranged according to your family requirements and duration preferences."
+                },
+                {
+                    "title": "End-to-End Coordination",
+                    "desc": "Assistance spanning visa processing, flight bookings, and verified hotel reservations in Makkah & Madinah."
+                },
+                {
+                    "title": "Nationwide Coverage",
+                    "desc": "Arrangements for departures from major international airports across Pakistan."
+                }
+            ],
+            "trust_stats": [
+                {
+                    "value": "—",
+                    "label": "Pilgrims Coordinated",
+                    "note": "Real numbers to be confirmed"
+                },
+                {
+                    "value": "—",
+                    "label": "Hotels & Transport",
+                    "note": "Verified options"
+                },
+                {
+                    "value": "—",
+                    "label": "Post-Trip Reviews",
+                    "note": "Authentic feedback"
+                },
+                {
+                    "value": "—",
+                    "label": "Consultation Support",
+                    "note": "Direct assistance"
+                }
+            ],
+            "testimonials": [
+                {
+                    "name": "Pilgrim Review (Placeholder)",
+                    "text": "Authentic pilgrim reviews will be published here upon verification following service delivery.",
+                    "stars": 5
+                },
+                {
+                    "name": "Pilgrim Review (Placeholder)",
+                    "text": "Customer feedback and travel experiences will be added directly after confirmed pilgrimage returns.",
+                    "stars": 5
+                }
+            ],
+            "final_cta": {
+                "title": "Ready to Plan Your Umrah?",
+                "text": "Get in touch with our team for customized itineraries and quick visa processing.",
+                "btn_text": "Contact Us Now",
+                "btn_url": "/contact"
+            },
+            "seo": {
+                "seo_title": "Umrah Packages & Travel from Pakistan | {{short_name}}",
+                "meta_description": "Book Umrah packages, Saudi visas, air tickets, and hotels with {{site_name}}. Trusted Umrah travel agency serving pilgrims across Pakistan.",
+                "primary_keyword": "umrah travel agency Pakistan",
+                "secondary_keywords": [
+                    "{{site_name}}",
+                    "umrah packages from Pakistan",
+                    "umrah visa",
+                    "air tickets Pakistan to Jeddah",
+                    "hotel booking Makkah Madinah"
+                ],
+                "canonical_url": "/",
+                "robots": "index, follow",
+                "og_title": "Umrah Packages & Travel Services from Pakistan | {{site_name}}",
+                "og_description": "Affordable Umrah packages, visa processing, and travel services across Pakistan with {{site_name}}.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Organization"
+            }
+        },
+        "about": {
+            "title": "About Us",
+            "h1": "About {{site_name}}",
+            "h2_outline": [
+                "Our Mission & Vision",
+                "Why Pilgrims Trust Us",
+                "Our Commitment to Excellence"
+            ],
+            "intro": "Welcome to {{site_name}}, a dedicated Umrah and travel consultancy providing dependable travel solutions across Pakistan.",
+            "mission": "To make sacred pilgrimages accessible, smooth, and spiritually rewarding for every believer across Pakistan.",
+            "vision": "To become Pakistan's most trusted name in Umrah packages and bespoke travel services through ethical operations and unmatched hospitality.",
+            "team": "Our experienced travel consultants bring years of hospitality expertise, ensuring your pilgrimage is free of stress.",
+            "seo": {
+                "seo_title": "About {{site_name}} | Umrah & Travel Experts",
+                "meta_description": "Learn about {{site_name}}, a premier travel agency in Pakistan dedicated to reliable Umrah packages, transparent pricing, and pilgrim care.",
+                "primary_keyword": "about {{site_name}}",
+                "secondary_keywords": [
+                    "trusted umrah travel agency",
+                    "umrah travel company Pakistan",
+                    "our team and mission"
+                ],
+                "canonical_url": "/about",
+                "robots": "index, follow",
+                "og_title": "About {{site_name}} | Umrah & Travel Experts",
+                "og_description": "Learn about our heritage, pilgrim-first mission, and travel services at {{site_name}}.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "AboutPage"
+            }
+        },
+        "services": {
+            "title": "Our Services",
+            "h1": "Umrah & Travel Services Across Pakistan",
+            "h2_outline": [
+                "Comprehensive Travel & Umrah Solutions",
+                "Featured Service Offerings",
+                "Book Your Custom Package"
+            ],
+            "intro": "Explore our full suite of Umrah packages, visa facilitation, flight ticketing, hotel reservations, and tour itineraries.",
+            "seo": {
+                "seo_title": "Umrah & Travel Services | {{site_name}}",
+                "meta_description": "Discover Umrah and travel services by {{site_name}}: custom Umrah packages, visa processing, air ticketing, and hotels across Pakistan.",
+                "primary_keyword": "umrah and travel services Pakistan",
+                "secondary_keywords": [
+                    "umrah packages",
+                    "visa assistance",
+                    "air ticketing",
+                    "hotel booking",
+                    "tour packages"
+                ],
+                "canonical_url": "/services",
+                "robots": "index, follow",
+                "og_title": "Umrah & Travel Services | {{site_name}}",
+                "og_description": "Explore Umrah packages, visa assistance, hotel reservations, and flight bookings from Pakistan.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "CollectionPage"
+            }
+        },
+        "faqs": {
+            "title": "Frequently Asked Questions",
+            "h1": "Frequently Asked Questions About Umrah & Travel",
+            "h2_outline": [
+                "General Umrah Booking Questions",
+                "Visa & Document Inquiries",
+                "Umrah Package Lucky Draw FAQs"
+            ],
+            "intro": "Find answers to the most common questions about Umrah packages, visa requirements, booking procedures, and our promotional lucky draw.",
+            "faq_list": [
+                {
+                    "question": "What is included in an Umrah package from Pakistan?",
+                    "answer": "Standard packages include visa processing, return air tickets, hotel accommodation in Makkah and Madinah, and inter-city transport. Custom packages without flight or hotels are also available."
+                },
+                {
+                    "question": "How long does Saudi Umrah visa processing take?",
+                    "answer": "Electronic Umrah visas are typically processed within 24 to 72 hours once all required documents are submitted."
+                },
+                {
+                    "question": "How does the Umrah Package Lucky Draw work?",
+                    "answer": "Participants deposit an entry fee of Rs. 500 into our designated bank account, submit the form with their payment slip, and receive an official entry tracking code. Winners are announced publicly."
+                },
+                {
+                    "question": "How can pilgrims avoid fake Umrah operators in Pakistan?",
+                    "answer": "Always verify bank account titles match the agency's registered name, demand written package contracts, and avoid unusually cheap cash-only offers."
+                }
+            ],
+            "seo": {
+                "seo_title": "Umrah FAQs | Packages & Visa | {{short_name}}",
+                "meta_description": "Find answers to frequently asked questions about Umrah packages, visa processing times, costs, and our lucky draw by {{site_name}}.",
+                "primary_keyword": "umrah package FAQs",
+                "secondary_keywords": [
+                    "how to book umrah package",
+                    "umrah visa FAQs",
+                    "umrah cost questions",
+                    "how to avoid fake umrah agents"
+                ],
+                "canonical_url": "/faqs",
+                "robots": "index, follow",
+                "og_title": "Umrah FAQs | Packages, Visa & Booking | {{site_name}}",
+                "og_description": "Quick answers to Umrah packages, visa assistance, and lucky draw entry rules.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "FAQPage"
+            }
+        },
+        "contact": {
+            "title": "Contact Us",
+            "h1": "Contact {{site_name}} for Umrah Inquiries",
+            "h2_outline": [
+                "Send Us an Inquiry",
+                "Office Location & Contact Channels",
+                "Connect with an Umrah Consultant"
+            ],
+            "intro": "Have questions or need a personalized Umrah package quote? Reach out via the form below, direct phone call, or instant WhatsApp chat.",
+            "seo": {
+                "seo_title": "Contact {{short_name}} | Umrah Booking & Inquiries",
+                "meta_description": "Contact {{site_name}} for Umrah package bookings, visa guidance, and travel inquiries. Reach our team via phone, email, or WhatsApp.",
+                "primary_keyword": "contact {{site_name}}",
+                "secondary_keywords": [
+                    "umrah booking inquiry",
+                    "umrah consultant WhatsApp",
+                    "umrah package inquiry"
+                ],
+                "canonical_url": "/contact",
+                "robots": "index, follow",
+                "og_title": "Contact {{site_name}} | Umrah Booking & Inquiries",
+                "og_description": "Reach our travel experts for customized Umrah packages and travel assistance.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "ContactPage"
+            }
+        },
+        "lucky-draw": {
+            "title": "Umrah Package Lucky Draw",
+            "h1": "Umrah Package Lucky Draw",
+            "h2_outline": [
+                "Scheme Details & Entry Rules",
+                "How to Participate in the Lucky Draw",
+                "Account Details for Entry Fee Transfer",
+                "Participant Registration Form",
+                "Frequently Asked Questions"
+            ],
+            "description": "Umrah package lucky draw information placeholder.",
+            "scheme_details": "Scheme details yahan add ki jayen gi.",
+            "entry_fee_text": "Entry Fee: Rs. 500",
+            "bank_name": "[Bank Name]",
+            "account_title": "[Account Title / MTS]",
+            "account_number": "00000000000000",
+            "iban": "PK00XXXX0000000000000000",
+            "qr_image": "/assets/img/account-qr-placeholder.svg",
+            "payment_instruction": "Please deposit/transfer entry fee in below account and attach the deposit/transfer slip.",
+            "thank_you_message": "JazakAllah! Your Lucky Draw entry has been submitted successfully. Your entry code and confirmation will be sent to your email after receipt verification.",
+            "labels": {
+                "full_name": "Full Name",
+                "phone": "Phone Number",
+                "email": "Email Address",
+                "cnic_or_passport": "CNIC / Passport Number",
+                "mailing_address": "Mailing Address",
+                "payment_screenshot": "Payment Screenshot"
+            },
+            "seo": {
+                "seo_title": "Umrah Package Lucky Draw | {{site_name}}",
+                "meta_description": "umrah kijiye sirf 500 rupy mein. abi apni qismat azamayen aur umrah ka moqa hasil kren. Enter the official Umrah Lucky Draw by {{site_name}}.",
+                "primary_keyword": "umrah package lucky draw",
+                "secondary_keywords": [
+                    "umrah lucky draw Pakistan",
+                    "win free umrah",
+                    "umrah scheme",
+                    "umrah kijiye sirf 500 rupy mein"
+                ],
+                "canonical_url": "/umrah-package-lucky-draw",
+                "robots": "index, follow",
+                "og_title": "Umrah Package Lucky Draw | {{site_name}}",
+                "og_description": "umrah kijiye sirf 500 rupy mein. abi apni qismat azamayen aur umrah ka moqa hasil kren.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "WebPage"
+            }
+        },
+        "privacy": {
+            "title": "Privacy Policy",
+            "h1": "Privacy Policy — {{site_name}}",
+            "h2_outline": [
+                "Information We Collect",
+                "Use of Information",
+                "Data Protection & Security"
+            ],
+            "content": "At {{site_name}}, we value your trust and are committed to safeguarding personal information collected for bookings and lucky draw participation. Payment slips are used strictly for verification and are not retained indefinitely.",
+            "seo": {
+                "seo_title": "Privacy Policy | {{site_name}}",
+                "meta_description": "Read the privacy policy of {{site_name}}. Learn how we handle your personal data, inquiries, and booking details with strict confidentiality.",
+                "primary_keyword": "privacy policy {{site_name}}",
+                "secondary_keywords": [
+                    "data protection",
+                    "pilgrim privacy"
+                ],
+                "canonical_url": "/privacy-policy",
+                "robots": "noindex, follow",
+                "og_title": "Privacy Policy | {{site_name}}",
+                "og_description": "Our privacy principles and data handling standards.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "WebPage"
+            }
+        },
+        "terms": {
+            "title": "Terms and Conditions",
+            "h1": "Terms and Conditions — {{site_name}}",
+            "h2_outline": [
+                "Booking & Payment Terms",
+                "Lucky Draw Terms",
+                "Cancellations & Refunds"
+            ],
+            "content": "These Terms and Conditions govern all travel bookings, visa consultancy, and promotional schemes conducted by {{site_name}}. By participating or booking, you agree to these terms.",
+            "seo": {
+                "seo_title": "Terms and Conditions | {{site_name}}",
+                "meta_description": "Review the terms and conditions governing Umrah bookings, visa handling, and promotional lucky draw schemes with {{site_name}}.",
+                "primary_keyword": "terms and conditions {{site_name}}",
+                "secondary_keywords": [
+                    "booking terms",
+                    "travel policies"
+                ],
+                "canonical_url": "/terms",
+                "robots": "noindex, follow",
+                "og_title": "Terms and Conditions | {{site_name}}",
+                "og_description": "Terms governing travel packages and promotional campaigns.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "WebPage"
+            }
+        },
+        "guides": {
+            "title": "Umrah Guides & Educational Resources",
+            "h1": "Umrah Guides & Educational Resources",
+            "intro": "Comprehensive, authentic guidance for Pakistani pilgrims. Learn about Saudi visa regulations, costs, step-by-step rituals, and how to verify legitimate travel agencies.",
+            "seo": {
+                "seo_title": "Umrah Guides & Resources | {{short_name}}",
+                "meta_description": "Comprehensive guides for Pakistani pilgrims: visa procedures, costs, step-by-step Umrah rituals, and trust advisories.",
+                "canonical_url": "/guides",
+                "robots": "index, follow",
+                "og_title": "Umrah Guides & Resources | {{site_name}}",
+                "og_description": "Comprehensive guides for Pakistani pilgrims: visa procedures, costs, step-by-step Umrah rituals, and trust advisories.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "CollectionPage"
+            }
+        }
+    },
+    "services": {
+        "umrah-packages": {
+            "title": "Umrah Packages from Pakistan {{seo_year}}",
+            "slug": "umrah-packages",
+            "type": "pillar",
+            "parent": null,
+            "short_description": "Comprehensive economy, 3-star, 4-star, and 5-star VIP Umrah packages with flights and selected hotel options.",
+            "full_description": "Content yahan likha jayega. This pillar page presents all Umrah package tiers, duration options, and custom family packages across Pakistan.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [
+                "/assets/img/hero-placeholder.svg"
+            ],
+            "features": [
+                "Scheduled flights from Pakistan",
+                "Makkah & Madinah hotel accommodation",
+                "Complete visa processing & ground assistance",
+                "Private and shared ground transport options"
+            ],
+            "cta": {
+                "text": "Inquire for Umrah Packages",
+                "url": "/contact"
+            },
+            "related": [
+                "economy-umrah-packages",
+                "3-star-umrah-packages",
+                "4-star-umrah-packages",
+                "5-star-vip-umrah-packages",
+                "7-days-umrah-package",
+                "10-days-umrah-package",
+                "15-days-umrah-package",
+                "21-days-umrah-package",
+                "ramadan-umrah-packages",
+                "family-umrah-packages"
+            ],
+            "faqs": [
+                {
+                    "question": "What is the average cost of an Umrah package from Pakistan in {{seo_year}}?",
+                    "answer": "Prices vary depending on hotel tier and season, typically starting from Rs. 180,000 for economy options."
+                }
+            ],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Packages from Pakistan {{seo_year}} | {{short_name}}",
+                "meta_description": "Find the best Umrah packages from Pakistan for {{seo_year}}. Choose from economy, 3, 4, and 5-star packages with flights, hotels, and visa assistance.",
+                "primary_keyword": "umrah packages from Pakistan {{seo_year}}",
+                "secondary_keywords": [
+                    "umrah package price",
+                    "cheap umrah packages",
+                    "economy umrah packages",
+                    "family umrah packages",
+                    "sasta umrah package"
+                ],
+                "canonical_url": "/services/umrah-packages",
+                "robots": "index, follow",
+                "og_title": "Umrah Packages from Pakistan {{seo_year}} | {{site_name}}",
+                "og_description": "Best Umrah packages from Pakistan: economy to VIP 5-star packages with full transport and visa assistance.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "economy-umrah-packages": {
+            "title": "Economy Umrah Packages from Pakistan",
+            "slug": "economy-umrah-packages",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Budget-friendly Umrah packages tailored for individuals and families seeking affordable pilgrimage without compromise.",
+            "full_description": "Content yahan likha jayega. Economy packages focus on affordable hotel bookings, shared transport, and competitive visa fees.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Affordable hotels with shuttle service",
+                "Reliable group transport",
+                "Fast visa endorsement"
+            ],
+            "cta": {
+                "text": "Book Economy Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "3-star-umrah-packages",
+                "15-days-umrah-package"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Economy Umrah Packages from Pakistan | {{short_name}}",
+                "meta_description": "Affordable and cheap economy Umrah packages from Pakistan. Budget hotel options, complete visa support, and group transport.",
+                "primary_keyword": "economy umrah packages from Pakistan",
+                "secondary_keywords": [
+                    "cheap umrah package",
+                    "budget umrah",
+                    "sasta umrah package",
+                    "economy umrah without flight"
+                ],
+                "canonical_url": "/services/economy-umrah-packages",
+                "robots": "index, follow",
+                "og_title": "Economy Umrah Packages from Pakistan | {{site_name}}",
+                "og_description": "Save on your sacred journey with our budget-friendly economy Umrah packages.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "3-star-umrah-packages": {
+            "title": "3 Star Umrah Packages Pakistan",
+            "slug": "3-star-umrah-packages",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Comfortable 3-star hotel accommodations within walking distance or brief shuttle access to Haram.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Quality 3-star hotels",
+                "Dedicated ground transfers",
+                "Full visa support"
+            ],
+            "cta": {
+                "text": "Book 3 Star Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "economy-umrah-packages",
+                "4-star-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "3 Star Umrah Packages Pakistan | {{site_name}}",
+                "meta_description": "Book comfortable 3 star Umrah packages from Pakistan with clean hotels, reliable transport, and visa processing.",
+                "primary_keyword": "3 star umrah packages Pakistan",
+                "secondary_keywords": [
+                    "3 star umrah package price",
+                    "umrah with 3 star hotels",
+                    "family umrah comfort"
+                ],
+                "canonical_url": "/services/3-star-umrah-packages",
+                "robots": "index, follow",
+                "og_title": "3 Star Umrah Packages Pakistan | {{site_name}}",
+                "og_description": "Comfort and convenience at balanced prices with 3-star Umrah packages.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "4-star-umrah-packages": {
+            "title": "4 Star Umrah Packages Pakistan",
+            "slug": "4-star-umrah-packages",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Premium 4-star hotels in Makkah and Madinah with superior amenities and proximity to holy sites.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Hotels near Haram",
+                "Breakfast included options",
+                "AC transport"
+            ],
+            "cta": {
+                "text": "Book 4 Star Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "3-star-umrah-packages",
+                "5-star-vip-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "4 Star Umrah Packages Pakistan | {{site_name}}",
+                "meta_description": "Premium 4 star Umrah packages from Pakistan. Enjoy top-tier hospitality close to the Haram in Makkah and Madinah.",
+                "primary_keyword": "4 star umrah packages Pakistan",
+                "secondary_keywords": [
+                    "4 star umrah package price",
+                    "hotels near Haram",
+                    "deluxe umrah package"
+                ],
+                "canonical_url": "/services/4-star-umrah-packages",
+                "robots": "index, follow",
+                "og_title": "4 Star Umrah Packages Pakistan | {{site_name}}",
+                "og_description": "Superior comfort with 4-star Umrah packages from Pakistan.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "5-star-vip-umrah-packages": {
+            "title": "5 Star VIP Umrah Packages from Pakistan",
+            "slug": "5-star-vip-umrah-packages",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Luxury 5-star clock tower hotels, front-row Haram views, private GMC transfers, and concierge assistance.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Front-facing Haram views",
+                "Private VIP transfers",
+                "Dedicated tour manager"
+            ],
+            "cta": {
+                "text": "Inquire for VIP Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "4-star-umrah-packages",
+                "family-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "5 Star Umrah Packages from Pakistan | {{short_name}}",
+                "meta_description": "Exclusive 5 star VIP Umrah packages from Pakistan. Clock tower hotels, private transfers, and luxury pilgrimage services.",
+                "primary_keyword": "5 star umrah packages from Pakistan",
+                "secondary_keywords": [
+                    "VIP umrah packages",
+                    "luxury umrah package",
+                    "5 star hotels Makkah",
+                    "private transport umrah"
+                ],
+                "canonical_url": "/services/5-star-vip-umrah-packages",
+                "robots": "index, follow",
+                "og_title": "5 Star Umrah Packages from Pakistan | {{site_name}}",
+                "og_description": "Experience holy journey in unmatched luxury with 5-star VIP Umrah packages.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "7-days-umrah-package": {
+            "title": "7 Days Umrah Package from Pakistan",
+            "slug": "7-days-umrah-package",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Short and focused 7-day Umrah packages designed for busy working professionals and quick getaways.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Quick weekend turnaround",
+                "Direct flight options",
+                "Efficient itinerary"
+            ],
+            "cta": {
+                "text": "Book 7 Days Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "10-days-umrah-package",
+                "15-days-umrah-package"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "7 Days Umrah Package from Pakistan | {{short_name}}",
+                "meta_description": "Looking for a short pilgrimage? Book customized 7 days Umrah package from Pakistan with flights, hotels, and express visa.",
+                "primary_keyword": "7 days umrah package from Pakistan",
+                "secondary_keywords": [
+                    "short umrah package",
+                    "7 day umrah price",
+                    "express umrah trip"
+                ],
+                "canonical_url": "/services/7-days-umrah-package",
+                "robots": "index, follow",
+                "og_title": "7 Days Umrah Package from Pakistan | {{site_name}}",
+                "og_description": "Ideal 7-day express Umrah packages for pilgrims short on time.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "10-days-umrah-package": {
+            "title": "10 Days Umrah Package from Pakistan",
+            "slug": "10-days-umrah-package",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "A well-balanced 10-day itinerary splitting meaningful prayer time between Makkah and Madinah.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "5 nights Makkah, 5 nights Madinah",
+                "Ziyarat excursions",
+                "Full airport support"
+            ],
+            "cta": {
+                "text": "Book 10 Days Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "7-days-umrah-package",
+                "15-days-umrah-package"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "10 Days Umrah Package from Pakistan | {{short_name}}",
+                "meta_description": "Book a balanced 10 days Umrah package from Pakistan. Includes flights, comfortable hotel stays in Makkah & Madinah, and local Ziyarat.",
+                "primary_keyword": "10 days umrah package from Pakistan",
+                "secondary_keywords": [
+                    "10 day umrah price",
+                    "10 days umrah itinerary",
+                    "umrah 10 days plan"
+                ],
+                "canonical_url": "/services/10-days-umrah-package",
+                "robots": "index, follow",
+                "og_title": "10 Days Umrah Package from Pakistan | {{site_name}}",
+                "og_description": "The perfect 10-day Umrah plan with Makkah and Madinah stays.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "15-days-umrah-package": {
+            "title": "15 Days Umrah Package from Pakistan",
+            "slug": "15-days-umrah-package",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "The most popular duration for Pakistani pilgrims, allowing deep spiritual reflection and comprehensive Ziyarat.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "8 nights Makkah, 7 nights Madinah",
+                "Guided Ziyarat tours",
+                "Group and private options"
+            ],
+            "cta": {
+                "text": "Book 15 Days Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "10-days-umrah-package",
+                "21-days-umrah-package"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "15 Days Umrah Package from Pakistan | {{short_name}}",
+                "meta_description": "Popular 15 days Umrah package from Pakistan. Complete 2-week itinerary with hotels, return flights, visa, and holy site tours.",
+                "primary_keyword": "15 days umrah package from Pakistan",
+                "secondary_keywords": [
+                    "14 days umrah package",
+                    "15 day umrah price",
+                    "2 weeks umrah package"
+                ],
+                "canonical_url": "/services/15-days-umrah-package",
+                "robots": "index, follow",
+                "og_title": "15 Days Umrah Package from Pakistan | {{site_name}}",
+                "og_description": "Our most popular 15-day Umrah package for families and individuals.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "21-days-umrah-package": {
+            "title": "21 Days Umrah Package from Pakistan",
+            "slug": "21-days-umrah-package",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Extended 3-week Umrah packages for worshippers desiring prolonged spiritual devotion in the two Holy Mosques.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Extended stay in Madinah & Makkah",
+                "Relaxed pacing",
+                "Comprehensive Ziyarat"
+            ],
+            "cta": {
+                "text": "Book 21 Days Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "15-days-umrah-package",
+                "ramadan-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "21 Days Umrah Package from Pakistan | {{short_name}}",
+                "meta_description": "Comprehensive 21 days Umrah package from Pakistan. Extended stays in Makkah and Madinah with hotels, visa, and transfers.",
+                "primary_keyword": "21 days umrah package from Pakistan",
+                "secondary_keywords": [
+                    "21 day umrah price",
+                    "long stay umrah",
+                    "3 weeks umrah package"
+                ],
+                "canonical_url": "/services/21-days-umrah-package",
+                "robots": "index, follow",
+                "og_title": "21 Days Umrah Package from Pakistan | {{site_name}}",
+                "og_description": "Extended 3-week Umrah experience in the Holy Cities.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "ramadan-umrah-packages": {
+            "title": "Ramadan Umrah Packages from Pakistan",
+            "slug": "ramadan-umrah-packages",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Special packages for early Ramadan, full month, and the blessed Last 10 Days including Laylatul Qadr.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Last 10 days Laylatul Qadr bookings",
+                "Iftar & Suhoor assistance",
+                "Reserved hotel blocks"
+            ],
+            "cta": {
+                "text": "Reserve Ramadan Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "5-star-vip-umrah-packages",
+                "family-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Ramadan Umrah Packages from Pakistan | {{short_name}}",
+                "meta_description": "Perform Umrah in the holy month with our Ramadan Umrah packages from Pakistan. Special packages for full month and last 10 days.",
+                "primary_keyword": "Ramadan umrah packages from Pakistan",
+                "secondary_keywords": [
+                    "last 10 days Ramadan umrah",
+                    "Ramadan umrah price",
+                    "Ramzan umrah package"
+                ],
+                "canonical_url": "/services/ramadan-umrah-packages",
+                "robots": "index, follow",
+                "og_title": "Ramadan Umrah Packages from Pakistan | {{site_name}}",
+                "og_description": "Earn the rewards of Ramadan in the Haram with our specialized packages.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "family-umrah-packages": {
+            "title": "Family Umrah Packages from Pakistan",
+            "slug": "family-umrah-packages",
+            "type": "cluster",
+            "parent": "umrah-packages",
+            "short_description": "Specially curated packages with quad and quint rooms, child-friendly amenities, and senior pilgrim support.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Family room options",
+                "Wheelchair & elder support",
+                "Private vehicle transfers"
+            ],
+            "cta": {
+                "text": "Plan Family Umrah",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "3-star-umrah-packages",
+                "4-star-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Family Umrah Packages from Pakistan | {{short_name}}",
+                "meta_description": "Family-oriented Umrah packages from Pakistan with connected rooms, private transport, and special care for elderly and children.",
+                "primary_keyword": "family umrah packages from Pakistan",
+                "secondary_keywords": [
+                    "group umrah package",
+                    "umrah with kids",
+                    "umrah for parents"
+                ],
+                "canonical_url": "/services/family-umrah-packages",
+                "robots": "index, follow",
+                "og_title": "Family Umrah Packages from Pakistan | {{site_name}}",
+                "og_description": "Peace of mind for your whole family on holy pilgrimage.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "visa-assistance": {
+            "title": "Umrah Visa Assistance Pakistan",
+            "slug": "visa-assistance",
+            "type": "standard",
+            "parent": null,
+            "short_description": "Fast and reliable Saudi tourist and electronic Umrah visa processing for Pakistani passport holders.",
+            "full_description": "Content yahan likha jayega. Quick turnaround, document verification, and official platform submission.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Electronic visa processing",
+                "Document pre-check",
+                "Fast turnaround"
+            ],
+            "cta": {
+                "text": "Apply for Visa",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "air-ticketing",
+                "hotel-booking"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Visa Assistance Pakistan | {{site_name}}",
+                "meta_description": "Hassle-free Umrah visa assistance from Pakistan. Fast processing, transparent fees, and full documentation support with {{site_name}}.",
+                "primary_keyword": "umrah visa assistance Pakistan",
+                "secondary_keywords": [
+                    "saudi visa from Pakistan",
+                    "visit visa Saudi Arabia",
+                    "umrah visa price",
+                    "umrah visa service"
+                ],
+                "canonical_url": "/services/visa-assistance",
+                "robots": "index, follow",
+                "og_title": "Umrah Visa Assistance Pakistan | {{site_name}}",
+                "og_description": "Swift Saudi Umrah and tourist visa processing from Pakistan.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "air-ticketing": {
+            "title": "Air Ticketing Services — Pakistan to Jeddah & Madinah",
+            "slug": "air-ticketing",
+            "type": "standard",
+            "parent": null,
+            "short_description": "Direct and connecting flight reservations on PIA, Saudia, and international airlines at competitive rates.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Scheduled flights to Jeddah/Madinah",
+                "Group ticket discounts",
+                "Flexible baggage allowances"
+            ],
+            "cta": {
+                "text": "Inquire Air Tickets",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "visa-assistance",
+                "hotel-booking"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Air Tickets Pakistan to Jeddah | {{site_name}}",
+                "meta_description": "Book cheap flights from Pakistan to Jeddah and Madinah for Umrah. PIA, Saudia, and codeshare direct flight deals with {{site_name}}.",
+                "primary_keyword": "air tickets Pakistan to Jeddah",
+                "secondary_keywords": [
+                    "PIA flights Jeddah Madinah",
+                    "umrah flights",
+                    "cheap flight tickets Pakistan",
+                    "Saudia flights"
+                ],
+                "canonical_url": "/services/air-ticketing",
+                "robots": "index, follow",
+                "og_title": "Air Tickets Pakistan to Jeddah | {{site_name}}",
+                "og_description": "Convenient flight ticketing from major Pakistan airports to Jeddah and Madinah.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "hotel-booking": {
+            "title": "Makkah & Madinah Hotels Booking",
+            "slug": "hotel-booking",
+            "type": "standard",
+            "parent": null,
+            "short_description": "Guaranteed hotel reservations from economy shuttles to 5-star Haram courtyard properties.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Haram view room options",
+                "Complimentary shuttle hotels",
+                "Family quad suites"
+            ],
+            "cta": {
+                "text": "Book Hotels",
+                "url": "/contact"
+            },
+            "related": [
+                "umrah-packages",
+                "5-star-vip-umrah-packages",
+                "economy-umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Makkah Hotels Booking | {{site_name}}",
+                "meta_description": "Book verified Makkah and Madinah hotels near Haram. Best rates for economy, 3-star, and luxury 5-star properties across Pakistan.",
+                "primary_keyword": "Makkah hotels booking",
+                "secondary_keywords": [
+                    "Madinah hotels near Masjid Nabawi",
+                    "hotels near Haram",
+                    "Makkah hotel packages"
+                ],
+                "canonical_url": "/services/hotel-booking",
+                "robots": "index, follow",
+                "og_title": "Makkah Hotels Booking | {{site_name}}",
+                "og_description": "Secure verified accommodations in Makkah and Madinah for your pilgrimage.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        },
+        "tour-packages": {
+            "title": "Tour Packages from Pakistan",
+            "slug": "tour-packages",
+            "type": "standard",
+            "parent": null,
+            "short_description": "Customized family and group holiday packages within Pakistan's scenic north and international destinations.",
+            "full_description": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "gallery": [],
+            "features": [
+                "Northern areas tours",
+                "International holiday deals",
+                "Complete itinerary handling"
+            ],
+            "cta": {
+                "text": "Explore Tours",
+                "url": "/contact"
+            },
+            "related": [
+                "air-ticketing",
+                "hotel-booking",
+                "visa-assistance"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Tour Packages from Pakistan | {{site_name}}",
+                "meta_description": "Explore domestic and international holiday tour packages from Pakistan with {{site_name}}. Customized itineraries and family tours.",
+                "primary_keyword": "tour packages from Pakistan",
+                "secondary_keywords": [
+                    "northern areas tour packages Pakistan",
+                    "international tour packages",
+                    "holiday packages"
+                ],
+                "canonical_url": "/services/tour-packages",
+                "robots": "index, follow",
+                "og_title": "Tour Packages from Pakistan | {{site_name}}",
+                "og_description": "Memorable domestic and international holiday tour packages.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Service"
+            }
+        }
+    },
+    "guides": {
+        "umrah-visa-from-pakistan": {
+            "title": "Umrah Visa from Pakistan — Complete Guidelines",
+            "slug": "umrah-visa-from-pakistan",
+            "type": "pillar",
+            "parent": null,
+            "excerpt": "A definitive guide to obtaining an Umrah visa from Pakistan: requirements, fees, processing timelines, and medical guidelines.",
+            "body": "Content yahan likha jayega. This pillar page covers comprehensive documentation, biometric steps, and online visa processing for Pakistani citizens.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-visa-documents-required",
+                "umrah-visa-fee-pakistan",
+                "umrah-vaccination-requirements"
+            ],
+            "faqs": [
+                {
+                    "question": "Can Pakistani citizens apply for an Umrah visa directly online?",
+                    "answer": "Electronic Umrah visas must generally be processed through Saudi-approved operators or designated portals."
+                }
+            ],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Visa from Pakistan | {{site_name}}",
+                "meta_description": "Complete guide on how to get an Umrah visa from Pakistan: requirements, fees, processing time, vaccination, and step-by-step application instructions.",
+                "primary_keyword": "umrah visa from Pakistan",
+                "secondary_keywords": [
+                    "umrah visa requirements Pakistan",
+                    "umrah visa fee",
+                    "processing time",
+                    "documents",
+                    "vaccination",
+                    "umrah visa kaise lagwayen"
+                ],
+                "canonical_url": "/guides/umrah-visa-from-pakistan",
+                "robots": "index, follow",
+                "og_title": "Umrah Visa from Pakistan | {{site_name}}",
+                "og_description": "Everything you need to know about applying for an Umrah visa from Pakistan.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-visa-documents-required": {
+            "title": "Umrah Visa Documents Required for Pakistani Pilgrims",
+            "slug": "umrah-visa-documents-required",
+            "type": "cluster",
+            "parent": "umrah-visa-from-pakistan",
+            "excerpt": "Essential documentation checklist for smooth Saudi Umrah visa issuance.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-visa-from-pakistan",
+                "umrah-visa-fee-pakistan"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Visa Documents Required | {{site_name}}",
+                "meta_description": "Check the mandatory documents required for Umrah visa from Pakistan: passport validity, CNIC copies, photos, and polio vaccination cards.",
+                "primary_keyword": "umrah visa documents required",
+                "secondary_keywords": [
+                    "passport validity",
+                    "photo requirements",
+                    "approved operator documents"
+                ],
+                "canonical_url": "/guides/umrah-visa-documents-required",
+                "robots": "index, follow",
+                "og_title": "Umrah Visa Documents Required | {{site_name}}",
+                "og_description": "Official document checklist for Pakistani Umrah applicants.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-visa-fee-pakistan": {
+            "title": "Umrah Visa Fee Pakistan — Cost Breakdown",
+            "slug": "umrah-visa-fee-pakistan",
+            "type": "cluster",
+            "parent": "umrah-visa-from-pakistan",
+            "excerpt": "Clear explanation of Saudi government visa fees, mandatory insurance, and operator charges.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-visa-from-pakistan",
+                "umrah-cost-from-pakistan"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Visa Fee Pakistan | {{site_name}}",
+                "meta_description": "Understand the exact Umrah visa fee in Pakistan: official Saudi visa costs, medical insurance, and service charges.",
+                "primary_keyword": "umrah visa fee Pakistan",
+                "secondary_keywords": [
+                    "umrah visa price",
+                    "operator service charges",
+                    "saudi visa cost"
+                ],
+                "canonical_url": "/guides/umrah-visa-fee-pakistan",
+                "robots": "index, follow",
+                "og_title": "Umrah Visa Fee Pakistan | {{site_name}}",
+                "og_description": "Transparent breakdown of Saudi Umrah visa fees for Pakistani pilgrims.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-vaccination-requirements": {
+            "title": "Umrah Vaccination Requirements Pakistan",
+            "slug": "umrah-vaccination-requirements",
+            "type": "cluster",
+            "parent": "umrah-visa-from-pakistan",
+            "excerpt": "Mandatory health guidelines, meningitis ACWY vaccination, and polio certificate instructions.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-visa-from-pakistan",
+                "umrah-visa-documents-required"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Vaccination Requirements | {{short_name}}",
+                "meta_description": "Stay updated on mandatory Umrah vaccination requirements from Pakistan: meningitis vaccine, polio certificate, and medical guidelines.",
+                "primary_keyword": "umrah vaccination requirements Pakistan",
+                "secondary_keywords": [
+                    "meningococcal vaccine umrah",
+                    "polio certificate umrah",
+                    "saudi health requirements"
+                ],
+                "canonical_url": "/guides/umrah-vaccination-requirements",
+                "robots": "index, follow",
+                "og_title": "Umrah Vaccination Requirements Pakistan | {{site_name}}",
+                "og_description": "Essential vaccination instructions for Umrah travelers departing from Pakistan.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "how-to-perform-umrah": {
+            "title": "How to Perform Umrah Step by Step",
+            "slug": "how-to-perform-umrah",
+            "type": "pillar",
+            "parent": null,
+            "excerpt": "A complete, spiritually authentic guide detailing the four core pillars of Umrah: Ihram, Tawaf, Sai, and Halq/Taqsir.",
+            "body": "Content yahan likha jayega. Step-by-step procedural guide with authentic references, supplications, and common errors to avoid.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-ka-tareeqa",
+                "umrah-for-women",
+                "ihram-rules",
+                "hajj-vs-umrah"
+            ],
+            "faqs": [
+                {
+                    "question": "What are the four essential pillars of Umrah?",
+                    "answer": "The four pillars are entering into Ihram at the Miqat, performing Tawaf around the Kabah, performing Sai between Safa and Marwah, and cutting/shaving hair (Halq or Taqsir)."
+                }
+            ],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "How to Perform Umrah Step by Step | {{short_name}}",
+                "meta_description": "Learn how to perform Umrah step by step. Complete guide covering Ihram, Tawaf, Sai, and Halq/Taqsir with authentic supplications and tips.",
+                "primary_keyword": "how to perform umrah step by step",
+                "secondary_keywords": [
+                    "umrah steps",
+                    "umrah ke arkan",
+                    "ihram",
+                    "tawaf",
+                    "sai",
+                    "halq/taqsir",
+                    "umrah ka tareeqa"
+                ],
+                "canonical_url": "/guides/how-to-perform-umrah",
+                "robots": "index, follow",
+                "og_title": "How to Perform Umrah Step by Step | {{site_name}}",
+                "og_description": "Master each step of the sacred Umrah pilgrimage with authentic guidance.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-ka-tareeqa": {
+            "title": "Umrah Ka Tareeqa — Asaan Rahnumai (Roman Urdu)",
+            "slug": "umrah-ka-tareeqa",
+            "type": "cluster",
+            "parent": "how-to-perform-umrah",
+            "excerpt": "Umrah ada karne ka mukammal tareeqa, arkan, niyat aur zaroori masail Roman Urdu mein.",
+            "body": "Content yahan likha jayega. Ihram bandhne se lekar halq ya taqsir tak mukammal tafseelat.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "how-to-perform-umrah",
+                "ihram-rules"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Ka Tareeqa | Asaan Rahnumai | {{short_name}}",
+                "meta_description": "Umrah ka tareeqa step by step seekhein. Ihram ki niyat, tawaf ke 7 chakkar, sai aur baal katwane ka shari tareeqa Roman Urdu mein.",
+                "primary_keyword": "umrah ka tareeqa",
+                "secondary_keywords": [
+                    "umrah kaise karein",
+                    "umrah ki niyyat aur dua",
+                    "umrah ke arkan"
+                ],
+                "canonical_url": "/guides/umrah-ka-tareeqa",
+                "robots": "index, follow",
+                "og_title": "Umrah Ka Tareeqa | Asaan Rahnumai | {{site_name}}",
+                "og_description": "Step by step Umrah guide in Roman Urdu for easy understanding.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-for-women": {
+            "title": "Umrah for Women — Special Guidelines & Rules",
+            "slug": "umrah-for-women",
+            "type": "cluster",
+            "parent": "how-to-perform-umrah",
+            "excerpt": "Practical tips, clothing rules, mahram regulations, and prayer etiquette for female pilgrims.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "how-to-perform-umrah",
+                "ihram-rules"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah for Women | Rules & Guidelines | {{short_name}}",
+                "meta_description": "Comprehensive guide for women performing Umrah: clothing and Ihram rules, mahram updates, health tips, and worship in the Haram.",
+                "primary_keyword": "umrah for women",
+                "secondary_keywords": [
+                    "umrah steps for ladies",
+                    "mahram requirements",
+                    "practical tips for women umrah"
+                ],
+                "canonical_url": "/guides/umrah-for-women",
+                "robots": "index, follow",
+                "og_title": "Umrah for Women | Guidelines & Rules | {{site_name}}",
+                "og_description": "Essential guidance and practical etiquette for women performing Umrah.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "ihram-rules": {
+            "title": "Ihram Rules for Umrah — Do's and Don'ts",
+            "slug": "ihram-rules",
+            "type": "cluster",
+            "parent": "how-to-perform-umrah",
+            "excerpt": "Detailed instructions on wearing the Ihram, intentions at the Miqat, and prohibited acts while in the state of consecration.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "how-to-perform-umrah",
+                "umrah-ka-tareeqa"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Ihram Rules for Umrah | Do's & Don'ts | {{short_name}}",
+                "meta_description": "Learn the essential Ihram rules for Umrah: what to wear, Miqat boundaries, prohibited actions, and expiations (dam) for mistakes.",
+                "primary_keyword": "ihram rules for umrah",
+                "secondary_keywords": [
+                    "miqat",
+                    "what to wear in ihram",
+                    "ihram prohibitions"
+                ],
+                "canonical_url": "/guides/ihram-rules",
+                "robots": "index, follow",
+                "og_title": "Ihram Rules for Umrah | Do's and Don'ts | {{site_name}}",
+                "og_description": "Know the rules of Ihram to keep your pilgrimage valid and rewarding.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "hajj-vs-umrah": {
+            "title": "Difference Between Hajj and Umrah — Informational Guide",
+            "slug": "hajj-vs-umrah",
+            "type": "cluster",
+            "parent": "how-to-perform-umrah",
+            "excerpt": "An objective overview of religious distinctions, obligations, timing, and rituals between Hajj and Umrah.",
+            "body": "Content yahan likha jayega. Informational comparison only — note that Marvelous Travel Services operates exclusively for Umrah packages.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "how-to-perform-umrah",
+                "umrah-cost-from-pakistan"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Difference Between Hajj and Umrah | {{short_name}}",
+                "meta_description": "Learn the key differences between Hajj and Umrah: obligations, timings, rituals, and spiritual significance explained clearly.",
+                "primary_keyword": "difference between hajj and umrah",
+                "secondary_keywords": [
+                    "hajj vs umrah",
+                    "obligations",
+                    "timing differences"
+                ],
+                "canonical_url": "/guides/hajj-vs-umrah",
+                "robots": "index, follow",
+                "og_title": "Difference Between Hajj and Umrah | {{site_name}}",
+                "og_description": "Compare obligations, rituals, and timings between Hajj and Umrah.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-cost-from-pakistan": {
+            "title": "Umrah Cost from Pakistan {{seo_year}} — Complete Budget Guide",
+            "slug": "umrah-cost-from-pakistan",
+            "type": "pillar",
+            "parent": null,
+            "excerpt": "A realistic estimation of total expenses for Pakistani pilgrims: ticket prices, hotels, food, transportation, and emergency buffers.",
+            "body": "Content yahan likha jayega. This pillar guides pilgrims on planning budgets, understanding hidden charges, and selecting cost-effective travel seasons.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "best-time-to-perform-umrah",
+                "what-is-included-in-umrah-package",
+                "umrah-packing-checklist"
+            ],
+            "faqs": [
+                {
+                    "question": "What is the minimum budget required for Umrah from Pakistan?",
+                    "answer": "Budget economy packages typically start around Rs. 180,000 to Rs. 230,000 depending on airline tariffs and currency rates."
+                }
+            ],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Cost from Pakistan {{seo_year}} | {{short_name}}",
+                "meta_description": "How much does Umrah cost from Pakistan in {{seo_year}}? Detailed breakdown of airfare, hotel rates, visa fees, food, and transport budget.",
+                "primary_keyword": "umrah cost from Pakistan",
+                "secondary_keywords": [
+                    "umrah package price {{seo_year}}",
+                    "umrah budget guide",
+                    "what is included in umrah package",
+                    "umrah price by departure"
+                ],
+                "canonical_url": "/guides/umrah-cost-from-pakistan",
+                "robots": "index, follow",
+                "og_title": "Umrah Cost from Pakistan {{seo_year}} | Budget Guide | {{site_name}}",
+                "og_description": "Accurate, transparent cost estimation for Pakistani Umrah travelers.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "best-time-to-perform-umrah": {
+            "title": "Best Time to Perform Umrah — Weather and Pricing Comparison",
+            "slug": "best-time-to-perform-umrah",
+            "type": "cluster",
+            "parent": "umrah-cost-from-pakistan",
+            "excerpt": "Analyze weather patterns, crowd levels, and price fluctuations across seasons to choose the ideal travel month.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-cost-from-pakistan",
+                "what-is-included-in-umrah-package"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Best Time to Perform Umrah | {{short_name}}",
+                "meta_description": "Discover the best time to perform Umrah from Pakistan. Compare prices, weather in Makkah, crowd density, and off-season deals.",
+                "primary_keyword": "best time to perform umrah",
+                "secondary_keywords": [
+                    "Ramadan vs off-season price",
+                    "cheapest month for umrah",
+                    "weather in Makkah"
+                ],
+                "canonical_url": "/guides/best-time-to-perform-umrah",
+                "robots": "index, follow",
+                "og_title": "Best Time to Perform Umrah | {{site_name}}",
+                "og_description": "Find the perfect balance of pleasant weather and affordable prices for Umrah.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "what-is-included-in-umrah-package": {
+            "title": "What is Included in an Umrah Package?",
+            "slug": "what-is-included-in-umrah-package",
+            "type": "cluster",
+            "parent": "umrah-cost-from-pakistan",
+            "excerpt": "Examine package inclusions: flights, hotel distances, visa processing, ziyarat, and ground transfers.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-cost-from-pakistan",
+                "umrah-packages"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "What is Included in Umrah Packages? | {{short_name}}",
+                "meta_description": "Know what to expect before booking. Complete checklist of what is typically included (and excluded) in Pakistani Umrah packages.",
+                "primary_keyword": "what is included in umrah package",
+                "secondary_keywords": [
+                    "flight visa hotel transport",
+                    "ziyarat tour inclusions",
+                    "package terms"
+                ],
+                "canonical_url": "/guides/what-is-included-in-umrah-package",
+                "robots": "index, follow",
+                "og_title": "What is Included in an Umrah Package? | {{site_name}}",
+                "og_description": "Avoid surprises with our clear breakdown of standard package inclusions.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "umrah-packing-checklist": {
+            "title": "Umrah Packing Checklist for Men and Women",
+            "slug": "umrah-packing-checklist",
+            "type": "cluster",
+            "parent": "umrah-cost-from-pakistan",
+            "excerpt": "Complete luggage guide covering Ihram towels, unscented toiletries, medicines, travel documents, and shoes.",
+            "body": "Content yahan likha jayega.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-cost-from-pakistan",
+                "ihram-rules"
+            ],
+            "faqs": [],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Umrah Packing Checklist | Men & Women | {{short_name}}",
+                "meta_description": "Downloadable Umrah packing checklist for Pakistani pilgrims. Essential clothes, toiletries, footwear, medicines, and travel documents.",
+                "primary_keyword": "umrah packing checklist",
+                "secondary_keywords": [
+                    "what to take for umrah",
+                    "ladies checklist umrah",
+                    "men ihram essentials"
+                ],
+                "canonical_url": "/guides/umrah-packing-checklist",
+                "robots": "index, follow",
+                "og_title": "Umrah Packing Checklist | {{site_name}}",
+                "og_description": "Never forget an essential with our complete Umrah packing checklist.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        },
+        "avoid-fake-umrah-agents-pakistan": {
+            "title": "How to Avoid Fake Umrah Agents in Pakistan — Trust & Scam Guide",
+            "slug": "avoid-fake-umrah-agents-pakistan",
+            "type": "pillar",
+            "parent": null,
+            "excerpt": "Protect yourself from deceptive travel agents. Red flags, bank verification tips, and how to identify legitimate operators.",
+            "body": "Content yahan likha jayega. Crucial consumer advisory for pilgrims across Pakistan.",
+            "hero_image": "/assets/img/hero-placeholder.svg",
+            "author": "MTS Editorial Team",
+            "related": [
+                "umrah-cost-from-pakistan",
+                "umrah-visa-from-pakistan"
+            ],
+            "faqs": [
+                {
+                    "question": "What is the biggest red flag of a fraudulent Umrah agent?",
+                    "answer": "Demanding cash payments into private individual accounts rather than official company bank accounts, or offering prices far below real airline ticket costs."
+                }
+            ],
+            "last_updated": "2026-10-23",
+            "seo": {
+                "seo_title": "Avoid Fake Umrah Agents in Pakistan | {{short_name}}",
+                "meta_description": "Don't fall victim to Umrah scams. Learn how to verify authentic operators in Pakistan, spot fake travel agents, and protect your hard-earned money.",
+                "primary_keyword": "fake umrah agents Pakistan",
+                "secondary_keywords": [
+                    "umrah scams Pakistan how to avoid",
+                    "verify licensed umrah operator",
+                    "red flags umrah package"
+                ],
+                "canonical_url": "/guides/avoid-fake-umrah-agents-pakistan",
+                "robots": "index, follow",
+                "og_title": "How to Avoid Fake Umrah Agents in Pakistan | {{site_name}}",
+                "og_description": "Crucial guide to spot scams and verify trustworthy Umrah agencies in Pakistan.",
+                "og_image": "/assets/img/hero-placeholder.svg",
+                "schema_type": "Article"
+            }
+        }
+    }
+}

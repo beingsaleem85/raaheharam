@@ -1,0 +1,25 @@
+# Configuration & Credentials (NEVER commit secrets or live DB configs)
+config/config.php
+
+# Storage & Temporary Working Directories
+public_html/storage/tmp/*
+!public_html/storage/tmp/.gitkeep
+public_html/storage/data/*
+!public_html/storage/data/.gitkeep
+public_html/storage/mail-outbox/*
+!public_html/storage/mail-outbox/.gitkeep
+public_html/storage/logs/*
+!public_html/storage/logs/.gitkeep
+public_html/storage/versions/*
+!public_html/storage/versions/.gitkeep
+
+# Dependencies & Build Artefacts
+node_modules/
+backups/
+docs/screenshots/
+
+# System & OS Files
+*.log
+.env
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect width="200" height="200" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Corner QR Blocks -->
+  <rect x="25" y="25" width="40" height="40" fill="#061D2F" rx="4"/>
+  <rect x="33" y="33" width="24" height="24" fill="#FFFFFF"/>
+  <rect x="39" y="39" width="12" height="12" fill="#061D2F"/>
+
+  <rect x="135" y="25" width="40" height="40" fill="#061D2F" rx="4"/>
+  <rect x="143" y="33" width="24" height="24" fill="#FFFFFF"/>
+  <rect x="149" y="39" width="12" height="12" fill="#061D2F"/>
+
+  <rect x="25" y="135" width="40" height="40" fill="#061D2F" rx="4"/>
+  <rect x="33" y="143" width="24" height="24" fill="#FFFFFF"/>
+  <rect x="39" y="149" width="12" height="12" fill="#061D2F"/>
+
+  <!-- Centered Badge with Text -->
+  <rect x="20" y="85" width="160" height="30" rx="6" fill="#061D2F"/>
+  <text x="100" y="105" font-family="'Inter', system-ui, sans-serif" font-weight="600" font-size="12" fill="#BAE6FD" text-anchor="middle">QR Coming Soon</text>
+</svg>
