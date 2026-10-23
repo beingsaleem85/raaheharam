@@ -379,10 +379,12 @@ class Router {
 
         if ($method === 'POST') {
             if ($cleanPath === 'lucky-draw/submit') {
-                $response(false, null, 'Not implemented yet', 501);
+                require PUBLIC_ROOT . '/api/lucky-draw-submit.php';
+                exit;
             }
             if ($cleanPath === 'contact/submit') {
-                $response(false, null, 'Not implemented yet', 501);
+                require PUBLIC_ROOT . '/api/contact-submit.php';
+                exit;
             }
         }
 

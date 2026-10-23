@@ -12,3 +12,10 @@
 | 2026-10-24 02:57 | Step A7: Tools Suite | Created `tools/route-test.php`, `tools/content-audit.php`, `tools/browser-test.js`, `tools/run-checks.ps1`. | All suites ran | PASS |
 | 2026-10-24 02:59 | Step A7: Verification | Ran `tools/run-checks.ps1`: 40 PHP files syntax checked, 42 routes verified, 16 screenshots generated, 0 console errors, 0px overflow. | Master runner exit 0 | PASS |
 | 2026-10-24 03:00 | Step A8: Git Init | Initialized Git repository, configured comprehensive `.gitignore`, staged files, created baseline commit `baseline-before-overnight`, tagged `step-a-done`. | Git rev-parse & tag | PASS |
+| 2026-10-24 03:01 | Phase 3.1: Mailer | Implemented `Mailer` with outbox fallback, socket SMTP transport, HTML templates, and attachment handling. | `tools/test-mailer.php` | PASS |
+| 2026-10-24 03:02 | Phase 3.2: Supabase | Implemented `SupabaseClient` with PostgREST REST calls and atomic flock local JSON fallback. | `tools/test-supabase.php` | PASS |
+| 2026-10-24 03:04 | Phase 3.3: Contact API | Implemented `/api/v1/contact/submit` with CSRF, honeypot, rate limiting, and client AJAX script `contact.js`. | `tools/test-contact-form.php` | PASS |
+| 2026-10-24 03:05 | Phase 3.4: SEO & JSON-LD | Upgraded `seo-head.php` with full Schema.org graph (TravelAgency, WebSite, Breadcrumbs, FAQPage, Service, Article). | Schema validation | PASS |
+| 2026-10-24 03:06 | Phase 3.5: PWA | Created `manifest.webmanifest`, `sw.js` (caching assets & network-first with offline fallback), and `offline.html`. | Service worker lint & route | PASS |
+| 2026-10-24 03:07 | Phase 3.6: Body Files | Added body directories (`bodies/services/`, `bodies/guides/`), `ContentRepository::getBody()`, auto TOC, and `.verify` tag suppression. | PHP unit & TOC check | PASS |
+| 2026-10-24 03:08 | Phase 3: Checkpoint | Ran master `tools/run-checks.ps1`: 43 PHP files syntax passed, 42 routes verified, 16 screenshots generated, 0 failures. Tagged `phase3-done`. | Master suite exit 0 | PASS |

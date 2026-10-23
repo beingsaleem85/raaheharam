@@ -32,6 +32,10 @@ if (!empty($pageData['related']) && is_array($pageData['related'])) {
 
 $faqsList = $pageData['faqs'] ?? [];
 
+$guideSlug = $slug ?? ($pageData['id'] ?? '');
+$richBody = ContentRepository::getBody('guides', $guideSlug);
+$toc = ContentRepository::getTableOfContents($richBody);
+
 require TEMPLATES_ROOT . '/partials/head.php';
 require TEMPLATES_ROOT . '/partials/header.php';
 ?>
@@ -68,9 +72,25 @@ require TEMPLATES_ROOT . '/partials/header.php';
         </p>
       </div>
 
-      <!-- Main Body Content -->
-      <div class="article-body-card">
-        <p class="section-subtitle"><?= htmlspecialchars($pageData['body'], ENT_QUOTES, 'UTF-8') ?></p>
+      <!-- Table of Contents (if 3+ sections) -->
+      <?php if (count($toc) >= 3): ?>
+        <nav class="toc-box" aria-label="Table of Contents">
+          <div class="toc-title">Table of Contents</div>
+          <ul class="toc-list">
+            <?php foreach ($toc as $item): ?>
+              <li><a href="#<?= htmlspecialchars($item['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </nav>
+      <?php endif; ?>
+
+      <!-- Main Rich Body Content -->
+      <div class="article-body-card guide-rich-body">
+        <?php if (!empty($richBody)): ?>
+          <?= $richBody ?>
+        <?php else: ?>
+          <p class="section-subtitle"><?= htmlspecialchars($pageData['body'], ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
       </div>
 
       <!-- Related Guidance Block -->

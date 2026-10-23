@@ -1,14 +1,13 @@
 <?php
 /**
- * Marvelous Travel Services — SEO Head Partial
- * 
+ * Marvelous Travel Services — Complete SEO Head Partial
  * Emits optimized title, meta description, canonical, robots, OG tags,
- * and handles length limits and fallbacks.
+ * and standards-compliant Schema.org JSON-LD structured data.
  */
 
 $seo = $pageData['seo'] ?? [];
 $siteName = $settings['site_name'] ?? 'Marvelous Travel Services';
-$baseUrl = rtrim(Config::get('site.base_url', 'http://localhost'), '/');
+$baseUrl = rtrim(Config::get('site.base_url', 'http://localhost:8000'), '/');
 
 // Title fallback & limit (<= 60 chars)
 $rawTitle = !empty($seo['seo_title']) ? $seo['seo_title'] : (($pageData['title'] ?? 'Welcome') . ' | ' . $siteName);
@@ -45,6 +44,134 @@ $schemaType = $seo['schema_type'] ?? 'WebPage';
 $favicon = $settings['favicon'] ?? '/assets/img/favicon.svg';
 $appleTouchIcon = $settings['apple_touch_icon'] ?? '/assets/img/favicon.svg';
 $assetsVersion = $settings['assets_version'] ?? ($settings['logo_version'] ?? '1.0.0');
+
+// Build JSON-LD Graph
+$jsonLdGraph = [];
+
+// 1. Organization Schema (Site-wide)
+$orgLogo = $settings['logo_header'] ?? '/assets/img/logo.svg';
+if (!str_starts_with($orgLogo, 'http')) {
+    $orgLogo = $baseUrl . $orgLogo;
+}
+
+$orgSchema = [
+    '@type' => 'TravelAgency',
+    '@id' => "{$baseUrl}/#organization",
+    'name' => $siteName,
+    'url' => $baseUrl,
+    'logo' => $orgLogo,
+    'description' => $settings['tagline'] ?? 'Trusted Umrah & Travel Services Across Pakistan',
+    'address' => [
+        '@type' => 'PostalAddress',
+        'addressCountry' => 'PK'
+    ]
+];
+if (!empty($settings['phone']) && !str_contains($settings['phone'], 'XX')) {
+    $orgSchema['telephone'] = $settings['phone'];
+}
+if (!empty($settings['email']) && !str_contains($settings['email'], 'example.com')) {
+    $orgSchema['email'] = $settings['email'];
+}
+$jsonLdGraph[] = $orgSchema;
+
+// 2. WebSite Schema (with SearchAction)
+$jsonLdGraph[] = [
+    '@type' => 'WebSite',
+    '@id' => "{$baseUrl}/#website",
+    'url' => $baseUrl,
+    'name' => $siteName,
+    'description' => $settings['tagline'] ?? '',
+    'publisher' => ['@id' => "{$baseUrl}/#organization"],
+    'potentialAction' => [
+        '@type' => 'SearchAction',
+        'target' => "{$baseUrl}/services?q={search_term_string}",
+        'query-input' => 'required name=search_term_string'
+    ]
+];
+
+// 3. BreadcrumbList Schema (Sub-pages)
+if (!empty($breadcrumbs) && is_array($breadcrumbs)) {
+    $itemList = [];
+    $pos = 1;
+    foreach ($breadcrumbs as $b) {
+        $itemUrl = str_starts_with($b['url'] ?? '', 'http') ? ($b['url'] ?? '') : ($baseUrl . ($b['url'] ?? ''));
+        $itemList[] = [
+            '@type' => 'ListItem',
+            'position' => $pos++,
+            'name' => $b['title'] ?? '',
+            'item' => $itemUrl
+        ];
+    }
+    $jsonLdGraph[] = [
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => $itemList
+    ];
+}
+
+// 4. FAQPage Schema (when FAQs are present on page)
+$pageFaqs = $pageData['faqs'] ?? ($faqs ?? []);
+if (!empty($pageFaqs) && is_array($pageFaqs)) {
+    $faqEntities = [];
+    foreach ($pageFaqs as $fq) {
+        $q = trim($fq['question'] ?? $fq['q'] ?? '');
+        $a = trim($fq['answer'] ?? $fq['a'] ?? '');
+        if (!empty($q) && !empty($a)) {
+            $faqEntities[] = [
+                '@type' => 'Question',
+                'name' => html_entity_decode($q, ENT_QUOTES, 'UTF-8'),
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => strip_tags(html_entity_decode($a, ENT_QUOTES, 'UTF-8'))
+                ]
+            ];
+        }
+    }
+    if (!empty($faqEntities)) {
+        $jsonLdGraph[] = [
+            '@type' => 'FAQPage',
+            'mainEntity' => $faqEntities
+        ];
+    }
+}
+
+// 5. Service Schema (on /services/*)
+if ($schemaType === 'Service') {
+    $serviceSchema = [
+        '@type' => 'Service',
+        'name' => $ogTitle,
+        'description' => $metaDescription,
+        'provider' => ['@id' => "{$baseUrl}/#organization"],
+        'areaServed' => [
+            '@type' => 'Country',
+            'name' => 'Pakistan'
+        ],
+        'serviceType' => 'Umrah Pilgrimage & Travel Consultancy'
+    ];
+    $jsonLdGraph[] = $serviceSchema;
+}
+
+// 6. Article Schema (on /guides/*)
+if ($schemaType === 'Article') {
+    $articleSchema = [
+        '@type' => 'Article',
+        'headline' => $ogTitle,
+        'description' => $metaDescription,
+        'image' => $ogImage,
+        'publisher' => ['@id' => "{$baseUrl}/#organization"],
+        'author' => [
+            '@type' => 'Organization',
+            'name' => $siteName
+        ],
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => $canonicalUrl
+        ]
+    ];
+    if (!empty($pageData['last_updated'])) {
+        $articleSchema['dateModified'] = date('c', strtotime($pageData['last_updated']));
+    }
+    $jsonLdGraph[] = $articleSchema;
+}
 ?>
   <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
   <meta name="description" content="<?= htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8') ?>">
@@ -69,14 +196,19 @@ $assetsVersion = $settings['assets_version'] ?? ($settings['logo_version'] ?? '1
   <link rel="icon" type="image/svg+xml" href="<?= htmlspecialchars($favicon, ENT_QUOTES, 'UTF-8') ?>?v=<?= htmlspecialchars($assetsVersion, ENT_QUOTES, 'UTF-8') ?>">
   <link rel="apple-touch-icon" href="<?= htmlspecialchars($appleTouchIcon, ENT_QUOTES, 'UTF-8') ?>?v=<?= htmlspecialchars($assetsVersion, ENT_QUOTES, 'UTF-8') ?>">
 
-  <!-- Structured Data JSON-LD Placeholder (Full schemas injected in Phase 3) -->
+  <!-- PWA Manifest & Mobile Theming -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="<?= htmlspecialchars($settings['theme_color'] ?? '#061D2F', ENT_QUOTES, 'UTF-8') ?>">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="<?= htmlspecialchars($settings['short_name'] ?? 'MTS', ENT_QUOTES, 'UTF-8') ?>">
+
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "<?= htmlspecialchars($schemaType, ENT_QUOTES, 'UTF-8') ?>",
-    "name": "<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>",
-    "url": "<?= htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8') ?>"
-  }
+  <?= json_encode([
+      '@context' => 'https://schema.org',
+      '@graph' => $jsonLdGraph
+  ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?>
   </script>
 
 <?php if (!empty($settings['gsc_verification'])): ?>

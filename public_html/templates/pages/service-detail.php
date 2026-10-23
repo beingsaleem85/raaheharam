@@ -32,6 +32,10 @@ if (!empty($pageData['related']) && is_array($pageData['related'])) {
 
 $faqsList = $pageData['faqs'] ?? [];
 
+$serviceSlug = $slug ?? ($pageData['id'] ?? '');
+$richBody = ContentRepository::getBody('services', $serviceSlug);
+$toc = ContentRepository::getTableOfContents($richBody);
+
 require TEMPLATES_ROOT . '/partials/head.php';
 require TEMPLATES_ROOT . '/partials/header.php';
 ?>
@@ -60,10 +64,26 @@ require TEMPLATES_ROOT . '/partials/header.php';
         <p class="detail-summary-lead">
           <?= htmlspecialchars($pageData['short_description'], ENT_QUOTES, 'UTF-8') ?>
         </p>
-        <p class="detail-summary-text">
-          <?= htmlspecialchars($pageData['full_description'], ENT_QUOTES, 'UTF-8') ?>
-        </p>
       </div>
+
+      <!-- Table of Contents (if 3+ sections) -->
+      <?php if (count($toc) >= 3): ?>
+        <nav class="toc-box" aria-label="Table of Contents">
+          <div class="toc-title">Table of Contents</div>
+          <ul class="toc-list">
+            <?php foreach ($toc as $item): ?>
+              <li><a href="#<?= htmlspecialchars($item['id'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </nav>
+      <?php endif; ?>
+
+      <!-- Detailed Rich Body Content -->
+      <?php if (!empty($richBody)): ?>
+        <div class="article-body-card service-rich-body">
+          <?= $richBody ?>
+        </div>
+      <?php endif; ?>
 
       <!-- Key Package Features -->
       <?php if (!empty($pageData['features'])): ?>

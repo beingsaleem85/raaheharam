@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline — Marvelous Travel Services</title>
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+    .offline-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+    }
+    .offline-card {
+      background: #FFFFFF;
+      max-width: 520px;
+      width: 100%;
+      padding: 3rem 2rem;
+      border-radius: var(--radius-card, 14px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      border: 1px solid #CBD5E1;
+    }
+    .offline-icon {
+      font-size: 3.5rem;
+      margin-bottom: 1.25rem;
+      color: #0284C7;
+    }
+    .offline-title {
+      font-size: 1.75rem;
+      color: #061D2F;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    .offline-desc {
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.75rem;
+    }
+    .offline-contact {
+      background: #F1F5F9;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+      color: #1E293B;
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-page">
+    <div class="offline-card">
+      <img src="/assets/img/logo.svg" alt="Marvelous Travel Services" width="160" style="margin-bottom: 1.5rem;">
+      <div class="offline-icon">&#128246;</div>
+      <h1 class="offline-title">You are currently offline</h1>
+      <p class="offline-desc">
+        It appears you have lost your internet connection. Previously loaded pages and cached pilgrimage guides remain accessible.
+      </p>
+      <div class="offline-contact">
+        <strong>Need Urgent Assistance?</strong><br>
+        Direct helpline is available for ongoing pilgrim travel support.
+      </div>
+      <div>
+        <button onclick="window.location.reload()" class="btn btn-primary" style="padding: 0.75rem 2rem; cursor: pointer;">
+          Try Again &#8635;
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
