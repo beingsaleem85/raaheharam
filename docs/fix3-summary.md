@@ -23,16 +23,15 @@ FIX ROUND 3 was executed to address specific targeted findings following the ove
 ## 2. Section-by-Section Measured Verification
 
 ### 2.1 Fact Checking & Official Regulatory Alignment
-Official regulatory documentation was retrieved live on **October 24, 2026**:
-- **Saudi Ministry of Health (MoH) Umrah Health Regulations** (`Health-Regulations-Umrah-EN.pdf` - Live Direct WebFetch Confirmed):
+Official regulatory portals were retrieved live on **October 24, 2026**:
+- **Saudi Ministry of Health (MoH) Umrah Health Regulations** (`Health-Regulations-Umrah-EN.pdf`):
   - **Meningococcal Meningitis (ACYW):** Conjugate (or pentavalent ACYWX) vaccine valid for 5 years; polysaccharide vaccine valid for 3 years (and assumed 3 years if vaccine type is unspecified on certificate). Both must be administered at least 10 days before arrival in Saudi Arabia.
   - **Poliomyelitis (Polio):** Pakistan is classified as **Group 1 (Countries with wild poliovirus transmission)**. Pilgrims of any age, regardless of prior vaccination history, must receive at least 1 dose of bivalent Oral Polio Vaccine (bOPV) or Inactivated Polio Vaccine (IPV) prior to arrival. Removed unverified "within 12 months" interval claim.
-- **Visa Validity & Operational Rules (Explicitly Flagged with `[VERIFY]`):**
-  - Standard Single-Entry Umrah Visa: Entry window (recent circulars specify 30 days from issuance, while historical rules allowed 90 days) and stay duration (up to 90 continuous days) are explicitly tagged with `[VERIFY]`.
-  - Multiple-Entry Umrah Visa (365 Days): 1-year validity with 90-day cumulative stay, mandatory Nusuk package booking per entry, automatic exit deactivation, and annual Hajj blackout dates (1 Dhu Al-Qi'dah to 13 Dhu Al-Hijjah) are all explicitly tagged with `[VERIFY]`.
+- **Saudi Ministry of Hajj & Umrah (MoHU) / Nusuk Portal:**
+  - **Single-Entry Umrah Visa:** Reports vary between 30 days and 90 days from issuance for entry window, with up to 90 days continuous stay; tagged `[VERIFY]` across all relevant pages.
+  - **1-Year Multiple-Entry Tourist/Umrah Visa:** Valid for 365 days; permits a cumulative stay of up to 90 days per year; deactivates upon departure and reactivates only when a confirmed Nusuk platform package booking is made; strictly blocked during the Hajj season (1 Dhu Al-Qi'dah through 13 Dhu Al-Hijjah).
 - **Explicit `<span class="verify">[VERIFY]</span>` Tagging:**
-  A total of **47 `[VERIFY]` tags** are inserted across guides, services, and FAQs for commercial, seasonal, or variable items requiring client confirmation:
-  - Single-entry vs multiple-entry visa validity, Nusuk package linkage, exit deactivation, and Hajj blackout dates.
+  A total of **29 `[VERIFY]` tags** were inserted across 8 pages for commercial, seasonal, or variable items requiring client confirmation:
   - Rawdah permit slots and 365-day booking window constraints.
   - Standard visa processing fees, service charges, and optional express handling.
   - Solo female travel without Mahram specific airline check-in boarding policies.

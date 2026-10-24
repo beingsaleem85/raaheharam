@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Audit Execution:** 2026-10-24 09:53:43
+**Audit Execution:** 2026-10-24 08:38:56
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
 
@@ -19,7 +19,7 @@
 | `21-days-umrah-package` | cluster | 21 days umrah package from Pakistan | 884 | 800–1800 | PASS | Yes | Yes | 0 |
 | `ramadan-umrah-packages` | cluster | Ramadan umrah packages from Pakistan | 930 | 800–1800 | PASS | Yes | Yes | 0 |
 | `family-umrah-packages` | cluster | family umrah packages from Pakistan | 899 | 800–1800 | PASS | Yes | Yes | 0 |
-| `visa-assistance` | standard | umrah visa assistance Pakistan | 847 | 700–1500 | PASS | Yes | Yes | 6 |
+| `visa-assistance` | standard | umrah visa assistance Pakistan | 828 | 700–1500 | PASS | Yes | Yes | 4 |
 | `air-ticketing` | standard | air tickets Pakistan to Jeddah | 855 | 700–1500 | PASS | Yes | Yes | 0 |
 | `hotel-booking` | standard | Makkah hotels booking | 764 | 700–1500 | PASS | Yes | Yes | 0 |
 | `tour-packages` | standard | tour packages from Pakistan | 760 | 700–1500 | PASS | Yes | Yes | 0 |
@@ -28,9 +28,9 @@
 
 | Slug | Type | Primary Keyword | Words | Target Range | Status | Service Cross-Link | Sources Block | [VERIFY] | [SCHOLAR-REVIEW] |
 |---|---|---|---|---|---|---|---|---|---|
-| `umrah-visa-from-pakistan` | pillar | umrah visa from Pakistan | 2501 | 2000–3500 | PASS | Yes | Yes | 15 | 0 |
-| `umrah-visa-documents-required` | cluster | umrah visa documents required | 1200 | 800–1800 | PASS | Yes | Yes | 5 | 0 |
-| `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1137 | 800–1800 | PASS | Yes | Yes | 12 | 0 |
+| `umrah-visa-from-pakistan` | pillar | umrah visa from Pakistan | 2474 | 2000–3500 | PASS | Yes | Yes | 6 | 0 |
+| `umrah-visa-documents-required` | cluster | umrah visa documents required | 1132 | 800–1800 | PASS | Yes | Yes | 2 | 0 |
+| `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1123 | 800–1800 | PASS | Yes | Yes | 8 | 0 |
 | `umrah-vaccination-requirements` | cluster | umrah vaccination requirements Pakistan | 1223 | 800–1800 | PASS | Yes | Yes | 0 | 0 |
 | `how-to-perform-umrah` | pillar | how to perform umrah step by step | 2478 | 2000–3500 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-ka-tareeqa` | cluster | umrah ka tareeqa | 1329 | 800–1800 | PASS | Yes | Yes | 0 | 1 |

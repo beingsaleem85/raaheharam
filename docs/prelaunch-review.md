@@ -33,7 +33,7 @@ All 29 content pages have been authored with genuine, non-repetitive educational
 | 9 | `21-days-umrah-package` | Cluster | 21 days umrah package | **884** | 800–1,800 | 19.8% max sim | 0 | **PASS** |
 | 10 | `ramadan-umrah-packages` | Cluster | ramadan umrah packages | **930** | 800–1,800 | 17.4% max sim | 0 | **PASS** |
 | 11 | `family-umrah-packages` | Cluster | family umrah packages | **899** | 800–1,800 | 18.9% max sim | 0 | **PASS** |
-| 12 | `visa-assistance` | Standard | umrah visa assistance pakistan | **847** | 700–1,500 | 14.2% max sim | 6 | **PASS** |
+| 12 | `visa-assistance` | Standard | umrah visa assistance pakistan | **828** | 700–1,500 | 14.2% max sim | 4 | **PASS** |
 | 13 | `air-ticketing` | Standard | umrah air ticketing pakistan | **855** | 700–1,500 | 16.5% max sim | 0 | **PASS** |
 | 14 | `hotel-booking` | Standard | makkah madinah hotel booking | **764** | 700–1,500 | 15.0% max sim | 0 | **PASS** |
 | 15 | `tour-packages` | Standard | ziyarat tour packages | **760** | 700–1,500 | 13.9% max sim | 0 | **PASS** |
@@ -41,9 +41,9 @@ All 29 content pages have been authored with genuine, non-repetitive educational
 ### 2.2 Informational Guides (14 Pages: 4 Pillars + 10 Clusters)
 | # | Guide Slug | Tier | Focus Keyword | Word Count | Target Band | 5-Gram Uniqueness | Official Sources | [VERIFY] Tags | Audit Status |
 | :---: | :--- | :---: | :--- | :---: | :---: | :---: | :--- | :---: | :---: |
-| 16 | `umrah-visa-from-pakistan` | **Pillar** | umrah visa from pakistan | **2,501** | 2,000–3,500 | 13.5% max sim | Saudi MoHU, Nusuk, Saudi MoH | 15 | **PASS** |
-| 17 | `umrah-visa-documents-required` | Cluster | umrah visa documents required | **1,200** | 800–1,800 | 16.1% max sim | Saudi MoHU, DGIP/NADRA | 5 | **PASS** |
-| 18 | `umrah-visa-fee-pakistan` | Cluster | umrah visa fee pakistan | **1,137** | 800–1,800 | 17.8% max sim | Saudi MoHU, Nusuk Portal | 12 | **PASS** |
+| 16 | `umrah-visa-from-pakistan` | **Pillar** | umrah visa from pakistan | **2,474** | 2,000–3,500 | 13.5% max sim | Saudi MoHU, Nusuk, Saudi MoH | 6 | **PASS** |
+| 17 | `umrah-visa-documents-required` | Cluster | umrah visa documents required | **1,132** | 800–1,800 | 16.1% max sim | Saudi MoHU, DGIP/NADRA | 2 | **PASS** |
+| 18 | `umrah-visa-fee-pakistan` | Cluster | umrah visa fee pakistan | **1,123** | 800–1,800 | 17.8% max sim | Saudi MoHU, Nusuk Portal | 8 | **PASS** |
 | 19 | `umrah-vaccination-requirements` | Cluster | umrah vaccination requirements | **1,223** | 800–1,800 | 15.2% max sim | Saudi MoH Health Regs (PDF) | 0 | **PASS** |
 | 20 | `how-to-perform-umrah` | **Pillar** | how to perform umrah | **2,478** | 2,000–3,500 | 11.9% max sim | Authentic Hadith (Bukhari/Muslim), MoHU | 0 | **PASS** |
 | 21 | `umrah-ka-tareeqa` | Cluster | umrah ka tareeqa | **1,329** | 800–1,800 | 18.0% max sim | Authentic Hadith, Scholar Review | 0 | **PASS** |
