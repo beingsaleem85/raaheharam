@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Audit Execution:** 2026-10-24 12:25:53
+**Audit Execution:** 2026-10-24 12:27:10
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
 
@@ -33,15 +33,15 @@
 | `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1130 | 800–1800 | PASS | Yes | Yes | 19 | 0 |
 | `umrah-vaccination-requirements` | cluster | umrah vaccination requirements Pakistan | 1162 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
 | `how-to-perform-umrah` | pillar | how to perform umrah step by step | 2478 | 2000–3500 | PASS | Yes | Yes | 0 | 1 |
-| `umrah-ka-tareeqa` | cluster | umrah ka tareeqa | 1329 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
+| `umrah-ka-tareeqa` | cluster | umrah ka tareeqa | 1334 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-for-women` | cluster | umrah for women | 1342 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
 | `ihram-rules` | cluster | ihram rules for umrah | 1178 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1165 | 800–1800 | PASS | Yes | Yes | 2 | 1 |
 | `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2170 | 2000–3500 | PASS | Yes | Yes | 2 | 0 |
-| `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1162 | 800–1800 | PASS | Yes | Yes | 0 | 0 |
-| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1185 | 800–1800 | PASS | Yes | Yes | 3 | 0 |
-| `umrah-packing-checklist` | cluster | umrah packing checklist | 1467 | 800–1800 | PASS | Yes | Yes | 1 | 0 |
-| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2066 | 2000–3500 | PASS | Yes | Yes | 0 | 0 |
+| `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1174 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
+| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1189 | 800–1800 | PASS | Yes | Yes | 4 | 0 |
+| `umrah-packing-checklist` | cluster | umrah packing checklist | 1494 | 800–1800 | PASS | Yes | Yes | 10 | 0 |
+| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2072 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
 
 ## Audit Warnings (2)
 
