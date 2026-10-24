@@ -188,10 +188,10 @@ foreach ($services as $slug => $svc) {
         }
     }
 
-    // Check guide link
+    // Check guide link (hard failure)
     $hasGuideLink = (strpos($body, '/guides/') !== false);
     if (!$hasGuideLink) {
-        $warnings[] = "Service [{$slug}] is missing cross-link to educational guides (/guides/...)";
+        $errors[] = "Service [{$slug}] is missing mandatory cross-link to educational guides (/guides/...)";
     }
 
     // Extract H2 sequence

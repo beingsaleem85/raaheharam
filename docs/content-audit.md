@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Audit Execution:** 2026-10-24 12:35:23
+**Audit Execution:** 2026-10-24 14:59:45
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
 
@@ -20,9 +20,9 @@
 | `ramadan-umrah-packages` | cluster | Ramadan umrah packages from Pakistan | 842 | 800–1800 | PASS | Yes | Yes | 7 |
 | `family-umrah-packages` | cluster | family umrah packages from Pakistan | 813 | 800–1800 | PASS | Yes | Yes | 4 |
 | `visa-assistance` | standard | umrah visa assistance Pakistan | 806 | 700–1500 | PASS | Yes | Yes | 12 |
-| `air-ticketing` | standard | air tickets Pakistan to Jeddah | 790 | 700–1500 | PASS | Yes | No | 9 |
+| `air-ticketing` | standard | air tickets Pakistan to Jeddah | 839 | 700–1500 | PASS | Yes | Yes | 9 |
 | `hotel-booking` | standard | Makkah hotels booking | 794 | 700–1500 | PASS | Yes | Yes | 9 |
-| `tour-packages` | standard | tour packages from Pakistan | 746 | 700–1500 | PASS | Yes | No | 4 |
+| `tour-packages` | standard | tour packages from Pakistan | 790 | 700–1500 | PASS | Yes | Yes | 4 |
 
 ## Guides Word-Count & Structural Audit
 
@@ -42,8 +42,3 @@
 | `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1189 | 800–1800 | PASS | Yes | Yes | 4 | 0 |
 | `umrah-packing-checklist` | cluster | umrah packing checklist | 1494 | 800–1800 | PASS | Yes | Yes | 10 | 0 |
 | `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2072 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
-
-## Audit Warnings (2)
-
-- ⚠️ Service [air-ticketing] is missing cross-link to educational guides (/guides/...)
-- ⚠️ Service [tour-packages] is missing cross-link to educational guides (/guides/...)
