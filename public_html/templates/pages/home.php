@@ -244,7 +244,7 @@ require TEMPLATES_ROOT . '/partials/header.php';
             <span class="badge-gold card-floating-badge">&#9733; VIP Luxury</span>
             <svg width="100%" height="100%" viewBox="0 0 360 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="360" height="200" fill="#E0F2FE"/>
-              <text x="50%" y="50%" font-family="system-ui" font-size="14" fill="#0284C7" text-anchor="middle" dy=".3em">5-Star VIP Clock Tower Visual</text>
+              <text x="50%" y="50%" font-family="system-ui" font-size="14" fill="#0284C7" text-anchor="middle" dy=".3em">5-Star VIP Package Visual</text>
             </svg>
           </div>
           <div class="card-package-body">
@@ -252,10 +252,10 @@ require TEMPLATES_ROOT . '/partials/header.php';
               <a href="/services/5-star-vip-umrah-packages" class="link-inherit">5 Star VIP Umrah Packages</a>
             </h3>
             <div class="card-package-meta">
-              <span>&#9201; 10–14 Days</span> &bull; <span>Clock Tower / Front Courtyard</span>
+              <span>&#9201; 10–14 Days</span> &bull; <span>Front Courtyard Proximity</span>
             </div>
             <p class="card-package-desc">
-              Front-row Haram view suites, private GMC ground transfers, buffet breakfast, and bespoke travel concierge.
+              Front courtyard hotels within brief walking distance, scheduled ground transfers, and personalized pilgrimage coordination.
             </p>
             <div class="card-package-footer">
               <div>
@@ -281,7 +281,7 @@ require TEMPLATES_ROOT . '/partials/header.php';
               <a href="/services/family-umrah-packages" class="link-inherit">Family Umrah Packages</a>
             </h3>
             <div class="card-package-meta">
-              <span>&#9201; 15 Days</span> &bull; <span>Connected Quad Rooms</span>
+              <span>&#9201; 15 Days</span> &bull; <span>Family &amp; Group Rooms</span>
             </div>
             <p class="card-package-desc">
               Comfortable hotels close to Haram for elderly parents and children, with private family van coordination.

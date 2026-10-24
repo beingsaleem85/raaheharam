@@ -51,7 +51,7 @@ require TEMPLATES_ROOT . '/partials/header.php';
           <h3 style="color: var(--color-primary); font-size: 1.25rem; margin-bottom: 0.75rem;">Our Core Operating Standards</h3>
           <ul style="padding-left: 1.25rem; line-height: 1.8; color: var(--color-text);">
             <li><strong>Complete Cost Transparency:</strong> Every quote itemizes government visa fees, mandatory medical insurance, confirmed hotel rates, and airport ground transport with zero hidden surcharges.</li>
-            <li><strong>Verified Hotel Accommodations:</strong> We provide precise hotel names and walking distances in meters before booking, ensuring families are never misled by vague promises.</li>
+            <li><strong>Specified Hotel Accommodations:</strong> We provide precise hotel names and walking distances in meters before booking, ensuring families are never misled by vague promises.</li>
             <li><strong>Family &amp; Senior Pilgrims First:</strong> Special accommodations for wheelchair assistance, connecting rooms, and high-speed rail integration between Makkah and Madinah.</li>
             <li><strong>Strict Regulatory Compliance:</strong> Operating exclusively through corporate banking channels, active taxpayer accounts, and official Saudi Ministry of Hajj &amp; Umrah accredited portals.</li>
           </ul>

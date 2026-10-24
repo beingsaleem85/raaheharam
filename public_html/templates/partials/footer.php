@@ -79,9 +79,9 @@ $socialIcons = [
         <div class="footer-col-title">Umrah Packages</div>
         <ul class="footer-links-list">
           <li><a href="/services/economy-umrah-packages">Economy Umrah Packages</a></li>
-          <li><a href="/services/3-star-umrah-packages">3-Star Family Packages</a></li>
-          <li><a href="/services/4-star-umrah-packages">4-Star Comfort Packages</a></li>
-          <li><a href="/services/5-star-vip-umrah-packages">5-Star VIP Clock Tower</a></li>
+          <li><a href="/services/3-star-umrah-packages">3-Star Umrah Packages</a></li>
+          <li><a href="/services/4-star-umrah-packages">4-Star Umrah Packages</a></li>
+          <li><a href="/services/5-star-vip-umrah-packages">5-Star VIP Umrah Packages</a></li>
           <li><a href="/services/ramadan-umrah-packages">Ramadan Umrah Packages</a></li>
           <li><a href="/guides/how-to-perform-umrah">How to Perform Umrah</a></li>
         </ul>

@@ -15,7 +15,7 @@
 | **PART A: ACYW vaccine notation fix** | `done` | Replaced `ACYW135` across all pages. Checked in `tools/content-audit.php` L74-78. |
 | **PART A: Remove Ramadan 10 rakat assertion** | `done` | Removed from `public_html/storage/content/bodies/services/ramadan-umrah-packages.html`. |
 | **PART B: Excise banned marketing words** | `done` | `tools/content-audit.php` scans for 17 banned phrases across 15 services; 0 errors reported. |
-| **PART B: Service word count targets** | `done` | Pillar `umrah-packages` = 2,199w (target 2000–3500); 10 clusters = 813–1,062w (target 800–1800); 4 standard = 746–839w (target 700–1500). *(Note: Initial Fix 4 summary incorrectly stated 2,525w for pillar; reconciled to actual 2,199w).* |
+| **PART B: Service word count targets** | `done` | Pillar `umrah-packages` = 2,198w (target 2000–3500); 10 clusters = 813–1,061w (target 800–1800); 4 standard = 790–839w (target 700–1500). *(Note: Reconciled to actual 790–839w from docs/content-audit.md).* |
 | **PART B: Unique H2 sequences** | `done` | `tools/audit_services_uniqueness.py` reported 15 unique H2 sequences across all services. |
 | **PART B: Unique closing consultation CTAs** | `done` | `tools/audit_services_uniqueness.py` reported 15 unique closing paragraphs. |
 | **PART B: Unique FAQs per service** | `done` | Every service contains 5+ FAQs with at least 3 completely unique questions. |
