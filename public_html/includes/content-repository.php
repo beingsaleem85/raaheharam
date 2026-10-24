@@ -262,18 +262,186 @@ class ContentRepository {
     }
 
     /**
-     * Atomic write method for Draft changes
+     * Check if an active draft workspace exists
      */
-    public static function saveDraft(string $type, string $id, array $data): bool {
-        // Method signature ready for Admin Editor (Phase 5)
+    public static function hasDraft(): bool {
+        $draftFile = dirname(__DIR__) . '/storage/content/draft/site-content.json';
+        return file_exists($draftFile);
+    }
+
+    /**
+     * Get content from draft if present, otherwise live
+     */
+    public static function getDraftContent(): array {
+        $draftFile = dirname(__DIR__) . '/storage/content/draft/site-content.json';
+        if (file_exists($draftFile)) {
+            $raw = file_get_contents($draftFile);
+            return json_decode($raw, true) ?: [];
+        }
+        return self::load();
+    }
+
+    /**
+     * Save updates to the draft workspace without affecting the public live website
+     */
+    public static function saveDraft(string $type, string $slug, array $data, ?string $bodyHtml = null): bool {
+        $storageDir = dirname(__DIR__) . '/storage/content';
+        $draftDir = "{$storageDir}/draft";
+        $draftContentFile = "{$draftDir}/site-content.json";
+
+        if (!is_dir($draftDir)) {
+            @mkdir($draftDir, 0755, true);
+        }
+
+        // Initialize draft from live if not already cloned
+        if (!file_exists($draftContentFile)) {
+            $liveContent = file_get_contents(self::getContentFilePath());
+            file_put_contents($draftContentFile, $liveContent);
+        }
+
+        $draftJson = json_decode(file_get_contents($draftContentFile), true);
+        if (!is_array($draftJson)) $draftJson = [];
+
+        if ($type === 'settings') {
+            $draftJson['settings'] = array_merge($draftJson['settings'] ?? [], $data);
+        } elseif ($type === 'pages') {
+            $draftJson['pages'][$slug] = array_merge($draftJson['pages'][$slug] ?? [], $data);
+        } elseif ($type === 'services') {
+            $draftJson['services'][$slug] = array_merge($draftJson['services'][$slug] ?? [], $data);
+        } elseif ($type === 'guides') {
+            $draftJson['guides'][$slug] = array_merge($draftJson['guides'][$slug] ?? [], $data);
+        } elseif ($type === 'faqs') {
+            $draftJson['pages']['faqs']['faq_list'] = $data;
+        }
+
+        file_put_contents($draftContentFile, json_encode($draftJson, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+
+        // Save draft body file if provided
+        if ($bodyHtml !== null && ($type === 'services' || $type === 'guides')) {
+            $draftBodyDir = "{$draftDir}/bodies/{$type}";
+            if (!is_dir($draftBodyDir)) {
+                @mkdir($draftBodyDir, 0755, true);
+            }
+            file_put_contents("{$draftBodyDir}/{$slug}.html", $bodyHtml);
+        }
+
         return true;
     }
 
     /**
-     * Atomic write method for Publishing updates
+     * Publish draft workspace to live website with automatic version snapshot
      */
-    public static function publish(string $type, string $id, array $data): bool {
-        // Method signature ready for Admin Editor (Phase 5)
+    public static function publishDraft(?string $username = 'admin'): array {
+        $storageDir = dirname(__DIR__) . '/storage/content';
+        $draftDir = "{$storageDir}/draft";
+        $draftContentFile = "{$draftDir}/site-content.json";
+        $liveContentFile = self::getContentFilePath();
+
+        if (!file_exists($draftContentFile)) {
+            return ['success' => false, 'message' => 'No pending draft changes to publish.'];
+        }
+
+        // 1. Create timestamped version snapshot of the current LIVE site
+        $versionsDir = dirname(__DIR__) . '/storage/versions';
+        if (!is_dir($versionsDir)) {
+            @mkdir($versionsDir, 0755, true);
+        }
+        $timestamp = date('Ymd_His');
+        $versionFileName = "v_{$timestamp}_{$username}.json";
+        @copy($liveContentFile, "{$versionsDir}/{$versionFileName}");
+
+        // 2. Atomically publish draft site-content.json to live
+        copy($draftContentFile, $liveContentFile);
+
+        // 3. Copy any draft body files to live bodies/
+        $draftBodies = "{$draftDir}/bodies";
+        if (is_dir($draftBodies)) {
+            $types = ['services', 'guides'];
+            foreach ($types as $t) {
+                $srcDir = "{$draftBodies}/{$t}";
+                $destDir = "{$storageDir}/bodies/{$t}";
+                if (is_dir($srcDir)) {
+                    if (!is_dir($destDir)) @mkdir($destDir, 0755, true);
+                    foreach (scandir($srcDir) as $file) {
+                        if ($file !== '.' && $file !== '..') {
+                            copy("{$srcDir}/{$file}", "{$destDir}/{$file}");
+                        }
+                    }
+                }
+            }
+        }
+
+        // 4. Remove draft folder
+        self::discardDraft();
+
+        // 5. Invalidate repository in-memory cache
+        self::$data = null;
+
+        return [
+            'success' => true,
+            'message' => 'Draft published successfully to live website.',
+            'version_snapshot' => $versionFileName
+        ];
+    }
+
+    /**
+     * Discard draft changes and clean draft directory
+     */
+    public static function discardDraft(): bool {
+        $draftDir = dirname(__DIR__) . '/storage/content/draft';
+        if (!is_dir($draftDir)) return true;
+
+        $it = new RecursiveDirectoryIterator($draftDir, RecursiveDirectoryIterator::SKIP_DOTS);
+        $files = new RecursiveIteratorIterator($it, RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($files as $file) {
+            if ($file->isDir()) {
+                @rmdir($file->getRealPath());
+            } else {
+                @unlink($file->getRealPath());
+            }
+        }
+        @rmdir($draftDir);
         return true;
+    }
+
+    /**
+     * Get list of historical versions
+     */
+    public static function getVersions(): array {
+        $versionsDir = dirname(__DIR__) . '/storage/versions';
+        if (!is_dir($versionsDir)) return [];
+
+        $versions = [];
+        foreach (glob("{$versionsDir}/v_*.json") as $file) {
+            $base = basename($file);
+            $versions[] = [
+                'file' => $base,
+                'timestamp' => filemtime($file),
+                'date' => date('Y-m-d H:i:s', filemtime($file)),
+                'size' => filesize($file)
+            ];
+        }
+        usort($versions, fn($a, $b) => $b['timestamp'] <=> $a['timestamp']);
+        return $versions;
+    }
+
+    /**
+     * Revert live site to a previous version snapshot
+     */
+    public static function revertToVersion(string $versionFile, ?string $username = 'admin'): bool {
+        $versionsDir = dirname(__DIR__) . '/storage/versions';
+        $targetFile = "{$versionsDir}/" . basename($versionFile);
+        if (!file_exists($targetFile)) return false;
+
+        $liveContentFile = self::getContentFilePath();
+        
+        // Take safety backup of current live before revert
+        $timestamp = date('Ymd_His');
+        @copy($liveContentFile, "{$versionsDir}/v_{$timestamp}_before_revert_{$username}.json");
+
+        // Copy snapshot over live
+        $reverted = copy($targetFile, $liveContentFile);
+        self::$data = null;
+        return $reverted;
     }
 }

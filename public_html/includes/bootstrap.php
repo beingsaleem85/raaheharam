@@ -85,4 +85,5 @@ require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'validators.php';
 require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'content-repository.php';
 require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'supabase-client.php';
 require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'mailer.php';
+require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'admin-auth.php';
 require_once INCLUDES_ROOT . DIRECTORY_SEPARATOR . 'router.php';

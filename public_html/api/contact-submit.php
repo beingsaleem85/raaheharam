@@ -3,6 +3,7 @@
  * Marvelous Travel Services — Contact Inquiry Submission Handler
  * Endpoint: /api/v1/contact/submit & /api/contact-submit.php
  */
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 

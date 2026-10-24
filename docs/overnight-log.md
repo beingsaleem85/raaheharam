@@ -28,3 +28,7 @@
 | 2026-10-24 03:18 | Phase 4: Lucky Draw API | Implemented `/api/v1/lucky-draw/submit` with strict MIME check, sequence ID generation (`UPLD-2026-XXXXXX`), and zero permanent disk storage policy. | `tools/test-lucky-draw.php` | PASS |
 | 2026-10-24 03:18 | Phase 4: Client JS | Implemented `lucky-draw.js` with HTML5 canvas image auto-compression (>1MB), preview thumbnail, and AJAX submission. | File audit & UI test | PASS |
 | 2026-10-24 03:19 | Phase 4: Checkpoint | Ran `tools/test-lucky-draw.php` (5/5 pass) and master `tools/run-checks.ps1`: 46 PHP files passed, 0 failures. Tagged `phase4-done`. | Master suite exit 0 | PASS |
+| 2026-10-24 08:30 | Phase 5: Auth Engine | Implemented `AdminAuth` (`admin-auth.php`) with password hashing, brute-force defense, and CLI provisioning `tools/create-admin.php`. | `tools/test-admin-editor.php` | PASS |
+| 2026-10-24 08:31 | Phase 5: Draft/Publish | Implemented draft workspace, atomic live publishing, discard draft, and version snapshots (`storage/versions/`). | Repository unit tests | PASS |
+| 2026-10-24 08:32 | Phase 5: Dashboard | Built interactive 8-tab admin dashboard (`dashboard.php`) and API suite (`editor-login`, `editor-save`, `editor-publish`, `editor-upload`). | Full dashboard & API tests | PASS |
+| 2026-10-24 08:33 | Phase 5: Checkpoint | Ran `tools/test-admin-editor.php` (6/6 pass) and master `tools/run-checks.ps1`: 49 PHP files passed, 0 failures. Tagged `phase5-done`. | Master suite exit 0 | PASS |

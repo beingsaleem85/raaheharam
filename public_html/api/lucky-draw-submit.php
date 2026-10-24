@@ -3,6 +3,7 @@
  * Marvelous Travel Services — Umrah Package Lucky Draw Submission Handler
  * Endpoint: /api/v1/lucky-draw/submit & /api/lucky-draw-submit.php
  */
+require_once dirname(__DIR__) . '/includes/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
