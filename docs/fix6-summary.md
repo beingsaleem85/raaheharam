@@ -162,7 +162,7 @@ Package is ready for production upload.
 ### 2.7 Programmatic Snippet Inspections
 1. **`ihram-rules`: Dam/Sadaqah Section**
    > *"Prohibited Action: Cutting Hair or Nails (Clipping fingernails/toenails, shaving, plucking, or cutting hair from any part of the body). Major breach: Dam (animal sacrifice); Minor breach (few hairs/single nail): Sadaqah. Using Scents & Fragrances: Full limb: Dam; Small localized spot: Sadaqah. Wearing Tailored Garments (Men Only): Wearing for full day/night (12+ hours): Dam; Less than 12 hours: Sadaqah. Covering Head and Face: Covering for full day/night: Dam; Brief duration: Sadaqah. Covering Instep: Prolonged period: Dam; Brief period: Sadaqah. Marital Intimacy: Sexual intercourse before Umrah completion invalidates Umrah and requires Dam. Hunting Wild Land Animals: Payment of financial equivalent to the poor in Makkah."*  
-   *(Confirmed: Fiqh classification uses qualitative major/minor breaches and durations without arbitrary rupee/riyal monetary fines).*
+   *(Audited: Fiqh classification uses qualitative major/minor breaches and durations without arbitrary rupee/riyal monetary fines; school-specific details pending certified scholar review).*
 
 2. **`best-time-to-perform-umrah`: H2 Headings**
    - Overview: Timing Your Pilgrimage from Pakistan

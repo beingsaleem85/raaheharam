@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Audit Execution:** 2026-10-24 19:07:18
+**Audit Execution:** 2026-10-24 19:12:30
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
 
@@ -35,10 +35,10 @@
 | `how-to-perform-umrah` | pillar | how to perform umrah step by step | 2478 | 2000–3500 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-ka-tareeqa` | cluster | umrah ka tareeqa | 1354 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-for-women` | cluster | umrah for women | 1343 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
-| `ihram-rules` | cluster | ihram rules for umrah | 1178 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
-| `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1165 | 800–1800 | PASS | Yes | Yes | 2 | 1 |
-| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2172 | 2000–3500 | PASS | Yes | Yes | 2 | 0 |
-| `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1171 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
+| `ihram-rules` | cluster | ihram rules for umrah | 1277 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
+| `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1186 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
+| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2183 | 2000–3500 | PASS | Yes | Yes | 4 | 0 |
+| `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1307 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
 | `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1191 | 800–1800 | PASS | Yes | Yes | 4 | 0 |
 | `umrah-packing-checklist` | cluster | umrah packing checklist | 1488 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
 | `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2072 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |

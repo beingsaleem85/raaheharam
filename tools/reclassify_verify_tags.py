@@ -168,7 +168,13 @@ FACT_CATEGORIES = {
         'subject_nouns': ['voltage', '220v', '60hz', 'socket', 'plug', 'type g', 'three-pin', 'adapter', 'electric'],
         'kws': ['220v', '60hz', 'type g', 'three-pin rectangular', 'british standard plug']
     },
-    'F-SEASON-HAJJ-PAUSE': {
+        'F-SEASON-LUNAR-CYCLE': {
+        'name': 'Islamic Lunar Calendar Seasonal Variation (~11 Days Earlier Each Solar Year)',
+        'portal': 'Saudi Ministry of Hajj & Umrah / Umm al-Qura Calendar (https://www.ummulqura.org.sa)',
+        'subject_nouns': ['lunar calendar', 'solar year', 'saudi calendar', 'lunar window', '11 days earlier', 'shifts earlier', 'islamic calendar', 'lunar year', 'shifts approximately 11 days', 'lunar month'],
+        'kws': ['11 days earlier', 'shifts approximately 11 days', 'lunar calendar', 'saudi calendar', 'solar year', 'lunar window']
+    },
+'F-SEASON-HAJJ-PAUSE': {
         'name': 'Pre-Hajj Umrah Operational Pause & Border Closure Directives (Shawwal/Dhul Qadah Cutoff)',
         'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)',
         'subject_nouns': ['hajj pause', 'umrah pause', 'season closure', 'border closure', 'hajj season', 'closed for several weeks', 'visa pause', 'hajj cutoff', 'paused', 'pause', 'blackout during hajj season'],
