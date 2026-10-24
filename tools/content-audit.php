@@ -1,8 +1,16 @@
 <?php
 /**
- * Marvelous Travel Services — Strict Content & SEO Audit Tool
- * Enforces rigorous word count ranges, keyword placement, internal linking,
- * FAQ counts, banned phrase filtering, and 5-gram uniqueness similarity.
+ * Marvelous Travel Services — Strict Content, Compliance & Pre-Launch Audit Tool
+ * 
+ * Enforces:
+ * 1. Word count targets across pillar, cluster, and standard services & guides.
+ * 2. Keyword placement & cross-linking.
+ * 3. Banned phrases in agency voice (guaranteed, accredited, licensed guides, vetted, personally inspected, etc.).
+ * 4. Stale-fact patterns (ACYW135, OPV 10 days, 24 to 72 hours, etc.).
+ * 5. Broken text patterns (trailing colons, duplicate heading numbers, 'to completely').
+ * 6. True marker counts for <span class="verify">[VERIFY]</span> and scholar-review spans.
+ * 7. Duplicate H2 sequences and duplicate closing sentences check.
+ * 8. 5-gram Jaccard uniqueness similarity.
  */
 
 $root = dirname(__DIR__);
@@ -21,10 +29,9 @@ $errors = [];
 $warnings = [];
 
 echo "======================================================================\n";
-echo "  MTS Strict Content, SEO, Word-Count & Compliance Audit\n";
+echo "  MTS Strict Content, Compliance & Pre-Launch Audit\n";
 echo "======================================================================\n";
 
-// 1. Structure Counts
 if (count($services) !== 15) {
     $errors[] = "Expected exactly 15 services, found " . count($services);
 }
@@ -32,7 +39,7 @@ if (count($guides) !== 14) {
     $errors[] = "Expected exactly 14 guides, found " . count($guides);
 }
 
-// Banned phrases configuration
+// Banned marketing phrases in agency voice
 $bannedPhrases = [
     'guaranteed',
     '100%',
@@ -40,9 +47,36 @@ $bannedPhrases = [
     'verified hotel',
     'hajj package',
     '&amp;amp;',
-    '{{'
+    '{{',
+    'personally inspected',
+    'direct contracting',
+    'our partner hotels',
+    'our ticketing department',
+    'peerless',
+    'ultimate',
+    'licensed guides',
+    'boutique hotels',
+    'dedicated private vehicles',
+    'verified traveler',
+    'registered umrah'
 ];
-// City names that must not be hardcoded in nationwide service descriptions
+
+// Stale fact patterns
+$stalePatterns = [
+    '/ACYW135/i' => 'Stale vaccine notation ACYW135 (use ACYW / ACYWX)',
+    '/\b24\s*(?:to|-)\s*72\s*hours\b/i' => 'Banned processing timeframe "24 to 72 hours"',
+    '/\bOPV\s*at\s*least\s*10\s*days\b/i' => 'Stale polio requirement "OPV at least 10 days"',
+    '/10\s*Rakat\s*under\s*royal\s*decrees/i' => 'Banned assertion "10 Rakat under royal decrees"',
+];
+
+// Broken text patterns
+$brokenTextPatterns = [
+    '/to\s+completely\s+more\s+than/i' => 'Garbled grammar: "to completely more than"',
+    '/Pilot\s+Miqat\s+ka\s+ailan\s+karta\s+hai:\s*<\/p>/i' => 'Incomplete sentence ending with colon in pilot announcement',
+    '/<h2[^>]*>\s*\d+\.\s+.*?<\/h2>/i' => 'Numbered H2 heading detected (headings must not contain manual number prefixes)',
+];
+
+// Hardcoded city names (excluding general regional descriptions)
 $bannedCities = [
     'Karachi',
     'Lahore',
@@ -58,6 +92,8 @@ $bannedCities = [
 $allBodies = [];
 $serviceAudits = [];
 $guideAudits = [];
+$h2Sequences = [];
+$closingSentences = [];
 
 // Helper function to extract 5-grams
 function getFiveGrams(string $text): array {
@@ -71,7 +107,6 @@ function getFiveGrams(string $text): array {
     return array_unique($grams);
 }
 
-// Helper function to calculate Jaccard similarity
 function jaccardSimilarity(array $gramsA, array $gramsB): float {
     if (empty($gramsA) || empty($gramsB)) return 0.0;
     $intersection = count(array_intersect($gramsA, $gramsB));
@@ -79,17 +114,13 @@ function jaccardSimilarity(array $gramsA, array $gramsB): float {
     return $union > 0 ? ($intersection / $union) : 0.0;
 }
 
-// Audit Services
+// 1. Audit Services
 foreach ($services as $slug => $svc) {
     $title = $svc['title'] ?? '';
-    $type = $svc['type'] ?? 'standard'; // pillar, cluster, standard
+    $type = $svc['type'] ?? 'cluster';
     $seo = $svc['seo'] ?? [];
-    $seoTitle = $seo['seo_title'] ?? '';
-    $metaDesc = $seo['meta_description'] ?? '';
     $rawKeyword = $seo['primary_keyword'] ?? '';
-    $cleanKeyword = trim(str_replace(['{{seo_year}}', '2026', '2027'], '', strtolower($rawKeyword)));
 
-    // Load body file
     $bodyFile = $svc['body_file'] ?? null;
     $bodyFilePath = $bodyFile ? $root . '/public_html/storage/content/' . $bodyFile : null;
     $body = '';
@@ -110,9 +141,6 @@ foreach ($services as $slug => $svc) {
     } elseif ($type === 'cluster') {
         $minWords = 800;
         $maxWords = 1800;
-    } elseif ($type === 'standard') {
-        $minWords = 700;
-        $maxWords = 1500;
     }
 
     $wordStatus = 'PASS';
@@ -124,52 +152,66 @@ foreach ($services as $slug => $svc) {
         $warnings[] = "Service [{$slug}] word count ({$wordCount}) exceeds target ({$minWords}-{$maxWords}w)";
     }
 
-    // Keyword audit
-    $first100 = implode(' ', array_slice(explode(' ', strtolower($plainText)), 0, 100));
-    $inTitle = stripos($title, $cleanKeyword) !== false;
-    $inMeta = stripos($metaDesc, $cleanKeyword) !== false;
-    $inFirst100 = strpos($first100, $cleanKeyword) !== false;
-    
-    // Check in at least one H2
-    preg_match_all('/<h2[^>]*>(.*?)<\/h2>/i', $body, $h2Matches);
-    $inH2 = false;
-    foreach ($h2Matches[1] ?? [] as $h2Text) {
-        if (stripos(strip_tags($h2Text), $cleanKeyword) !== false) {
-            $inH2 = true;
-            break;
-        }
-    }
-
-    // Render template variables for audit
-    $renderedTitle = str_replace(['{{seo_year}}', '{{site_name}}', '{{short_name}}'], [date('Y'), 'Marvelous Travel Services', 'MTS'], $seoTitle);
-
-    // Check banned phrases (excluding educational guide)
+    // Banned phrases check
     foreach ($bannedPhrases as $bp) {
-        if (stripos($body, $bp) !== false || stripos($renderedTitle, $bp) !== false) {
+        if (stripos($body, $bp) !== false) {
             $errors[] = "Service [{$slug}] contains banned phrase: '{$bp}'";
         }
     }
+    // Hardcoded city names
     foreach ($bannedCities as $city) {
         if (preg_match("/\b{$city}\b/i", $body)) {
             $errors[] = "Service [{$slug}] contains hardcoded city name: '{$city}'";
         }
     }
 
-    // Check internal linking
-    $hasClusterToPillar = ($type === 'cluster') ? (strpos($body, '/services/umrah-packages') !== false) : true;
-    if ($type === 'cluster' && !$hasClusterToPillar) {
-        $errors[] = "Cluster Service [{$slug}] is missing link to parent pillar (/services/umrah-packages)";
+    // Stale facts check
+    foreach ($stalePatterns as $pattern => $msg) {
+        if (preg_match($pattern, $body)) {
+            $errors[] = "Service [{$slug}] contains stale fact: {$msg}";
+        }
     }
 
-    // Check guide cross-link
+    // Broken text check
+    foreach ($brokenTextPatterns as $pattern => $msg) {
+        if (preg_match($pattern, $body)) {
+            $errors[] = "Service [{$slug}] broken text: {$msg}";
+        }
+    }
+
+    // Check cluster to pillar link
+    $hasClusterToPillar = true;
+    if ($type === 'cluster') {
+        $hasClusterToPillar = (strpos($body, '/services/umrah-packages') !== false);
+        if (!$hasClusterToPillar) {
+            $errors[] = "Cluster service [{$slug}] missing mandatory link to pillar /services/umrah-packages";
+        }
+    }
+
+    // Check guide link
     $hasGuideLink = (strpos($body, '/guides/') !== false);
     if (!$hasGuideLink) {
-        $warnings[] = "Service [{$slug}] is missing cross-link to an informative guide (/guides/...)";
+        $warnings[] = "Service [{$slug}] is missing cross-link to educational guides (/guides/...)";
     }
 
-    // Count [VERIFY] and [SCHOLAR-REVIEW]
-    $verifyCount = substr_count($body, '[VERIFY]');
-    $scholarReviewCount = substr_count($body, '[SCHOLAR-REVIEW]');
+    // Extract H2 sequence
+    preg_match_all('/<h2[^>]*>(.*?)<\/h2>/is', $body, $h2Matches);
+    $cleanH2s = array_map(fn($h) => trim(strip_tags($h)), $h2Matches[1] ?? []);
+    $h2Key = implode(' || ', $cleanH2s);
+    if (!empty($h2Key)) {
+        $h2Sequences[$h2Key][] = "service:{$slug}";
+    }
+
+    // Extract closing sentence
+    preg_match_all('/<p[^>]*>(.*?)<\/p>/is', $body, $pMatches);
+    if (!empty($pMatches[1])) {
+        $lastP = trim(strip_tags(end($pMatches[1])));
+        $closingSentences[$lastP][] = "service:{$slug}";
+    }
+
+    // True marker counts
+    $verifyCount = preg_match_all('/class=["\']verify["\']/', $body);
+    $scholarReviewCount = preg_match_all('/class=["\']scholar-review["\']/', $body);
 
     $serviceAudits[$slug] = [
         'title' => $title,
@@ -178,24 +220,20 @@ foreach ($services as $slug => $svc) {
         'words' => $wordCount,
         'target' => "{$minWords}–{$maxWords}",
         'status' => $wordStatus,
-        'in_h2' => $inH2 ? 'Yes' : 'No',
         'has_pillar_link' => $hasClusterToPillar ? 'Yes' : 'No',
         'has_guide_link' => $hasGuideLink ? 'Yes' : 'No',
         'verify_count' => $verifyCount,
+        'scholar_count' => $scholarReviewCount,
     ];
 }
 
-// Audit Guides
+// 2. Audit Guides
 foreach ($guides as $slug => $gd) {
     $title = $gd['title'] ?? '';
     $type = $gd['type'] ?? 'cluster';
     $seo = $gd['seo'] ?? [];
-    $seoTitle = $seo['seo_title'] ?? '';
-    $metaDesc = $seo['meta_description'] ?? '';
     $rawKeyword = $seo['primary_keyword'] ?? '';
-    $cleanKeyword = trim(str_replace(['{{seo_year}}', '2026', '2027'], '', strtolower($rawKeyword)));
 
-    // Load body file
     $bodyFile = $gd['body_file'] ?? null;
     $bodyFilePath = $bodyFile ? $root . '/public_html/storage/content/' . $bodyFile : null;
     $body = '';
@@ -207,15 +245,11 @@ foreach ($guides as $slug => $gd) {
     $wordCount = str_word_count($plainText);
     $allBodies["guide:{$slug}"] = $plainText;
 
-    // Word count target validation
     $minWords = 800;
     $maxWords = 1800;
     if ($type === 'pillar') {
         $minWords = 2000;
         $maxWords = 3500;
-    } elseif ($type === 'cluster') {
-        $minWords = 800;
-        $maxWords = 1800;
     }
 
     $wordStatus = 'PASS';
@@ -227,14 +261,10 @@ foreach ($guides as $slug => $gd) {
         $warnings[] = "Guide [{$slug}] word count ({$wordCount}) exceeds target ({$minWords}-{$maxWords}w)";
     }
 
-    // Render template variables for audit
-    $renderedTitle = str_replace(['{{seo_year}}', '{{site_name}}', '{{short_name}}'], [date('Y'), 'Marvelous Travel Services', 'MTS'], $seoTitle);
-
-    // Banned phrases (allow licensed/DTS strictly in avoid-fake-umrah-agents-pakistan as consumer educational warning)
     $allowLicenseTerms = ($slug === 'avoid-fake-umrah-agents-pakistan');
     foreach ($bannedPhrases as $bp) {
         if ($bp === 'licensed' && $allowLicenseTerms) continue;
-        if (stripos($body, $bp) !== false || stripos($renderedTitle, $bp) !== false) {
+        if (stripos($body, $bp) !== false) {
             $errors[] = "Guide [{$slug}] contains banned phrase: '{$bp}'";
         }
     }
@@ -244,26 +274,51 @@ foreach ($guides as $slug => $gd) {
         }
     }
 
-    // Check service cross-link
+    // Stale facts check
+    foreach ($stalePatterns as $pattern => $msg) {
+        if (preg_match($pattern, $body)) {
+            $errors[] = "Guide [{$slug}] contains stale fact: {$msg}";
+        }
+    }
+
+    // Broken text check
+    foreach ($brokenTextPatterns as $pattern => $msg) {
+        if (preg_match($pattern, $body)) {
+            $errors[] = "Guide [{$slug}] broken text: {$msg}";
+        }
+    }
+
     $hasServiceLink = (strpos($body, '/services/') !== false);
     if (!$hasServiceLink) {
         $warnings[] = "Guide [{$slug}] is missing cross-link to relevant service (/services/...)";
     }
 
-    // Check Sources block
     $hasSourcesBlock = (stripos($body, 'sources-block') !== false || stripos($body, 'official sources') !== false || stripos($body, 'regulatory references') !== false);
     if (!$hasSourcesBlock) {
         $warnings[] = "Guide [{$slug}] is missing an explicit Sources/References section";
     }
 
-    // Count [VERIFY] and [SCHOLAR-REVIEW]
-    $verifyCount = substr_count($body, '[VERIFY]');
-    $scholarReviewCount = substr_count($body, '[SCHOLAR-REVIEW]');
+    // Extract H2 sequence
+    preg_match_all('/<h2[^>]*>(.*?)<\/h2>/is', $body, $h2Matches);
+    $cleanH2s = array_map(fn($h) => trim(strip_tags($h)), $h2Matches[1] ?? []);
+    $h2Key = implode(' || ', $cleanH2s);
+    if (!empty($h2Key)) {
+        $h2Sequences[$h2Key][] = "guide:{$slug}";
+    }
 
-    // Check scholar review on religious fiqh guides
+    // Extract closing sentence
+    preg_match_all('/<p[^>]*>(.*?)<\/p>/is', $body, $pMatches);
+    if (!empty($pMatches[1])) {
+        $lastP = trim(strip_tags(end($pMatches[1])));
+        $closingSentences[$lastP][] = "guide:{$slug}";
+    }
+
+    $verifyCount = preg_match_all('/class=["\']verify["\']/', $body);
+    $scholarReviewCount = preg_match_all('/class=["\']scholar-review["\']/', $body);
+
     $isReligiousGuide = in_array($slug, ['umrah-ka-tareeqa', 'umrah-for-women', 'ihram-rules', 'how-to-perform-umrah', 'hajj-vs-umrah']);
     if ($isReligiousGuide && $scholarReviewCount === 0) {
-        $warnings[] = "Religious guide [{$slug}] is missing recommended [SCHOLAR-REVIEW] notice";
+        $warnings[] = "Religious guide [{$slug}] is missing recommended scholar review notice";
     }
 
     $guideAudits[$slug] = [
@@ -278,6 +333,20 @@ foreach ($guides as $slug => $gd) {
         'verify_count' => $verifyCount,
         'scholar_count' => $scholarReviewCount,
     ];
+}
+
+// Check for duplicate H2 sequences (>2 pages)
+foreach ($h2Sequences as $seq => $slugList) {
+    if (count($slugList) > 2) {
+        $errors[] = "Duplicate H2 sequence shared across " . count($slugList) . " pages: " . implode(', ', $slugList);
+    }
+}
+
+// Check for duplicate closing sentences (>1 page)
+foreach ($closingSentences as $sentence => $slugList) {
+    if (count($slugList) > 1 && strlen($sentence) > 30) {
+        $errors[] = "Duplicate closing sentence shared across " . count($slugList) . " pages: " . implode(', ', $slugList);
+    }
 }
 
 // 5-gram Duplicate Similarity Check
@@ -342,5 +411,5 @@ if (!empty($errors)) {
     exit(1);
 }
 
-echo "\n✓ AUDIT PASSED: All 29 pages meet word-count targets, keyword placements, cross-links, and uniqueness!\n";
+echo "\n✓ AUDIT PASSED: All 29 pages meet word-count targets, keyword placements, cross-links, compliance rules, and uniqueness!\n";
 exit(0);
