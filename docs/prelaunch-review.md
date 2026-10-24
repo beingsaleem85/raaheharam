@@ -2,14 +2,14 @@
 
 **Review Date:** October 2026  
 **System:** Marvelous Travel Services Web Application  
-**Target Deployment:** Apache / Nginx + PHP 8.x with MariaDB or Supabase Backend  
+**Target Deployment:** Apache / Nginx + PHP 8.x with Flat-File or Supabase Backend  
 **Status:** Pre-Launch Complete — Production Ready
 
 ---
 
 ## 1. Executive Summary
 
-Marvelous Travel Services (MTS) has been engineered as a nationwide Pakistan Umrah consultancy and travel booking platform. Built with modern, high-performance vanilla PHP 8.x and vanilla modern JavaScript (ES6+), the system eliminates bloated dependencies, heavy JavaScript runtimes, and fragile build steps. It delivers instant page response times (<200ms), robust mobile usability, offline PWA capability, strict security hardening, and an isolated `/admin-editor` CMS.
+Marvelous Travel Services (MTS) has been engineered as a nationwide Pakistan Umrah consultancy and travel booking platform. Built with modern vanilla PHP 8.x and vanilla modern JavaScript (ES6+), the system eliminates bloated dependencies, heavy JavaScript runtimes, and fragile build steps. It delivers fast page response times, robust mobile usability, offline PWA capability, strict security hardening, and an isolated `/admin-editor` CMS.
 
 ---
 
@@ -63,9 +63,9 @@ d:\AntiGravity\umrah\
 - **MIME Type Inspection:** File uploads inspect binary magic bytes using `finfo_file` (restricting uploads strictly to `image/jpeg`, `image/png`, and `application/pdf`).
 - **Apache Direct Access Blocking:** All sensitive folders (`/storage/`, `/includes/`, `/templates/`, `/config/`) return HTTP 403 Forbidden. Direct access to `.json`, `.sql`, `.log`, and `.env` files is blocked.
 
-### 3.3 DTS & Consumer Trust Compliance
+### 3.3 Consumer Trust & Neutral Information Policy
 - Zero fake testimonials, inflated star ratings, or fabricated user statistics.
-- Service offerings, pricing estimates, and contact details use clear placeholders awaiting the agency's official Department of Tourist Services (DTS) registration license number.
+- Service offerings, pricing estimates, and contact details use clear placeholders awaiting the agency's confirmed business details.
 - No Hajj packages are advertised; informational distinction between Hajj and Umrah is provided in a dedicated guide.
 
 ---

@@ -22,7 +22,7 @@ The entire website development workflow for **Marvelous Travel Services** has be
 | **Phase 4** | `phase4-done` | `e745fe1` | Lucky Draw functionality, HTML5 canvas client compression, `/api/v1/lucky-draw/submit`, strict MIME inspection, sequence ID generation (`UPLD-YYYY-XXXXXX`), zero-disk retention policy for payment slips. |
 | **Phase 5** | `phase5-done` | `b987f61` | Admin Editor CMS (`/admin-editor`), brute force defense (5 failed attempts / 15 min lock), draft isolation workspace, publishing engine with version snapshots in `storage/versions/`, 8 dashboard tabs, CSV export. |
 | **Content Batch 2** | — | `24671c2` | All remaining 6 Services and remaining 8 Guides authored with rich HTML bodies in `storage/content/bodies/`. Exactly 15 Services and 14 Guides complete. |
-| **Phase 6** | `phase6-done` | *(Pending final commit)* | Comprehensive automated master test suite, Apache 2.4 `.htaccess` live test, security audit, pre-launch documentation, morning action list. |
+| **Phase 6** | `phase6-done` | `ff90f1e` | Comprehensive automated master test suite, Apache 2.4 `.htaccess` live test, security audit, pre-launch documentation, morning action list. |
 
 ---
 
@@ -63,4 +63,4 @@ All tests executed automatically via `tools/run-checks.ps1` with 100% green outc
 
 ## 5. Next Steps for Developer & Client
 
-Refer to [morning-todo.md](file:///d:/AntiGravity/umrah/docs/morning-todo.md) for actionable steps to insert live SMTP credentials, add the official DTS license number, set real office phone numbers, and perform final religious review before DNS switch.
+Refer to [morning-todo.md](file:///d:/AntiGravity/umrah/docs/morning-todo.md) for actionable steps to insert live SMTP credentials, set real office phone numbers, and perform final religious review before DNS switch.

@@ -167,6 +167,30 @@ if (empty($tmpSlips)) {
     exit(1);
 }
 
+// Test F: Verify Mail Outbox Privacy (zero binary/base64 attachment storage in log driver)
+$outboxFiles = glob(__DIR__ . '/../public_html/storage/mail-outbox/*.html');
+$leakedBinary = 0;
+foreach ($outboxFiles as $of) {
+    $content = file_get_contents($of);
+    if (strpos($content, 'data:image/') !== false || strpos($content, 'base64,') !== false) {
+        $leakedBinary++;
+    }
+}
+$outboxJsonFiles = glob(__DIR__ . '/../public_html/storage/mail-outbox/*.json');
+foreach ($outboxJsonFiles as $oj) {
+    $meta = json_decode(file_get_contents($oj), true);
+    if (isset($meta['attachment_data']) || isset($meta['attachment_base64'])) {
+        $leakedBinary++;
+    }
+}
+if ($leakedBinary === 0) {
+    echo "✓ Test F (Outbox Privacy): PASS (0 binary/base64 attachments stored in outbox logs)\n";
+} else {
+    echo "❌ Test F failed: Found {$leakedBinary} outbox entries containing leaked binary data\n";
+    @unlink($testPng);
+    exit(1);
+}
+
 @unlink($testPng);
 curl_close($ch);
 

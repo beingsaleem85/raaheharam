@@ -24,9 +24,8 @@ Project root ya `config/config.php` mein apne asli credentials add karein:
 
 ## 2. Business Details aur Placeholders (`/admin-editor` ya `site-content.json`)
 
-Admin Dashboard `/admin-editor` par login karein (User: `admin`, Pass: `[ADMIN-PASSWORD-REDACTED]`) aur **Brand Settings** tab mein ye cheezein update karein:
+Admin Dashboard `/admin-editor` par login karein aur **Brand Settings** tab mein ye cheezein update karein:
 
-- [ ] **DTS License Number:** Apni official Department of Tourist Services (DTS) registration number darj karein.
 - [ ] **Contact Numbers:**
   - Official WhatsApp number (jis par customer chat shuru karein)
   - Official phone/landline number
@@ -40,20 +39,23 @@ Admin Dashboard `/admin-editor` par login karein (User: `admin`, Pass: `[ADMIN-P
 
 ## 3. Mazhabi Rehnumai (Aalim Review)
 
-Tamam religious guides authentic Hanfi/Sunnah references ke mutabiq likhi gayi hain. Launch se pehle kisi mustanad Aalim-e-Deen se in 3 guides ka aik sar-sari jaiza dilwa lein:
+Religious guides aam mashhoor maroof manasik ke mutabiq likhi gayi hain. Launch se pehle kisi mustanad Aalim-e-Deen se in 5 guides ka aik sar-sari jaiza dilwa lein:
 
+- [ ] `/guides/how-to-perform-umrah` (Complete step-by-step rituals)
 - [ ] `/guides/umrah-ka-tareeqa` (Roman Urdu guide with Arabic Duas)
 - [ ] `/guides/umrah-for-women` (Mahram rulings, Rawdah timings, and menses concessions)
 - [ ] `/guides/ihram-rules` (Prohibitions, permissible acts, and Dam/Sadaqah rulings)
+- [ ] `/guides/hajj-vs-umrah` (Informational comparison between Hajj and Umrah)
 
 ---
 
-## 4. Admin Security
+## 4. Admin Account
 
-- [ ] **Admin Password Change:** CLI tool chala kar ya code se default temporary password (`[ADMIN-PASSWORD-REDACTED]`) ko apne secret strong password mein badal dein:
+- [ ] **Admin Account Creation:** Pehla admin user command-line utility se banayein:
   ```powershell
-  & "D:\xamp\php\php.exe" tools/create-admin.php admin "ApnaNayaPassword123!"
+  & "D:\xamp\php\php.exe" tools/create-admin.php
   ```
+  *(CLI tool interactive hidden prompt ke zariye password poochay ga. Koi default hardcoded password nahi hai).*
 
 ---
 

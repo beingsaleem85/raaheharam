@@ -62,6 +62,9 @@ if ($LASTEXITCODE -ne 0) { Write-Host "Lucky draw test failed."; exit 1 }
 & $phpPath tools/test-admin-editor.php
 if ($LASTEXITCODE -ne 0) { Write-Host "Admin editor test failed."; exit 1 }
 
+& $phpPath tools/test-schema-jsonld.php
+if ($LASTEXITCODE -ne 0) { Write-Host "Schema JSON-LD test failed."; exit 1 }
+
 # 5. Apache .htaccess Live Verification
 Write-Host "[5/6] Running Apache .htaccess Verification..."
 $apacheExe = "D:\xamp\apache\bin\httpd.exe"

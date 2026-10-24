@@ -55,26 +55,38 @@ if (!str_starts_with($orgLogo, 'http')) {
 }
 
 $orgSchema = [
-    '@type' => 'TravelAgency',
+    '@type' => 'Organization',
     '@id' => "{$baseUrl}/#organization",
     'name' => $siteName,
     'url' => $baseUrl,
     'logo' => $orgLogo,
     'description' => $settings['tagline'] ?? 'Trusted Umrah & Travel Services Across Pakistan',
-    'address' => [
-        '@type' => 'PostalAddress',
-        'addressCountry' => 'PK'
-    ]
 ];
-if (!empty($settings['phone']) && !str_contains($settings['phone'], 'XX')) {
-    $orgSchema['telephone'] = $settings['phone'];
+
+// Only output address if an authentic, non-placeholder address is configured
+$rawAddress = trim($settings['address'] ?? '');
+if (!empty($rawAddress) && !str_contains($rawAddress, '[') && !str_contains($rawAddress, 'Office Address')) {
+    $orgSchema['address'] = [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $rawAddress,
+        'addressCountry' => 'PK'
+    ];
 }
-if (!empty($settings['email']) && !str_contains($settings['email'], 'example.com')) {
-    $orgSchema['email'] = $settings['email'];
+
+// Only output phone if authentic, non-placeholder phone is configured
+$rawPhone = trim($settings['phone'] ?? '');
+if (!empty($rawPhone) && !str_contains($rawPhone, 'XX') && !str_contains($rawPhone, '03000000000')) {
+    $orgSchema['telephone'] = $rawPhone;
+}
+
+// Only output email if authentic, non-placeholder email is configured
+$rawEmail = trim($settings['email'] ?? '');
+if (!empty($rawEmail) && !str_contains($rawEmail, 'example.com')) {
+    $orgSchema['email'] = $rawEmail;
 }
 $jsonLdGraph[] = $orgSchema;
 
-// 2. WebSite Schema (with SearchAction)
+// 2. WebSite Schema (SearchAction omitted since /services?q= search is not implemented)
 $jsonLdGraph[] = [
     '@type' => 'WebSite',
     '@id' => "{$baseUrl}/#website",
@@ -82,11 +94,6 @@ $jsonLdGraph[] = [
     'name' => $siteName,
     'description' => $settings['tagline'] ?? '',
     'publisher' => ['@id' => "{$baseUrl}/#organization"],
-    'potentialAction' => [
-        '@type' => 'SearchAction',
-        'target' => "{$baseUrl}/services?q={search_term_string}",
-        'query-input' => 'required name=search_term_string'
-    ]
 ];
 
 // 3. BreadcrumbList Schema (Sub-pages)
