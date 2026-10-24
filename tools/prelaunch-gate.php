@@ -7,8 +7,13 @@
  *  - Presence of [VERIFY] markers in published content bodies, with breakdown of distinct fact categories
  *  - Detection of untagged [VERIFY] tags lacking a data-fact attribute (hard failure)
  *  - Presence of unreplaced price placeholders (Rs. ___)
- *  - Presence of unreplaced contact/business placeholders
- *  - Configuration integrity
+ *  - Presence of unreplaced contact/business placeholders (address, phone, email)
+ *  - Lucky draw bank details placeholders (bank name, account title, IBAN)
+ *  - Scholar review sign-offs for the 7 religious pages
+ *  - Placeholder logos still in use
+ *  - site.base_url empty or containing localhost
+ *  - Template leftovers ({{ or }}) in rendered public pages
+ *  - Warnings: missing config.php (when running locally), empty GA4/GSC, empty social links
  * 
  * Exits with status 1 if any launch blocker remains.
  * Exits with status 0 ONLY when all items are production-ready.
@@ -23,8 +28,10 @@ if (!file_exists($contentFile)) {
 
 $data = json_decode(file_get_contents($contentFile), true);
 $settings = $data['settings'] ?? [];
+$pages = $data['pages'] ?? [];
 $services = $data['services'] ?? [];
 $guides = $data['guides'] ?? [];
+$signoffs = $data['review_signoff'] ?? [];
 
 $blockers = [];
 $warnings = [];
@@ -54,7 +61,6 @@ foreach ($bodyDirs as $dir) {
             $totalVerify += $vCount;
             $verifyFiles[basename($f)] = $vCount;
             
-            // Check for data-fact attribute
             foreach ($matches[0] as $tag) {
                 if (preg_match('/data-fact=["\']([^"\']+)["\']/', $tag, $factMatch)) {
                     $distinctFacts[$factMatch[1]] = ($distinctFacts[$factMatch[1]] ?? 0) + 1;
@@ -74,7 +80,7 @@ if ($totalVerify > 0) {
     $factCount = count($distinctFacts);
     $pageCount = count($verifyFiles);
     
-    // Extract sentence count from docs/owner-verify-list.md if present
+    // Extract sentence count from docs/owner-verify-list.md
     $sentenceCount = $totalVerify;
     $verifyDoc = $root . '/docs/owner-verify-list.md';
     if (file_exists($verifyDoc)) {
@@ -119,12 +125,127 @@ if (str_contains($email, 'example.com') || empty($email)) {
     $blockers[] = "Business contact email is still an example placeholder: '{$email}'";
 }
 
-// 4. Report Gate Status
+// 4. Lucky Draw Bank Details Placeholders
+$ldData = $pages['lucky-draw'] ?? [];
+$bankName = $ldData['bank_name'] ?? '';
+$accountTitle = $ldData['account_title'] ?? '';
+$iban = $ldData['iban'] ?? '';
+$accountNumber = $ldData['account_number'] ?? '';
+
+if (str_contains($bankName, '[') || empty($bankName)) {
+    $blockers[] = "Lucky Draw bank name is still a placeholder: '{$bankName}'";
+}
+if (str_contains($accountTitle, '[') || empty($accountTitle)) {
+    $blockers[] = "Lucky Draw account title is still a placeholder: '{$accountTitle}'";
+}
+if (str_contains($iban, 'XX') || str_contains($iban, '00000000') || empty($iban)) {
+    $blockers[] = "Lucky Draw IBAN is still a placeholder: '{$iban}'";
+}
+
+// 5. Scholar Review Sign-Off (7 religious pages)
+$requiredSignoffs = [
+    'how-to-perform-umrah' => 'Guide: How to Perform Umrah',
+    'umrah-ka-tareeqa' => 'Guide: Umrah Ka Tareeqa',
+    'ihram-rules' => 'Guide: Ihram Rules',
+    'umrah-for-women' => 'Guide: Umrah for Women',
+    'hajj-vs-umrah' => 'Guide: Hajj vs Umrah',
+    'ramadan-umrah-packages' => 'Service: Ramadan Umrah Packages',
+    '15-days-umrah-package' => 'Service: 15 Days Umrah Package'
+];
+
+$missingSignoffs = [];
+foreach ($requiredSignoffs as $slug => $label) {
+    $signoff = $signoffs[$slug] ?? null;
+    if (!$signoff || empty(trim($signoff['name'] ?? '')) || empty(trim($signoff['date'] ?? ''))) {
+        $missingSignoffs[] = "{$label} (`{$slug}`)";
+    }
+}
+
+if (!empty($missingSignoffs)) {
+    $blockers[] = "Missing scholar review sign-off on " . count($missingSignoffs) . " religious pages: " . implode(', ', $missingSignoffs) . ". (Store in site-content.json -> review_signoff).";
+}
+
+// 6. Placeholder Logos Still in Use
+$logoHeader = $settings['logo_header'] ?? '';
+$logoFooter = $settings['logo_footer'] ?? '';
+
+if (stripos($logoHeader, 'placeholder') !== false || empty($logoHeader)) {
+    $blockers[] = "Placeholder header logo is still configured: '{$logoHeader}'.";
+}
+if (stripos($logoFooter, 'placeholder') !== false || empty($logoFooter)) {
+    $blockers[] = "Placeholder footer logo is still configured: '{$logoFooter}'.";
+}
+
+// 7. Base URL Configuration
+$configFile = $root . '/config/config.php';
+$baseUrl = '';
+$isLocalEnv = true;
+
+if (file_exists($configFile)) {
+    $config = require $configFile;
+    $baseUrl = $config['site']['base_url'] ?? '';
+    $env = $config['site']['environment'] ?? 'production';
+    $isLocalEnv = ($env === 'development' || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1'));
+} else {
+    $baseUrl = $settings['base_url'] ?? '';
+}
+
+if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
+    $blockers[] = "Site base URL is unconfigured or pointing to localhost: '{$baseUrl}' (Must be set to production domain).";
+}
+
+// 8. Template Leftovers in Rendered Public Pages
+$renderedRoutes = ['/', '/services', '/guides', '/contact', '/about', '/privacy', '/terms', '/faqs', '/umrah-package-lucky-draw'];
+foreach (glob($root . '/public_html/storage/content/bodies/*/*.html') as $bf) {
+    $renderedRoutes[] = '/' . basename(dirname($bf)) . '/' . basename($bf, '.html');
+}
+
+$templateLeftovers = [];
+// Sample key routes for leftovers
+$sampleRoutes = ['/', '/services', '/guides', '/contact', '/umrah-package-lucky-draw', '/guides/how-to-perform-umrah', '/services/umrah-packages'];
+foreach ($sampleRoutes as $r) {
+    $resp = @file_get_contents('http://127.0.0.1:8000' . $r);
+    if ($resp && preg_match_all('/\{\{[^}]+\}\}/', $resp, $lm)) {
+        foreach ($lm[0] as $match) {
+            $templateLeftovers[] = "Route '{$r}' contains leftover '{$match}'";
+        }
+    }
+}
+
+if (!empty($templateLeftovers)) {
+    $blockers[] = "Found " . count($templateLeftovers) . " template tag leftovers ({{...}}) in rendered pages: " . implode('; ', array_slice($templateLeftovers, 0, 3));
+}
+
+// 9. Warnings (Non-Blocking for local testing, mandatory awareness for production)
+if (!file_exists($configFile)) {
+    $warnings[] = "config/config.php is missing locally (expected on fresh deployment before Step 5).";
+}
+
+$ga4Id = $settings['ga4_id'] ?? '';
+$gscToken = $settings['gsc_verification'] ?? '';
+if (empty($ga4Id) || empty($gscToken)) {
+    $warnings[] = "Analytics / Search Console tokens are empty (GA4: '" . ($ga4Id ?: 'empty') . "', GSC: '" . ($gscToken ?: 'empty') . "').";
+}
+
+$socials = array_filter($settings['social_links'] ?? []);
+if (empty($socials)) {
+    $warnings[] = "Social media links are empty or unconfigured.";
+}
+
+// 10. Report Gate Status
 echo "PRE-LAUNCH GATE AUDIT RESULTS:\n";
 echo "----------------------------------------------------------------------\n";
 
+if (!empty($warnings)) {
+    echo "PRE-LAUNCH WARNINGS (" . count($warnings) . "):\n";
+    foreach ($warnings as $w) {
+        echo "  - ⚠️  {$w}\n";
+    }
+    echo "\n";
+}
+
 if (empty($blockers)) {
-    echo "ALL PRE-LAUNCH GATES PASSED!\n";
+    echo "✓ ALL PRE-LAUNCH GATES PASSED!\n";
     echo "The site is configured with live vendor data and ready for production deployment.\n";
     exit(0);
 } else {
@@ -134,7 +255,8 @@ if (empty($blockers)) {
     }
     echo "\nNext Steps for Owner & Admin:\n";
     echo "  - Follow instructions in docs/morning-todo.md & docs/owner-verify-list.md\n";
+    echo "  - Obtain religious scholar sign-off for the 7 marked pages\n";
     echo "  - Confirm vendor rates and resolve data-fact tags\n";
-    echo "  - Provide live business contacts in /admin-editor or site-content.json\n\n";
+    echo "  - Provide live business contacts & banking in /admin-editor or site-content.json\n\n";
     exit(1);
 }

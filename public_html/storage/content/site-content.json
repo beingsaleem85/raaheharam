@@ -1684,5 +1684,35 @@
             },
             "body_file": "bodies/guides/avoid-fake-umrah-agents-pakistan.html"
         }
+    },
+    "review_signoff": {
+        "how-to-perform-umrah": {
+            "name": "",
+            "date": ""
+        },
+        "umrah-ka-tareeqa": {
+            "name": "",
+            "date": ""
+        },
+        "ihram-rules": {
+            "name": "",
+            "date": ""
+        },
+        "umrah-for-women": {
+            "name": "",
+            "date": ""
+        },
+        "hajj-vs-umrah": {
+            "name": "",
+            "date": ""
+        },
+        "ramadan-umrah-packages": {
+            "name": "",
+            "date": ""
+        },
+        "15-days-umrah-package": {
+            "name": "",
+            "date": ""
+        }
     }
 }

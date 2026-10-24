@@ -20,12 +20,13 @@ flowchart TD
 
 1. **Step 1: Confirm Facts & Business Details:**
    - Run `php tools/prelaunch-gate.php` initially and after each batch of content edits to monitor unresolved blockers.
+   - Review and confirm vendor claims in the [Owner Verification Registry](file:///d:/AntiGravity/umrah/docs/owner-verify-list.md) (`docs/owner-verify-list.md`), which catalogs all 54 granular fact categories and their exact source sentences.
    - Replace business contact placeholders (phone, physical address, banking, official email). Note: Company registration or DTS details should only be displayed if you actively choose to publish them.
-   - Note on confirmation markers: Custom `{{CONFIRM:...}}` template placeholders do not exist in the codebase; all unconfirmed items are marked with `<span class="verify" data-fact="F-xx">[VERIFY]</span>`.
+   - Note on confirmation markers: Custom `{{CONFIRM:...}}` template placeholders do not exist in the codebase; all unconfirmed items are marked with `<span class="verify" data-fact="F-xx">[VERIFY]</span>` and cataloged in [owner-verify-list.md](file:///d:/AntiGravity/umrah/docs/owner-verify-list.md).
    - Upload official brand logos and authentic hero photography (replacing placeholder gradients/SVGs).
    - Configure live social media URLs in site settings.
    - Set up Google Search Console verification token (`gsc_verification`) and GA4 Measurement ID (`ga4_id`) in site settings.
-   - Scholar reviews and approves the 5 tagged religious guides and 2 service ritual sections.
+   - Scholar reviews and approves the 5 tagged religious guides and 2 service ritual sections (record sign-off in `/admin-editor` or `site-content.json` -> `review_signoff`).
 2. **Step 2: Run Local Automated Checks:** Execute `tools/run-checks.ps1` locally.
    > [!CAUTION]
    > **SERVER ENVIRONMENT SAFETY WARNING:** Never execute `tools/run-checks.ps1` or `php tools/reset-test-data.php` on the live production server. The test suites inject mock records and the reset tool wipes database tables/outbox logs.
@@ -41,15 +42,17 @@ flowchart TD
 
 Review and replace the following items in `public_html/storage/content/site-content.json` or via `/admin-editor`:
 
-| Field | Current Placeholder | Action Required |
+| Field | Current Placeholder in Store | Action Required |
 | :--- | :--- | :--- |
-| **Physical Address** | `[Shop/Office #, Building, Road, City, Pakistan]` | Enter registered commercial address or leave blank if operating purely online. |
+| **Physical Address** | `[Office Address, Pakistan]` | Enter registered commercial address or leave blank if operating purely online. |
 | **Phone / WhatsApp** | `03XX-XXXXXXX` | Provide dedicated customer support phone and active WhatsApp number. |
-| **Official Email** | `info@example.com` / `admin@example.com` | Provide active business domain mailboxes (e.g., `info@marveloustravelservices.com`). |
-| **Operating Hours** | `[Operating Hours, e.g. Mon–Sat 10:00 AM – 7:00 PM]` | Define actual client support hours and time zone. |
-| **Bank Account** | `[Bank Name, Title, Account Number, IBAN]` | Set official collection account details for lucky draw entry verification. |
-| **Package Prices** | `Rs. ___` | Replace placeholders with seasonal calculated package quotations. |
-| **Company Reg / DTS** | Optional | Add company registration details only if you choose to display them on the site. |
+| **Official Email** | `info@example.com` | Provide active business domain mailboxes (e.g., `info@marveloustravelservices.com`). |
+| **Operating Hours** | `[Working Hours]` | Define actual client support hours and time zone. |
+| **Bank Name** | `[Bank Name]` | Set official collection bank for lucky draw entry verification. |
+| **Account Title** | `[Account Title / MTS]` | Set official bank account title. |
+| **Account Number & IBAN** | `PK00XXXX0000000000000000` | Set official commercial IBAN and account number. |
+| **Package Prices** | `Rs. ___` (34 instances) | Replace placeholders with seasonal calculated package quotations. |
+| **Scholar Review** | 7 Unsigned Pages | Obtain signed review from qualified scholar for ritual guides. |
 
 ---
 

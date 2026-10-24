@@ -21,6 +21,7 @@ $pages = $content['pages'] ?? [];
 $services = $content['services'] ?? [];
 $guides = $content['guides'] ?? [];
 $faqs = $content['pages']['faqs']['faq_list'] ?? [];
+$signoffs = $content['review_signoff'] ?? [];
 $redirects = ContentRepository::getRedirects();
 
 // Lucky Draw entries & settings
@@ -325,6 +326,7 @@ $mediaList = ContentRepository::getMediaList();
         <li><a href="#brand" class="nav-tab-link" data-tab="brand">🏢 Brand &amp; Logos</a></li>
         <li><a href="#media" class="nav-tab-link" data-tab="media">🖼️ Media Manager</a></li>
         <li><a href="#faqs" class="nav-tab-link" data-tab="faqs">❓ FAQs (<?= count($faqs) ?>)</a></li>
+        <li><a href="#signoff" class="nav-tab-link" data-tab="signoff">📜 Scholar Sign-Off</a></li>
         <li><a href="#versions" class="nav-tab-link" data-tab="versions">⏱️ Version History</a></li>
       </ul>
       <div style="padding: 1rem 1.5rem; font-size: 0.75rem; color: #64748B; border-top: 1px solid rgba(255,255,255,0.1);">
@@ -1024,6 +1026,68 @@ $mediaList = ContentRepository::getMediaList();
         <!-- ========================================== -->
         <!-- TAB 9: VERSION HISTORY                     -->
         <!-- ========================================== -->
+                <!-- Scholar Sign-Off Tab -->
+        <section id="tab-signoff" class="tab-pane">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3 style="margin: 0; font-size: 1.15rem; color: #0F172A;">Religious Scholar Review &amp; Sign-Off</h3>
+                <p style="margin: 0.25rem 0 0 0; font-size: 0.85rem; color: #64748B;">Pre-launch requirement: Record formal verification from a recognized Islamic scholar for the 7 pages covering ritual obligations.</p>
+              </div>
+              <button id="btn-save-signoffs" class="btn btn-primary btn-sm">Save Sign-Offs</button>
+            </div>
+
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Page / Topic</th>
+                  <th>Type</th>
+                  <th>Scholar Name</th>
+                  <th>Review Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <?php
+                $signoffPages = [
+                    'how-to-perform-umrah' => ['How to Perform Umrah', 'Guide'],
+                    'umrah-ka-tareeqa' => ['Umrah Ka Tareeqa (Urdu)', 'Guide'],
+                    'ihram-rules' => ['Ihram Rules & Prohibitions', 'Guide'],
+                    'umrah-for-women' => ['Umrah for Women', 'Guide'],
+                    'hajj-vs-umrah' => ['Hajj vs Umrah Comparison', 'Guide'],
+                    'ramadan-umrah-packages' => ['Ramadan Umrah Packages (Taraweeh/Itikaf)', 'Service'],
+                    '15-days-umrah-package' => ['15 Days Umrah Package (Ritual Itinerary)', 'Service'],
+                ];
+                foreach ($signoffPages as $slug => $info):
+                    $curSignoff = $signoffs[$slug] ?? ['name' => '', 'date' => ''];
+                    $isSigned = !empty(trim($curSignoff['name'])) && !empty(trim($curSignoff['date']));
+                ?>
+                <tr>
+                  <td>
+                    <strong><?= htmlspecialchars($info[0], ENT_QUOTES, 'UTF-8') ?></strong>
+                    <div style="font-size: 0.78rem; color: #64748B;"><code><?= htmlspecialchars($slug, ENT_QUOTES, 'UTF-8') ?></code></div>
+                  </td>
+                  <td><span class="badge-pill" style="background: #E2E8F0; color: #334155;"><?= $info[1] ?></span></td>
+                  <td>
+                    <input type="text" class="form-control signoff-name" data-slug="<?= $slug ?>" placeholder="e.g. Mufti Muhammad Tariq" value="<?= htmlspecialchars($curSignoff['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" style="padding: 0.4rem 0.6rem; font-size: 0.88rem;">
+                  </td>
+                  <td>
+                    <input type="date" class="form-control signoff-date" data-slug="<?= $slug ?>" value="<?= htmlspecialchars($curSignoff['date'] ?? '', ENT_QUOTES, 'UTF-8') ?>" style="padding: 0.4rem 0.6rem; font-size: 0.88rem;">
+                  </td>
+                  <td>
+                    <?php if ($isSigned): ?>
+                      <span class="badge-pill badge-verified">✓ Signed Off</span>
+                    <?php else: ?>
+                      <span class="badge-pill badge-pending">Pending Review</span>
+                    <?php endif; ?>
+                  </td>
+                </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section id="tab-versions" class="tab-pane">
           <div class="admin-card">
             <h3 style="margin-top: 0;">Automated Version Snapshots (storage/versions/)</h3>

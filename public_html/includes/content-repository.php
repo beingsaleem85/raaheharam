@@ -438,6 +438,8 @@ class ContentRepository {
                 $draftJson['pages']['faqs']['faq_list'] = $data;
             } elseif ($type === 'lucky_draw') {
                 $draftJson['settings']['lucky_draw'] = array_merge($draftJson['settings']['lucky_draw'] ?? [], $data);
+            } elseif ($type === 'review_signoff') {
+                $draftJson['review_signoff'] = array_merge($draftJson['review_signoff'] ?? [], $data);
             }
         }
 
