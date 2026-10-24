@@ -65,6 +65,13 @@ Config::load();
 $timezone = Config::get('site.timezone', 'Asia/Karachi');
 date_default_timezone_set($timezone);
 
+// Global Security Response Headers
+if (!headers_sent() && php_sapi_name() !== 'cli') {
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+}
+
 // Secure Session Initialization
 if (session_status() === PHP_SESSION_NONE) {
     $lifetime = (int) Config::get('security.session_lifetime', 86400);
