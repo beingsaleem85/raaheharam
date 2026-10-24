@@ -369,6 +369,58 @@ for ($i = 0; $i < count($keys); $i++) {
     }
 }
 
+
+// 9. Estimate Consistency Audit Check (Canonical Ranges from docs/facts-registry.md)
+$allBodyFiles = array_merge(
+    glob($root . '/public_html/storage/content/bodies/services/*.html'),
+    glob($root . '/public_html/storage/content/bodies/guides/*.html')
+);
+
+$estimatePatterns = [
+    'Economy Meals (Daily)' => [
+        'regex' => '/SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)\s*(?:per\s*(?:person\s*)?per\s*day|per\s*day)/i',
+        'allowed' => ['35-60', '70-120', '150-250']
+    ],
+    'Laundry Cleaning' => [
+        'regex' => '/SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)\s*per\s*(?:wash|bag)/i',
+        'allowed' => ['15-30']
+    ],
+    'Tourist SIM Card' => [
+        'regex' => '/(?:sim|data\s+package)[^.\n]{0,25}SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)|SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)\s*(?:for\s+(?:an?\s+)?(?:stc|mobily|zain|tourist\s+sim|data\s+sim))/i',
+        'allowed' => ['60-100']
+    ],
+    'Local City Taxi' => [
+        'regex' => '/SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)\s*per\s*trip/i',
+        'allowed' => ['20-40']
+    ],
+    'Ziyarat Excursion Taxi' => [
+        'regex' => '/SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)\s*per\s*vehicle/i',
+        'allowed' => ['150-250']
+    ],
+    'Haramain Railway Train' => [
+        'regex' => '/SAR\s*(\d+)\s*(?:–|-|to)\s*SAR?\s*(\d+)\s*per\s*seat/i',
+        'allowed' => ['150-250']
+    ]
+];
+
+foreach ($allBodyFiles as $bf) {
+    $bContent = file_get_contents($bf);
+    $relFile = basename(dirname($bf)) . '/' . basename($bf);
+    
+    foreach ($estimatePatterns as $label => $spec) {
+        if (preg_match_all($spec['regex'], $bContent, $m, PREG_SET_ORDER)) {
+            foreach ($m as $match) {
+                $v1 = !empty($match[1]) ? $match[1] : ($match[3] ?? '');
+                $v2 = !empty($match[2]) ? $match[2] : ($match[4] ?? '');
+                $range = $v1 . '-' . $v2;
+                if (!in_array($range, $spec['allowed'])) {
+                    $errors[] = "Estimate Inconsistency [{$relFile}]: {$label} range 'SAR {$v1} – SAR {$v2}' contradicts canonical facts registry range (" . implode(' or ', $spec['allowed']) . ")";
+                }
+            }
+        }
+    }
+}
+
 // Generate Markdown Audit Report
 $md = "# Marvelous Travel Services — Comprehensive Content & SEO Audit Report\n\n";
 $md .= "**Audit Execution:** " . date('Y-m-d H:i:s') . "\n";

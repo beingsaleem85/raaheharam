@@ -16,7 +16,7 @@
 | **F-AIRLINE-INFANT-FARE** | Infant Airline Ticket Pricing (Under 24 Months, 10% Base Fare without Seat) | `IATA Passenger Tariff Standards / Operating Airlines` | `infant, 10%, 24 months` | 2 | `verify` |
 | **F-AIRLINE-OPERATORS-PAK** | Airlines Operating Scheduled Routes Between Pakistan and Saudi Arabia | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` | `airlines serving routes, pakistan international airlines (pia), airblue` | 1 | `verify` |
 | **F-AIRLINE-PNR-VERIFICATION** | Passenger Name Record (PNR) 6-Character E-Ticket Verification | `Global Airline Distribution Systems / Operating Airlines` | `pnr, 6-character, e-ticket` | 0 | `verify` |
-| **F-EXPENSE-LAUNDRY** | Hotel & Neighborhood Laundry Cleaning Expenses (SAR 15 – SAR 30 per Wash/Bag) | `Makkah & Madinah Local Consumer Service Surveys` | `laundry, sar 15, sar 30` | 5 | `verify` |
+| **F-EXPENSE-LAUNDRY** | Hotel & Neighborhood Laundry Cleaning Expenses (SAR 15 – SAR 30 per Wash/Bag) | `Makkah & Madinah Local Consumer Service Surveys` | `laundry, sar 15, sar 30` | 2 | `verify` |
 | **F-EXPENSE-POCKET-MONEY** | Estimated Incidental Pilgrim Pocket Money & Spending Budget | `Consumer Travel Spending Estimates` | `sar 2,000 to sar 3,000, living expenses converted, pocket money` | 1 | `verify` |
 | **F-FLIGHT-DURATION-PAK-KSA** | Pakistan to Saudi Arabia Flight Duration Estimates (Direct vs Connecting) | `Airline Schedules (PIA, Saudia, Emirates, Flydubai)` | `4.5 to 5.5 hours, 8 to 14 hours, flight duration` | 2 | `verify` |
 | **F-HOTEL-CHECKIN-TIME** | Standard Hotel Check-In (14:00–16:00) and Check-Out (12:00) Timings | `Saudi Ministry of Tourism Hotel Regulations` | `check-in, check-out, 14:00` | 0 | `verify` |
@@ -26,7 +26,7 @@
 | **F-HOTEL-HOTLINE-930** | Saudi Ministry of Tourism Hospitality Consumer Hotline (930) | `Saudi Ministry of Tourism (https://mt.gov.sa)` | `hotline (930), 930, ministry of tourism hotline` | 1 | `verify` |
 | **F-LEGAL-AIRLINE-RULES** | Operating Airline Passenger Boarding Directives & Tour Group Regulations | `Operating Airline Regulatory Departments / CAA Pakistan` | `boarding requirements, tour group rules, airline boarding` | 5 | `verify` |
 | **F-LEGAL-REGULATORY-PAK** | Pilgrimage Consultancy Legal Commercial Registrations in Pakistan (SECP, FBR, DTS) | `Securities & Exchange Commission of Pakistan / FBR / Provincial DTS` | `secp, fbr, dts` | 3 | `verify` |
-| **F-MEAL-BUDGET-ECONOMY** | Daily Economy Food & Meal Budget Estimates (SAR 35 – SAR 60 per Day) | `Makkah/Madinah Consumer Market Pricing Surveys` | `sar 35, sar 60, sar 35 – sar 60` | 12 | `verify` |
+| **F-MEAL-BUDGET-ECONOMY** | Daily Economy Food & Meal Budget Estimates (SAR 35 – SAR 60 per Day) | `Makkah/Madinah Consumer Market Pricing Surveys` | `sar 35, sar 60, sar 35 – sar 60` | 16 | `verify` |
 | **F-MEAL-BUDGET-PREMIUM** | Daily Luxury / Hotel Buffet Dining Budget Estimates (SAR 150 – SAR 250 per Day) | `Holy City Hotel Hospitality Rate Cards` | `sar 150, sar 250, sar 150 – sar 250` | 8 | `verify` |
 | **F-MEAL-BUDGET-STANDARD** | Daily Standard Dining Budget Estimates (SAR 70 – SAR 120 per Day) | `Makkah/Madinah Consumer Market Pricing Surveys` | `sar 70, sar 120, sar 70 – sar 120` | 1 | `verify` |
 | **F-MOSQUE-JUMMAH-TIMING** | Grand Mosque & Prophet's Mosque Friday (Jummah) Congregation Arrival Timings | `General Authority for the Care of the Two Holy Mosques` | `friday sermon, 9:30 am, 10:00 am` | 1 | `verify` |
@@ -40,7 +40,7 @@
 | **F-SEASON-HAJJ-PAUSE** | Annual Umrah Season Opening & Hajj Blackout Dates | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` | `hajj pause, hajj-season pause, blackout` | 3 | `verify` |
 | **F-TELECOM-SAUDI-SIM** | Saudi Mobile Telecom Tourist SIM & Data Packages (SAR 60 – SAR 100 for 10–20GB) | `Saudi Communications, Space & Technology Commission (CST)` | `sim, stc, mobily` | 2 | `verify` |
 | **F-TOUR-DOMESTIC-SEASON** | Northern Pakistan Domestic Seasonal Travel Parameters (Winter 4x4 & Autumn Foliage) | `Pakistan Tourism Development Corporation (PTDC)` | `winter tourism, autumn (october), 4x4 vehicles` | 2 | `verify` |
-| **F-TRANS-LOCAL-TAXI** | Local City Ride-Hailing & Taxi Fares within Holy Cities (SAR 20 – SAR 40 per Trip) | `Saudi Transport General Authority (TGA) Rate Schedules` | `sar 20, sar 40, sar 20 – sar 40` | 2 | `verify` |
+| **F-TRANS-LOCAL-TAXI** | Local City Ride-Hailing & Taxi Fares within Holy Cities (SAR 20 – SAR 40 per Trip) | `Saudi Transport General Authority (TGA) Rate Schedules` | `sar 20, sar 40, sar 20 – sar 40` | 1 | `verify` |
 | **F-TRANS-POLICE-CORDON** | Grand Mosque Perimeter Police Vehicular Cordons & Shuttle Suspension Before Prayers | `Saudi Traffic Police & Makkah Transport Authority` | `police cordon, restrict vehicular movement, roads surrounding the grand mosque are closed` | 3 | `verify` |
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Transit Times (~2h 20m) and Speeds (up to 300 km/h) | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` | `haramain, high-speed railway, 300 km/h` | 6 | `verify` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Transportation Vehicle Category Specifications (Shared Coach vs Private Vehicle) | `General Syndicate of Cars / Transport Providers` | `shared coach or private, private family vehicle, vehicle specification` | 2 | `verify` |

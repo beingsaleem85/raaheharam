@@ -1,7 +1,12 @@
-# Marvelous Travel Services — Content Repetition & Boilerplate Audit Report
+# Marvelous Travel Services — Content Repetition & 5-Gram Similarity Audit
 
-**Execution Date:** 2026-10-24 18:11 PKT
+**Execution Date / Snapshot:** 2026-10-24
 **Total Content Files Analyzed:** 29 (15 Services + 14 Guides)
+**Peak Service Pair Similarity:** `3.36%` (services/10-days-umrah-package.html vs services/15-days-umrah-package.html)
+**Peak Guide Pair Similarity:** `2.76%` (guides/umrah-visa-fee-pakistan.html vs guides/umrah-visa-from-pakistan.html)
+**Compliance Threshold:** Strict fail if any pair > 25.0% (Current maximum: `3.36%` — PASS)
+
+---
 
 ## 1. Top 20 Most Repeated Sentences (>= 8 words)
 
@@ -30,27 +35,44 @@
 
 ---
 
-## 2. Pairwise Shared Sentences Across Service Pages
+## 2. Top 15 Service Pairs by 5-Gram Jaccard Similarity
 
-| Service Page A | Service Page B | Shared Sentences (>= 8 words) |
-|---|---|:---:|
-| `services/3-star-umrah-packages.html` | `services/4-star-umrah-packages.html` | **2** |
-| `services/4-star-umrah-packages.html` | `services/5-star-vip-umrah-packages.html` | **2** |
-| `services/10-days-umrah-package.html` | `services/15-days-umrah-package.html` | **1** |
-| `services/10-days-umrah-package.html` | `services/21-days-umrah-package.html` | **1** |
-| `services/15-days-umrah-package.html` | `services/21-days-umrah-package.html` | **1** |
-| `services/15-days-umrah-package.html` | `services/7-days-umrah-package.html` | **1** |
-| `services/21-days-umrah-package.html` | `services/4-star-umrah-packages.html` | **1** |
-| `services/3-star-umrah-packages.html` | `services/5-star-vip-umrah-packages.html` | **1** |
-| `services/economy-umrah-packages.html` | `services/family-umrah-packages.html` | **1** |
-| `services/economy-umrah-packages.html` | `services/ramadan-umrah-packages.html` | **1** |
-| `services/family-umrah-packages.html` | `services/ramadan-umrah-packages.html` | **1** |
-| `services/10-days-umrah-package.html` | `services/3-star-umrah-packages.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/4-star-umrah-packages.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/5-star-vip-umrah-packages.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/7-days-umrah-package.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/air-ticketing.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/economy-umrah-packages.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/family-umrah-packages.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/hotel-booking.html` | **0** |
-| `services/10-days-umrah-package.html` | `services/ramadan-umrah-packages.html` | **0** |
+| Rank | Service Page A | Service Page B | 5-Gram Jaccard Similarity | Shared 5-Grams | Total Unique 5-Grams |
+|:---:|---|---|:---:|:---:|:---:|
+| 1 | `services/10-days-umrah-package.html` | `services/15-days-umrah-package.html` | **3.36%** | 60 | 1787 |
+| 2 | `services/15-days-umrah-package.html` | `services/21-days-umrah-package.html` | **2.89%** | 51 | 1765 |
+| 3 | `services/15-days-umrah-package.html` | `services/7-days-umrah-package.html` | **2.32%** | 43 | 1854 |
+| 4 | `services/10-days-umrah-package.html` | `services/21-days-umrah-package.html` | **2.00%** | 36 | 1801 |
+| 5 | `services/10-days-umrah-package.html` | `services/7-days-umrah-package.html` | **1.75%** | 33 | 1885 |
+| 6 | `services/21-days-umrah-package.html` | `services/3-star-umrah-packages.html` | **1.42%** | 26 | 1826 |
+| 7 | `services/umrah-packages.html` | `services/visa-assistance.html` | **1.36%** | 42 | 3096 |
+| 8 | `services/21-days-umrah-package.html` | `services/7-days-umrah-package.html` | **1.34%** | 25 | 1862 |
+| 9 | `services/21-days-umrah-package.html` | `services/4-star-umrah-packages.html` | **1.25%** | 22 | 1756 |
+| 10 | `services/15-days-umrah-package.html` | `services/ramadan-umrah-packages.html` | **1.25%** | 22 | 1764 |
+| 11 | `services/3-star-umrah-packages.html` | `services/4-star-umrah-packages.html` | **1.16%** | 21 | 1803 |
+| 12 | `services/21-days-umrah-package.html` | `services/economy-umrah-packages.html` | **1.16%** | 23 | 1978 |
+| 13 | `services/10-days-umrah-package.html` | `services/3-star-umrah-packages.html` | **1.13%** | 21 | 1862 |
+| 14 | `services/10-days-umrah-package.html` | `services/economy-umrah-packages.html` | **1.09%** | 22 | 2010 |
+| 15 | `services/15-days-umrah-package.html` | `services/3-star-umrah-packages.html` | **1.03%** | 19 | 1843 |
+
+---
+
+## 3. Top 15 Guide Pairs by 5-Gram Jaccard Similarity
+
+| Rank | Guide Page A | Guide Page B | 5-Gram Jaccard Similarity | Shared 5-Grams | Total Unique 5-Grams |
+|:---:|---|---|:---:|:---:|:---:|
+| 1 | `guides/umrah-visa-fee-pakistan.html` | `guides/umrah-visa-from-pakistan.html` | **2.76%** | 100 | 3617 |
+| 2 | `guides/umrah-visa-documents-required.html` | `guides/umrah-visa-from-pakistan.html` | **2.69%** | 98 | 3646 |
+| 3 | `guides/umrah-vaccination-requirements.html` | `guides/umrah-visa-from-pakistan.html` | **1.54%** | 57 | 3699 |
+| 4 | `guides/how-to-perform-umrah.html` | `guides/umrah-ka-tareeqa.html` | **1.18%** | 47 | 3970 |
+| 5 | `guides/umrah-cost-from-pakistan.html` | `guides/umrah-visa-fee-pakistan.html` | **1.15%** | 39 | 3384 |
+| 6 | `guides/hajj-vs-umrah.html` | `guides/umrah-visa-from-pakistan.html` | **1.07%** | 40 | 3727 |
+| 7 | `guides/umrah-cost-from-pakistan.html` | `guides/what-is-included-in-umrah-package.html` | **0.94%** | 33 | 3500 |
+| 8 | `guides/how-to-perform-umrah.html` | `guides/ihram-rules.html` | **0.94%** | 35 | 3719 |
+| 9 | `guides/ihram-rules.html` | `guides/umrah-packing-checklist.html` | **0.88%** | 24 | 2720 |
+| 10 | `guides/umrah-for-women.html` | `guides/umrah-visa-from-pakistan.html` | **0.77%** | 30 | 3918 |
+| 11 | `guides/how-to-perform-umrah.html` | `guides/umrah-packing-checklist.html` | **0.61%** | 25 | 4087 |
+| 12 | `guides/umrah-vaccination-requirements.html` | `guides/umrah-visa-documents-required.html` | **0.51%** | 12 | 2338 |
+| 13 | `guides/ihram-rules.html` | `guides/umrah-for-women.html` | **0.47%** | 12 | 2554 |
+| 14 | `guides/how-to-perform-umrah.html` | `guides/umrah-for-women.html` | **0.46%** | 18 | 3916 |
+| 15 | `guides/umrah-cost-from-pakistan.html` | `guides/umrah-visa-from-pakistan.html` | **0.46%** | 22 | 4834 |

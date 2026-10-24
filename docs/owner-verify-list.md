@@ -49,15 +49,15 @@
 | **F-HOTEL-DIST-WALKING** | 3-Star and 4-Star Walking Distance Margins (250m – 500m / 500m – 900m / 4–14 min walk) | 16 | 16 | 6 | `Makkah & Madinah Hotel Geographic Surveys` |
 | **F-HOTEL-DIST-SHUTTLE** | Economy Hotel Distance Bands Requiring Shuttle Bus Transit (800m – 2,500m) | 6 | 6 | 4 | `Makkah Transport Authority / Hotel Shuttle Operators` |
 | **F-HOTEL-HOTLINE-930** | Saudi Ministry of Tourism Hospitality Consumer Hotline (930) | 1 | 1 | 1 | `Saudi Ministry of Tourism (https://mt.gov.sa)` |
-| **F-MEAL-BUDGET-ECONOMY** | Daily Economy Food & Meal Budget Estimates (SAR 35 – SAR 60 per Day) | 12 | 12 | 7 | `Makkah/Madinah Consumer Market Pricing Surveys` |
+| **F-MEAL-BUDGET-ECONOMY** | Daily Economy Food & Meal Budget Estimates (SAR 35 – SAR 60 per Day) | 16 | 16 | 7 | `Makkah/Madinah Consumer Market Pricing Surveys` |
 | **F-MEAL-BUDGET-STANDARD** | Daily Standard Dining Budget Estimates (SAR 70 – SAR 120 per Day) | 1 | 1 | 1 | `Makkah/Madinah Consumer Market Pricing Surveys` |
 | **F-MEAL-BUDGET-PREMIUM** | Daily Luxury / Hotel Buffet Dining Budget Estimates (SAR 150 – SAR 250 per Day) | 8 | 8 | 6 | `Holy City Hotel Hospitality Rate Cards` |
-| **F-TRANS-LOCAL-TAXI** | Local City Ride-Hailing & Taxi Fares within Holy Cities (SAR 20 – SAR 40 per Trip) | 2 | 2 | 1 | `Saudi Transport General Authority (TGA) Rate Schedules` |
+| **F-TRANS-LOCAL-TAXI** | Local City Ride-Hailing & Taxi Fares within Holy Cities (SAR 20 – SAR 40 per Trip) | 1 | 1 | 1 | `Saudi Transport General Authority (TGA) Rate Schedules` |
 | **F-TRANS-POLICE-CORDON** | Grand Mosque Perimeter Police Vehicular Cordons & Shuttle Suspension Before Prayers | 3 | 3 | 2 | `Saudi Traffic Police & Makkah Transport Authority` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Transportation Vehicle Category Specifications (Shared Coach vs Private Vehicle) | 2 | 2 | 2 | `General Syndicate of Cars / Transport Providers` |
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Transit Times (~2h 20m) and Speeds (up to 300 km/h) | 6 | 6 | 6 | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` |
 | **F-TELECOM-SAUDI-SIM** | Saudi Mobile Telecom Tourist SIM & Data Packages (SAR 60 – SAR 100 for 10–20GB) | 2 | 2 | 1 | `Saudi Communications, Space & Technology Commission (CST)` |
-| **F-EXPENSE-LAUNDRY** | Hotel & Neighborhood Laundry Cleaning Expenses (SAR 15 – SAR 30 per Wash/Bag) | 5 | 5 | 2 | `Makkah & Madinah Local Consumer Service Surveys` |
+| **F-EXPENSE-LAUNDRY** | Hotel & Neighborhood Laundry Cleaning Expenses (SAR 15 – SAR 30 per Wash/Bag) | 2 | 2 | 2 | `Makkah & Madinah Local Consumer Service Surveys` |
 | **F-EXPENSE-POCKET-MONEY** | Estimated Incidental Pilgrim Pocket Money & Spending Budget | 1 | 1 | 1 | `Consumer Travel Spending Estimates` |
 | **F-WEATHER-TEMPERATURES** | Makkah and Madinah Seasonal Ambient Temperature Ranges (°C) | 7 | 7 | 2 | `Saudi National Center for Meteorology (NCM) (https://ncm.gov.sa)` |
 | **F-SAUDI-ELECTRIC-GRID** | Saudi Electrical Grid Standard (British Type G Sockets, 230V / 60Hz) | 1 | 1 | 1 | `Saudi Standards, Metrology and Quality Organization (SASO)` |
@@ -453,20 +453,24 @@
 
 ### F-MEAL-BUDGET-ECONOMY: Daily Economy Food & Meal Budget Estimates (SAR 35 – SAR 60 per Day)
 - **Authority / Portal:** `Makkah/Madinah Consumer Market Pricing Surveys`
-- **Total Tags in Content:** 12 across 7 pages
+- **Total Tags in Content:** 16 across 7 pages
 - **Appears In Pages:** `services/10-days-umrah-package.html`, `services/15-days-umrah-package.html`, `services/21-days-umrah-package.html`, `services/3-star-umrah-packages.html`, `services/7-days-umrah-package.html`, `services/economy-umrah-packages.html`, `services/family-umrah-packages.html`
 - **Distinct Claims / Full Sentences:**
-  - **[`services/10-days-umrah-package.html`]** "Daily Sustenance: Budget approximately SAR 35 to SAR 55 per person per day for meals and drinks."
+  - **[`services/10-days-umrah-package.html`]** "Daily Sustenance: Budget approximately SAR 35 – SAR 60 per person per day for meals and drinks."
   - **[`services/10-days-umrah-package.html`]** "SAR 600 to SAR 1,000 total for 4 passengers )."
-  - **[`services/10-days-umrah-package.html`]** "Food & Incidentals: Averaging SAR 35 to SAR 50 per person per day over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group [VERIFY] ."
-  - **[`services/10-days-umrah-package.html`]** "Food & Incidentals: Averaging SAR 35 to SAR 50 per person per day [VERIFY] over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group ."
+  - **[`services/10-days-umrah-package.html`]** "Food & Incidentals: Averaging SAR 35 – SAR 60 per person per day over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group [VERIFY] ."
+  - **[`services/10-days-umrah-package.html`]** "Food & Incidentals: Averaging SAR 35 – SAR 60 per person per day [VERIFY] over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group ."
   - **[`services/15-days-umrah-package.html`]** "Daily Subsistence: Plan approximately SAR 35 to SAR 60 per person per day for wholesome meals at local dining establishments."
-  - **[`services/15-days-umrah-package.html`]** "Daily Sustenance & Dining: Budgeting SAR 40 to SAR 60 per person per day for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers [VERIFY] ."
-  - **[`services/15-days-umrah-package.html`]** "Daily Sustenance & Dining: Budgeting SAR 40 to SAR 60 per person per day [VERIFY] for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers ."
+  - **[`services/15-days-umrah-package.html`]** "Daily Sustenance & Dining: Budgeting SAR 35 – SAR 60 per person per day for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers [VERIFY] ."
+  - **[`services/15-days-umrah-package.html`]** "Daily Sustenance & Dining: Budgeting SAR 35 – SAR 60 per person per day [VERIFY] for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers ."
+  - **[`services/21-days-umrah-package.html`]** "Daily Living Expenses: Budget approximately SAR 35 – SAR 60 per person per day for meals, laundry, and local transportation."
+  - **[`services/21-days-umrah-package.html`]** "Living & Dining Allowance: Calculating SAR 35 – SAR 60 per person per day over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total [VERIFY] for wholesome meals, fruit, and mineral water."
+  - **[`services/21-days-umrah-package.html`]** "Living & Dining Allowance: Calculating SAR 35 – SAR 60 per person per day [VERIFY] over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total for wholesome meals, fruit, and mineral water."
   - **[`services/21-days-umrah-package.html`]** "Commercial Laundry Services: Budgeting roughly SAR 200 to SAR 350 for bi-weekly washing and pressing of cotton clothes at local service shops."
-  - **[`services/3-star-umrah-packages.html`]** "Daily Dining: Budget approximately SAR 35 to SAR 55 per person per day for meals at neighborhood restaurants catering to Pakistani and Middle Eastern cuisines."
+  - **[`services/3-star-umrah-packages.html`]** "Daily Dining: Budget approximately SAR 35 – SAR 60 per person per day for meals at neighborhood restaurants catering to Pakistani and Middle Eastern cuisines."
   - **[`services/7-days-umrah-package.html`]** "Daily Meals: Budget approximately SAR 35 to SAR 60 per person per day for dining at local eateries."
   - **[`services/economy-umrah-packages.html`]** "Pilgrims typically budget between SAR 25 and SAR 45 per person per day for meals ."
+  - **[`services/economy-umrah-packages.html`]** "Daily Sustenance: Budget approximately SAR 35 – SAR 60 per person per day for meals and incidental refreshments."
   - **[`services/family-umrah-packages.html`]** "SAR 600 to SAR 1,200 )."
 
 ### F-MEAL-BUDGET-STANDARD: Daily Standard Dining Budget Estimates (SAR 70 – SAR 120 per Day)
@@ -474,7 +478,7 @@
 - **Total Tags in Content:** 1 across 1 pages
 - **Appears In Pages:** `services/4-star-umrah-packages.html`
 - **Distinct Claims / Full Sentences:**
-  - **[`services/4-star-umrah-packages.html`]** "Daily Incidentals: Plan approximately SAR 40 to SAR 70 per person per day for lunch, dinner, and personal shopping."
+  - **[`services/4-star-umrah-packages.html`]** "Daily Incidentals: Plan approximately SAR 70 – SAR 120 per person per day for lunch, dinner, and personal shopping."
 
 ### F-MEAL-BUDGET-PREMIUM: Daily Luxury / Hotel Buffet Dining Budget Estimates (SAR 150 – SAR 250 per Day)
 - **Authority / Portal:** `Holy City Hotel Hospitality Rate Cards`
@@ -492,10 +496,9 @@
 
 ### F-TRANS-LOCAL-TAXI: Local City Ride-Hailing & Taxi Fares within Holy Cities (SAR 20 – SAR 40 per Trip)
 - **Authority / Portal:** `Saudi Transport General Authority (TGA) Rate Schedules`
-- **Total Tags in Content:** 2 across 1 pages
+- **Total Tags in Content:** 1 across 1 pages
 - **Appears In Pages:** `services/economy-umrah-packages.html`
 - **Distinct Claims / Full Sentences:**
-  - **[`services/economy-umrah-packages.html`]** "Daily Sustenance: Budget approximately SAR 25 to SAR 40 per person per day for meals and incidental refreshments."
   - **[`services/economy-umrah-packages.html`]** "Local Taxi Fares: If taking occasional private taxis from outer zones, short rides typically range between SAR 10 and SAR 20 ."
 
 ### F-TRANS-POLICE-CORDON: Grand Mosque Perimeter Police Vehicular Cordons & Shuttle Suspension Before Prayers
@@ -537,14 +540,11 @@
 
 ### F-EXPENSE-LAUNDRY: Hotel & Neighborhood Laundry Cleaning Expenses (SAR 15 – SAR 30 per Wash/Bag)
 - **Authority / Portal:** `Makkah & Madinah Local Consumer Service Surveys`
-- **Total Tags in Content:** 5 across 2 pages
+- **Total Tags in Content:** 2 across 2 pages
 - **Appears In Pages:** `services/10-days-umrah-package.html`, `services/21-days-umrah-package.html`
 - **Distinct Claims / Full Sentences:**
   - **[`services/10-days-umrah-package.html`]** "Laundromats in Makkah and Madinah typically charge modest fees per garment, washing and pressing clothes within 24 hours ."
   - **[`services/21-days-umrah-package.html`]** "Pilgrims should establish a weekly laundry schedule using local laundromats, which offer prompt washing and pressing at affordable rates ."
-  - **[`services/21-days-umrah-package.html`]** "Daily Living Expenses: Budget approximately SAR 30 to SAR 50 per person per day for meals, laundry, and local transportation."
-  - **[`services/21-days-umrah-package.html`]** "Living & Dining Allowance: Calculating SAR 30 to SAR 50 per person per day over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total [VERIFY] for wholesome meals, fruit, and mineral water."
-  - **[`services/21-days-umrah-package.html`]** "Living & Dining Allowance: Calculating SAR 30 to SAR 50 per person per day [VERIFY] over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total for wholesome meals, fruit, and mineral water."
 
 ### F-EXPENSE-POCKET-MONEY: Estimated Incidental Pilgrim Pocket Money & Spending Budget
 - **Authority / Portal:** `Consumer Travel Spending Estimates`
