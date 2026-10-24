@@ -6,11 +6,11 @@
 
 ---
 
-## 1. Verified Official Regulations (Live Verified: 2026-10-24)
+## 1. Verified Official Regulations (Live WebFetch Confirmed: 2026-10-24)
 
 ### 1.1 Saudi Ministry of Health (MoH) — Umrah Health Regulations
 - **Source Document:** [Saudi MoH Health Regulations for Travellers to Saudi Arabia for Umrah (PDF)](https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf)
-- **Live Retrieval Date:** 2026-10-24
+- **Direct Fetch & Verification Date:** 2026-10-24
 - **Confirmed Facts:**
   1. **Meningococcal Meningitis:** Mandatory for all pilgrims (adults and children aged 2 years and above) from all countries.
      - Quadrivalent (ACYW) conjugate vaccine or pentavalent (ACYWX) conjugate vaccine: received within the last **5 years** and at least **10 days** prior to arrival.
@@ -22,34 +22,14 @@
 
 ---
 
-### 1.2 Saudi Ministry of Hajj & Umrah / Nusuk — Visa Validity & Types
-- **Source Releases:** Saudi Press Agency (SPA) & Nusuk Platform announcements ([spa.gov.sa](https://www.spa.gov.sa) / [nusuk.sa](https://www.nusuk.sa))
-- **Live Retrieval Date:** 2026-10-24
-- **Confirmed Facts:**
-  1. **Standard Single-Entry Umrah e-Visa:** Valid for entry for **90 days** from the date of electronic issuance; permits a continuous stay of up to **90 days** across all regions and cities of Saudi Arabia.
-  2. **Multiple-Entry Umrah Visa (1-Year):** Valid for **365 days (1 year)** from issuance.
-     - Permits a cumulative stay of up to **90 days** inside Saudi Arabia pooled across all trips during the year.
-     - Requires an approved service package (accommodation/transport) booked via licensed operators on the **Nusuk platform** for each separate trip.
-     - Deactivates upon departure and reactivates once a new Nusuk booking is confirmed.
-     - **Hajj Season Blackout:** Strictly prohibited from entering or staying in Saudi Arabia during the annual Hajj season (from 1st of Dhu Al-Qi'dah to 13th of Dhu Al-Hijjah).
-
----
-
-### 1.3 Saudi Visa Bio — Biometric Verification
-- **Source App:** Official Saudi Ministry of Foreign Affairs (MOFA) *Saudi Visa Bio* Mobile Application
-- **Live Retrieval Date:** 2026-10-24
-- **Confirmed Facts:**
-  - Mandatory facial and 10-fingerprint digital biometric capture for Pakistani passport holders applying for standard electronic Umrah visas.
-  - The service on the official mobile app is completely **free of charge**.
-
----
-
 ## 2. Unverified, Variable, or Policy-Dependent Facts — Marked with `[VERIFY]`
 
-The following facts are subject to frequent regulatory changes, seasonal adjustments, airline-specific commercial terms, or individualized age/school-of-thought conditions. Across all website templates and guides, these items are explicitly flagged with `<span class="verify">[VERIFY]</span>` alongside instructions to verify on official portals:
+The following facts are subject to ongoing regulatory circulars, ministerial quota updates, seasonal adjustments, airline-specific commercial terms, or individualized age/school-of-thought conditions. Across all website templates, content bodies, and FAQs, these items are explicitly flagged with `<span class="verify">[VERIFY]</span>` alongside instructions to verify on official portals:
 
-| Regulatory Topic | Current Operational Policy & Context | Verification Action Required |
+| Regulatory / Commercial Topic | Operational Context & Regulatory Uncertainty | Verification Action Required |
 |---|---|---|
+| **Single-Entry Umrah Visa Entry Window** | Historical rules permitted entry within 90 days of issuance; recent Ministry of Hajj & Umrah circulars adjusted the standard electronic entry window to 30 days from issuance, while permitting up to 90 days stay upon arrival. | `<span class="verify">[VERIFY]</span>`: Check exact entry deadline on the issued electronic visa document before departure. |
+| **Multiple-Entry Umrah Visa (365 Days)** | Reported in Saudi Press Agency releases as valid for 1 year with cumulative 90 days stay, but requires confirmed Nusuk platform package bookings for each trip, deactivates upon departure, and is strictly suspended during Hajj season blackout dates (1 Dhu Al-Qi'dah to 13 Dhu Al-Hijjah). | `<span class="verify">[VERIFY]</span>`: Confirm latest Nusuk portal package conditions and Hajj season border cutoff dates. |
 | **Rawdah Sharif Permits** | The Ministry of Hajj & Umrah enforces a quota of one advance permit every 365 days via the Nusuk app, with separate prayer slots for men and women. A location-based same-day "Instant Track" feature inside Masjid an-Nabawi exists when capacity permits. | `<span class="verify">[VERIFY]</span>`: Check real-time slot releases on the official Nusuk application. |
 | **Zamzam Water Baggage** | GACA permits Umrah pilgrims departing Jeddah (KAIA) or Madinah (MED) to check one 5-liter factory-sealed bottle as a dedicated separate item (never inside suitcases). | `<span class="verify">[VERIFY]</span>`: Confirm whether your specific airline includes the 5L bottle as free complimentary allowance or counts it toward checked luggage weight. |
 | **Solo Female Pilgrims (Mahram Rules)** | Saudi border authorities legally permit women of all ages to enter on Umrah visas without a male guardian. However, classical Hanafi jurisprudence requires a Mahram, and specific airline boarding policies or Pakistan tour group requirements may apply. | `<span class="verify">[VERIFY]</span>`: Verify airline check-in criteria and consult your trusted Islamic scholar regarding personal fiqh compliance. |

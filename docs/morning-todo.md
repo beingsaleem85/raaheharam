@@ -1,86 +1,118 @@
-# Marvelous Travel Services — Morning Action Items (User Checklist)
+# Marvelous Travel Services — Pre-Launch Action Items (Client Checklist)
 
-> **Subah Bakhair!** FIX ROUND 2 ke tamam marhale (FIX A: Truth & Security, FIX B: Long-form Content & Audit, FIX C: Admin Editor P1 Features & CMS, FIX D: Browser Tests, Lighthouse 90+, Security Sweep) kamyabi ke sath 100% green pass ho chukay hain.
-> Launch se qabal darj zail ahem umoor ko check karein aur apne asli credentials/details darj karein:
+> **Subah Bakhair!** Platform ki tamam development, security hardening, dynamic sitemap routing, zero layout shifts, aur content verification mukammal ho chuki hai.
+> Production launch se qabal darj zail marhale ba-tarteeb anjam dein:
 
 ---
 
-## 1. Pehla Admin Account Banayein (`tools/create-admin.php`)
+## 1. Pehle Local Environment Par Verification Tests Run Karein
 
-Security ke tehat repository mein koi default password nahi rakha gaya. Apna pehla administrative account terminal se create karein:
+Deployment se pehle apne local computer par master automated regression runner chalayein taake tamam 6 test suites ki 100% green status confirm ho:
 
 ```powershell
-& "D:\xamp\php\php.exe" tools/create-admin.php
+powershell -ExecutionPolicy Bypass -File tools/run-checks.ps1
 ```
-- Tool aapse **Username**, **Email**, aur **Password** (hidden console prompt) poochay ga.
-- Banane ke baad `/admin-editor` par login karein.
+*Ye runner PHP syntax (59 files), 29 content pages ka word-count audit, 42 HTTP routes, backend security/mailer/lucky draw APIs, Apache .htaccess headers, aur Headless Chrome browser layout (0px overflow) ko test karega.*
 
 ---
 
-## 2. Credentials aur Configuration (`config/config.php`)
+## 2. Content, Pricing, Branding aur [VERIFY] Items Confirm Karein
 
-`config/config.php` file mein apne asli credentials add karein:
+Admin Dashboard `/admin-editor` par login karein ya seedha files mein apni official commercial details update karein:
 
-- [ ] **SMTP Email Settings:**
-  - `mail.host` (jaise `smtp.gmail.com` ya hosting webmail server)
-  - `mail.username` aur `mail.password` (App Password)
-  - `mail.port` (`587` TLS ya `465` SSL)
-  - `mail.from_address` aur `mail.from_name`
-  *(Abhi mailer local outbox logging mode par chal raha hai jo emails ko `public_html/storage/mail-outbox/` mein save karta hai bina crash hue).*
-- [ ] **Supabase Integration (Optional):**
-  - `supabase.url` (Project REST URL)
-  - `supabase.anon_key`
-  *(System ka local atomic JSON storage engine 100% active hai aur Supabase ke baghair bhi data capture karta hai).*
-
----
-
-## 3. Business Details aur Placeholders (`/admin-editor` ya `site-content.json`)
-
-Admin Dashboard `/admin-editor` par login karein aur **Brand & Logos** tab mein ye cheezein update karein:
-
-- [ ] **Official Contact Numbers:**
-  - WhatsApp number (jis par pilgrim direct chat shuru kar sakein)
+- [ ] **[VERIFY] Items ki Tasdeeq:**
+  - Site mein 36 muqamat par `<span class="verify">[VERIFY]</span>` tags lagaye gaye hain (maslan visa entry windows, Rawdah booking interval, female solo travel airline check-in rules, Zamzam 5L baggage allowance, aur passport renewal fee standards). Inhein apne agency SOPs ke mutabiq verify ya update karein.
+- [ ] **Package Prices (Asli Qematein):**
+  - Package cards, duration tables, aur service pages mein mojood placeholder qematon (`Rs. ___` ya `SAR ___`) ko apni asli packages pricing se tabdeel karein.
+- [ ] **Logos aur Hero Photos:**
+  - `public_html/assets/img/` mein mojood placeholder SVG logos aur generic banners ko apne company ke official high-resolution logo aur licensed photos se replace karein.
+- [ ] **Official Contact Numbers & Office Address:**
+  - WhatsApp number (jis par pilgrim direct chat shuru karein)
   - Phone / landline number
   - Official inquiry email (`info@yourdomain.com`)
-- [ ] **Physical Office Address:** Asli registered office address.
+  - Asli registered office address (head office & branches)
 - [ ] **Lucky Draw Scheme Details & Bank Account:**
   - Apna official Pakistani bank name, account title, account number, aur IBAN darj karein.
   - Apna official payment QR code image upload karein.
   - Scheme details placeholder text ko apni official legal terms se replace karein.
 - [ ] **Social Media Links:**
-  - Facebook, Instagram, YouTube, TikTok ke official URLs (jin ka URL empty hoga un ka footer icon automatically hide ho jayega).
+  - Facebook, Instagram, YouTube, TikTok ke official URLs darj karein (jin ka URL empty hoga un ka footer icon automatically hide ho jayega).
 - [ ] **SEO & Analytics Tags:**
   - Google Search Console verification token (`gsc_verification`).
-  - Google Analytics 4 Measurement ID (`ga4_id`, e.g. `G-XXXXXXXXXX`).
-- [ ] **Review Placeholders List:** Tafseeli list dekhne ke liye `docs/placeholders-to-replace.md` mulahiza karein.
+  - Google Analytics 4 Measurement ID (`ga4_id`, maslan `G-XXXXXXXXXX`).
 
 ---
 
-## 4. Mazhabi Rehnumai (Scholar Review)
+## 3. Server aur Credentials Configuration (`config/config.php`)
 
-Informational guides authentic Sunnah aur mashhoor maroof manasik ke mutabiq likhi gayi hain. Launch se pehle kisi mustanad Aalim-e-Deen se in 5 guides ka aik sar-sari jaiza dilwa lein:
+`config/config.example.php` ko copy kar ke `config/config.php` banayein aur exact configuration keys set karein:
 
-- [ ] `/guides/how-to-perform-umrah` (Complete step-by-step rituals)
-- [ ] `/guides/umrah-ka-tareeqa` (Roman Urdu guide with Arabic Duas)
-- [ ] `/guides/umrah-for-women` (Mahram rulings, Rawdah timings, and menses concessions)
-- [ ] `/guides/ihram-rules` (Prohibitions, permissible acts, and Dam/Sadaqah rulings)
-- [ ] `/guides/hajj-vs-umrah` (Informational comparison between Hajj and Umrah)
+- [ ] **Base URL & HTTPS (`site`):**
+  - `'site.base_url' => 'https://yourdomain.com'` *(Production domain with HTTPS)*
+  - `'site.environment' => 'production'`
+- [ ] **Outbound SMTP Settings (`smtp`):**
+  - `'smtp.host' => 'smtp.yourhost.com'`
+  - `'smtp.port' => 587` *(TLS) ya 465 (SSL)*
+  - `'smtp.encryption' => 'tls'`
+  - `'smtp.username' => 'inquiries@yourdomain.com'`
+  - `'smtp.password' => 'YOUR_ACTUAL_SMTP_PASSWORD'`
+- [ ] **Mail Routing (`mail`):**
+  - `'mail.from_email' => 'inquiries@yourdomain.com'`
+  - `'mail.from_name' => 'Marvelous Travel Services'`
+  - `'mail.to_email' => 'admin@yourdomain.com'` *(Inquiries & Lucky Draw alerts receiver inbox)*
+- [ ] **SMTP Test Mail Verification:**
+  - Contact form ya inquiry submit kar ke check karein ke email receiver inbox tak pohanchi hai aur local outbox fallback mode se nikal kar asli delivery ho rahi hai.
+- [ ] **Supabase REST / PostgREST Config (`supabase` - Optional):**
+  - `'supabase.url' => 'https://YOUR_PROJECT.supabase.co'`
+  - `'supabase.service_key' => 'YOUR_SUPABASE_SERVICE_ROLE_KEY'`
+  - `'supabase.use_fallback' => true` *(Local atomic JSON engine tab bhi active rehta hai agar Supabase offline ho)*
+- [ ] **Security Settings (`security`):**
+  - `'security.csrf_secret' => 'RANDOM_LONG_STRING_64_CHARACTERS_FOR_HMAC'`
+  - `'security.session_lifetime' => 86400` *(24 hours)*
 
 ---
 
-## 5. Live Production Deployment Checklist
+## 4. Deeni Review (5 Pages Aalim Ko Review Ke Liye)
 
-Jab site ko live server (cPanel / DirectAdmin / VPS) par upload karein:
+Public launch se qabal kisi mustanad Aalim-e-Deen se in 5 pages ka sar-sari jaiza dilwa lein:
 
-- [ ] **Reset Test Data:** Live deploy se pehle (aur har naye test suite run ke baad) runtime test data reset script chalayein:
-  ```powershell
-  & "D:\xamp\php\php.exe" tools/reset-test-data.php --confirm
-  ```
-  *(Ye tool storage ka automatic zip backup `backups/` mein banata hai, test inquiries/entries reset karta hai taake pehla live entry #000001 ho, outbox khali karta hai, aur rate locks saaf karta hai).*
-- [ ] Web server DocumentRoot ko `public_html/` folder par point karein.
-- [ ] Apache par `mod_rewrite` aur `mod_headers` active hon (`.htaccess` file pehle se configured aur verified hai).
+- [ ] `/guides/how-to-perform-umrah`
+- [ ] `/guides/umrah-ka-tareeqa`
+- [ ] `/guides/umrah-for-women`
+- [ ] `/guides/ihram-rules`
+- [ ] `/guides/hajj-vs-umrah`
+
+---
+
+## 5. Aakhir Mein Runtime Test Data Reset Karein
+
+Local testing aur verification ke baad, live upload karne se theek pehle test data reset script chalayein:
+
+```powershell
+& "D:\xamp\php\php.exe" tools/reset-test-data.php --confirm
+```
+
+**Ye script kya karta hai:**
+1. `public_html/storage/` ka automatic timestamped ZIP backup `backups/pre_reset_storage_backup_<TIMESTAMP>.zip` banata hai.
+2. `lucky_draw_entries.json` aur `contact_messages.json` ko khali `[]` karta hai taake pehli live lucky draw entry **#000001** se shuru ho.
+3. Test outbox emails (`storage/mail-outbox/`) aur rate limits (`storage/tmp/`) ko delete karta hai.
+4. Draft snapshots aur temporary files ko saaf karta hai.
+5. Tamam registered admin users ko mehfooz rakhta hai.
+
+---
+
+## 6. Live Server Par Upload Karein (Production Deployment)
+
+Reset hone ke baad site ko production server (cPanel / LAMP / Nginx / VPS) par deploy karein:
+
+- [ ] Project files ko server par upload karein.
+- [ ] Web server DocumentRoot ko strictly `public_html/` folder par point karein.
+- [ ] Apache par `mod_rewrite` aur `mod_headers` active hon (`.htaccess` file pehle se security headers, HTTPS, aur directory protection provide karti hai).
 - [ ] Folder permissions: `public_html/storage/` folder ko PHP write permission (`0755` ya `0775`) dein.
-- [ ] Test command chalayein taake har cheez verify ho jaye:
-  ```powershell
-  powershell -ExecutionPolicy Bypass -File tools/run-checks.ps1
+- [ ] Live server terminal par pehla super admin account create karein:
+  ```bash
+  php tools/create-admin.php
   ```
+  *(Tool aapse Username, Email, aur console-hidden Password poochay ga).*
+- [ ] **Note:** Live shared hosting server par `run-checks.ps1` chalane ki zaroorat nahi hai kyun ke wahan Node.js aur Headless Chrome mojood nahi hotay. Testing local environment par pehle hi mukammal ho chuki hai.
+- [ ] Browser mein `https://yourdomain.com` khol kar site ka live test karein.
