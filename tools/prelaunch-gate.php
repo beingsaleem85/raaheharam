@@ -73,7 +73,17 @@ if ($untaggedVerify > 0) {
 if ($totalVerify > 0) {
     $factCount = count($distinctFacts);
     $pageCount = count($verifyFiles);
-    $blockers[] = "Found {$factCount} distinct facts to confirm ({$totalVerify} tags across {$pageCount} pages). See docs/owner-verify-list.md.";
+    
+    // Extract sentence count from docs/owner-verify-list.md if present
+    $sentenceCount = $totalVerify;
+    $verifyDoc = $root . '/docs/owner-verify-list.md';
+    if (file_exists($verifyDoc)) {
+        if (preg_match('/(\d+)\s+distinct sentences/i', file_get_contents($verifyDoc), $sMatch)) {
+            $sentenceCount = (int)$sMatch[1];
+        }
+    }
+    
+    $blockers[] = "Found {$factCount} distinct facts / {$totalVerify} tags / {$sentenceCount} sentences to confirm (across {$pageCount} pages). See docs/owner-verify-list.md.";
 }
 
 // 2. Check for Rs. ___ pricing placeholders in content

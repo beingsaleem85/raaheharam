@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Audit Execution:** 2026-10-24 15:46:45
+**Audit Execution:** 2026-10-24 15:57:02
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
 
@@ -30,8 +30,8 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `umrah-visa-from-pakistan` | pillar | umrah visa from Pakistan | 2486 | 2000–3500 | PASS | Yes | Yes | 30 | 0 |
 | `umrah-visa-documents-required` | cluster | umrah visa documents required | 1123 | 800–1800 | PASS | Yes | Yes | 12 | 0 |
-| `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1132 | 800–1800 | PASS | Yes | Yes | 19 | 0 |
-| `umrah-vaccination-requirements` | cluster | umrah vaccination requirements Pakistan | 1162 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
+| `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1130 | 800–1800 | PASS | Yes | Yes | 19 | 0 |
+| `umrah-vaccination-requirements` | cluster | umrah vaccination requirements Pakistan | 1161 | 800–1800 | PASS | Yes | Yes | 6 | 0 |
 | `how-to-perform-umrah` | pillar | how to perform umrah step by step | 2478 | 2000–3500 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-ka-tareeqa` | cluster | umrah ka tareeqa | 1354 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-for-women` | cluster | umrah for women | 1343 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
