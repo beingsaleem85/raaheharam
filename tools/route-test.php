@@ -2,7 +2,7 @@
 /**
  * Marvelous Travel Services — Automated Route & Security Test Runner
  */
-$baseUrl = getenv('APP_URL') ?: 'http://127.0.0.1:8000';
+$baseUrl = getenv('APP_URL') ?: ($argv[1] ?? 'http://127.0.0.1:8000');
 $contentFile = __DIR__ . '/../public_html/storage/content/site-content.json';
 if (!file_exists($contentFile)) {
     echo "ERROR: site-content.json not found at {$contentFile}\n";

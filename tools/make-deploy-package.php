@@ -96,11 +96,30 @@ foreach ($iterator as $item) {
     $addFileToZip($abs, $rel);
 }
 
-// 4. Inject Fresh Empty Data Files (Zero Test Data / Zero Local Credentials)
+// 4. Inject Fresh Empty Data Files (or Prebuilt Local Admin Hash for Shared Hosting)
 $emptyJson = json_encode([], JSON_PRETTY_PRINT) . "\n";
 $emptyCounters = json_encode(['lucky_draw' => 0, 'contact' => 0], JSON_PRETTY_PRINT) . "\n";
 
-$addFromStringToZip('public_html/storage/data/admin_users.json', $emptyJson);
+$prebuiltAdminFile = $root . '/dist/prebuilt-admin-users.json';
+$opts = getopt('', ['with-admin', 'fresh-admin']);
+$adminJsonToEmbed = $emptyJson;
+$isPrebuiltAdminActive = false;
+
+if (isset($opts['with-admin']) || (file_exists($prebuiltAdminFile) && !isset($opts['fresh-admin']))) {
+    if (file_exists($prebuiltAdminFile)) {
+        $parsedAdmin = json_decode(file_get_contents($prebuiltAdminFile), true);
+        if (is_array($parsedAdmin) && !empty($parsedAdmin) && !empty($parsedAdmin[0]['password_hash'])) {
+            $hash = $parsedAdmin[0]['password_hash'];
+            if (str_starts_with($hash, '$2') || str_starts_with($hash, '$argon')) {
+                $adminJsonToEmbed = file_get_contents($prebuiltAdminFile);
+                $isPrebuiltAdminActive = true;
+                echo "Notice: Embedding prebuilt admin hash from dist/prebuilt-admin-users.json\n";
+            }
+        }
+    }
+}
+
+$addFromStringToZip('public_html/storage/data/admin_users.json', $adminJsonToEmbed);
 $addFromStringToZip('public_html/storage/data/lucky_draw_entries.json', $emptyJson);
 $addFromStringToZip('public_html/storage/data/contact_messages.json', $emptyJson);
 $addFromStringToZip('public_html/storage/data/counters.json', $emptyCounters);
@@ -141,11 +160,18 @@ for ($i = 0; $i < $verifyZip->numFiles; $i++) {
         $securityViolations[] = "FORBIDDEN ENTRY: {$entryName}";
     }
 
-    // Verify admin_users.json content is empty array
+    // Verify admin_users.json content
     if ($entryName === 'public_html/storage/data/admin_users.json') {
         $content = trim($verifyZip->getFromIndex($i));
-        if ($content !== '[]') {
-            $securityViolations[] = "DATA LEAK: admin_users.json is NOT empty! Content: " . substr($content, 0, 50);
+        if ($isPrebuiltAdminActive) {
+            $parsed = json_decode($content, true);
+            if (!is_array($parsed) || empty($parsed[0]['password_hash']) || !str_starts_with($parsed[0]['password_hash'], '$2')) {
+                $securityViolations[] = "ADMIN AUTH ERROR: prebuilt admin_users.json contains invalid hash structure!";
+            }
+        } else {
+            if ($content !== '[]') {
+                $securityViolations[] = "DATA LEAK: admin_users.json is NOT empty! Content: " . substr($content, 0, 50);
+            }
         }
     }
 }

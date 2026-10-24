@@ -6,7 +6,14 @@
 // Define directory constants
 define('PUBLIC_ROOT', dirname(__DIR__));
 define('APP_ROOT', dirname(PUBLIC_ROOT));
-define('STORAGE_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'storage');
+
+// Support storage directory above web root (for maximum security on cPanel) or within public_html
+if (is_dir(APP_ROOT . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'content')) {
+    define('STORAGE_ROOT', APP_ROOT . DIRECTORY_SEPARATOR . 'storage');
+} else {
+    define('STORAGE_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'storage');
+}
+
 define('INCLUDES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'includes');
 define('TEMPLATES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'templates');
 
@@ -28,6 +35,13 @@ class Config {
 
         $configPath = APP_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.php';
         $examplePath = APP_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.example.php';
+
+        if (!file_exists($configPath) && file_exists(PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.php')) {
+            $configPath = PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.php';
+        }
+        if (!file_exists($examplePath) && file_exists(PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.example.php')) {
+            $examplePath = PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'config.example.php';
+        }
 
         if (file_exists($configPath)) {
             self::$config = require $configPath;

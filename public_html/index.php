@@ -9,7 +9,7 @@ if (php_sapi_name() === 'cli-server') {
     $realFile = __DIR__ . $path;
 
     // Block protected directories and file extensions (mirroring .htaccess)
-    if (preg_match('#^/(storage|includes|templates|config)#i', $path) || preg_match('#\.(json|md|sql|log|bak|env)$#i', $path)) {
+    if (preg_match('#^/(storage|includes|templates|config|tools|docs|backups|\.git)#i', $path) || preg_match('#\.(json|md|sql|log|bak|env)$#i', $path)) {
         http_response_code(403);
         header('Content-Type: text/plain; charset=utf-8');
         echo "403 Forbidden: Direct access to this resource is prohibited.";
