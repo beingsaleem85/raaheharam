@@ -1,6 +1,7 @@
 # Marvelous Travel Services — Apache Configuration
 
 # 1. Basic Options & Directory Protection
+DirectoryIndex index.php
 Options -Indexes
 Options +FollowSymLinks
 
