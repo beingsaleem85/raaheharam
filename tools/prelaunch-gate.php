@@ -1,10 +1,11 @@
 <?php
 /**
- * Marvelous Travel Services — Pre-Launch Gate Check
+ * Marvelous Travel Services — Pre-Launch Quality Gate Check
  * 
  * Evaluates whether the codebase and content are ready for production deployment.
  * Reports all blockers:
- *  - Presence of [VERIFY] markers in published content bodies
+ *  - Presence of [VERIFY] markers in published content bodies, with breakdown of distinct fact categories
+ *  - Detection of untagged [VERIFY] tags lacking a data-fact attribute (hard failure)
  *  - Presence of unreplaced price placeholders (Rs. ___)
  *  - Presence of unreplaced contact/business placeholders
  *  - Configuration integrity
@@ -32,9 +33,12 @@ echo "======================================================================\n";
 echo "  MARVELOUS TRAVEL SERVICES — PRE-LAUNCH QUALITY GATE\n";
 echo "======================================================================\n\n";
 
-// 1. Check for [VERIFY] markers in content
+// 1. Check for [VERIFY] markers and data-fact attributes
 $totalVerify = 0;
+$untaggedVerify = 0;
 $verifyFiles = [];
+$distinctFacts = [];
+
 $bodyDirs = [
     $root . '/public_html/storage/content/bodies/services',
     $root . '/public_html/storage/content/bodies/guides',
@@ -45,16 +49,31 @@ foreach ($bodyDirs as $dir) {
     $files = glob($dir . '/*.html');
     foreach ($files as $f) {
         $c = file_get_contents($f);
-        $vCount = preg_match_all('/class=["\']verify["\']/', $c);
+        $vCount = preg_match_all('/<span class=["\']verify["\'][^>]*>\[VERIFY\]<\/span>/', $c, $matches);
         if ($vCount > 0) {
             $totalVerify += $vCount;
             $verifyFiles[basename($f)] = $vCount;
+            
+            // Check for data-fact attribute
+            foreach ($matches[0] as $tag) {
+                if (preg_match('/data-fact=["\']([^"\']+)["\']/', $tag, $factMatch)) {
+                    $distinctFacts[$factMatch[1]] = ($distinctFacts[$factMatch[1]] ?? 0) + 1;
+                } else {
+                    $untaggedVerify++;
+                }
+            }
         }
     }
 }
 
+if ($untaggedVerify > 0) {
+    $blockers[] = "Found {$untaggedVerify} untagged [VERIFY] markers lacking a 'data-fact' attribute (Hard Failure).";
+}
+
 if ($totalVerify > 0) {
-    $blockers[] = "Found {$totalVerify} unresolved [VERIFY] tags across " . count($verifyFiles) . " content files (Owner/Vendor confirmation required).";
+    $factCount = count($distinctFacts);
+    $pageCount = count($verifyFiles);
+    $blockers[] = "Found {$factCount} distinct facts to confirm ({$totalVerify} tags across {$pageCount} pages). See docs/owner-verify-list.md.";
 }
 
 // 2. Check for Rs. ___ pricing placeholders in content
@@ -79,7 +98,6 @@ if ($totalPricePlaceholders > 0) {
 $address = $settings['address'] ?? '';
 $phone = $settings['phone'] ?? '';
 $email = $settings['email'] ?? '';
-$bank = $settings['bank_details'] ?? '';
 
 if (str_contains($address, '[') || empty($address)) {
     $blockers[] = "Business physical address is still a placeholder: '{$address}'";
@@ -96,17 +114,17 @@ echo "PRE-LAUNCH GATE AUDIT RESULTS:\n";
 echo "----------------------------------------------------------------------\n";
 
 if (empty($blockers)) {
-    echo "🎉 ALL PRE-LAUNCH GATES PASSED!\n";
-    echo "The site is 100% configured with live vendor data and ready for production deployment.\n";
+    echo "ALL PRE-LAUNCH GATES PASSED!\n";
+    echo "The site is configured with live vendor data and ready for production deployment.\n";
     exit(0);
 } else {
-    echo "⛔ LAUNCH BLOCKED — " . count($blockers) . " Pre-Launch Actions Pending:\n\n";
+    echo "LAUNCH BLOCKED — " . count($blockers) . " Pre-Launch Actions Pending:\n\n";
     foreach ($blockers as $i => $b) {
         echo "  " . ($i + 1) . ". ❌ {$b}\n";
     }
     echo "\nNext Steps for Owner & Admin:\n";
-    echo "  - Follow instructions in docs/morning-todo.md\n";
-    echo "  - Confirm vendor rates and remove [VERIFY] tags\n";
+    echo "  - Follow instructions in docs/morning-todo.md & docs/owner-verify-list.md\n";
+    echo "  - Confirm vendor rates and resolve data-fact tags\n";
     echo "  - Provide live business contacts in /admin-editor or site-content.json\n\n";
     exit(1);
 }

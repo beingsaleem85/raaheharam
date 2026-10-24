@@ -171,7 +171,7 @@ class ContentRepository {
         // Strip or hide verify tags for public visitors
         if ($forPublic) {
             // Replace <span class="verify"...>text</span> with just text or comment
-            $html = preg_replace('/<span class="verify"[^>]*>(.*?)<\/span>/is', '$1', $html);
+            $html = preg_replace('/<span class="verify"[^>]*>.*?<\/span>/is', '', $html);
         }
 
         // Interpolate dynamic template variables
