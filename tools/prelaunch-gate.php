@@ -7,22 +7,25 @@
  *  - Presence of [VERIFY] markers in published content bodies, with breakdown of distinct fact categories
  *  - Detection of untagged [VERIFY] tags lacking a data-fact attribute (hard failure)
  *  - Presence of unreplaced price placeholders (Rs. ___)
- *  - Presence of unreplaced contact/business placeholders (address, phone, email)
- *  - Lucky draw bank details placeholders (bank name, account title, IBAN)
+ *  - Presence of unreplaced contact/business placeholders (address, phone, WhatsApp, email, working hours)
+ *  - Lucky draw bank & scheme details placeholders (bank name, account title, account number, IBAN, QR image, scheme details)
  *  - Scholar review sign-offs for the 7 religious pages
- *  - Placeholder logos still in use
+ *  - Placeholder header and footer logos still in use
+ *  - Placeholder hero / default OG image still in use
  *  - site.base_url empty or containing localhost
  *  - Template leftovers ({{ or }}) in rendered public pages
- *  - Warnings: missing config.php (when running locally), empty GA4/GSC, empty social links
+ *  - Warnings: missing config.php, empty GA4/GSC, empty social links
  * 
  * Exits with status 1 if any launch blocker remains.
  * Exits with status 0 ONLY when all items are production-ready.
  */
 
 $root = dirname(__DIR__);
-$contentFile = $root . '/public_html/storage/content/site-content.json';
+
+// Support custom fixture injection via CLI argument or environment variables
+$contentFile = getenv('MTS_CONTENT_FILE') ?: ($argv[1] ?? ($root . '/public_html/storage/content/site-content.json'));
 if (!file_exists($contentFile)) {
-    echo "FATAL: site-content.json not found!\n";
+    echo "FATAL: Content file not found: {$contentFile}\n";
     exit(1);
 }
 
@@ -46,10 +49,18 @@ $untaggedVerify = 0;
 $verifyFiles = [];
 $distinctFacts = [];
 
-$bodyDirs = [
-    $root . '/public_html/storage/content/bodies/services',
-    $root . '/public_html/storage/content/bodies/guides',
-];
+$bodiesDirOverride = getenv('MTS_BODIES_DIR');
+if ($bodiesDirOverride && is_dir($bodiesDirOverride)) {
+    $bodyDirs = [
+        $bodiesDirOverride . '/services',
+        $bodiesDirOverride . '/guides',
+    ];
+} else {
+    $bodyDirs = [
+        $root . '/public_html/storage/content/bodies/services',
+        $root . '/public_html/storage/content/bodies/guides',
+    ];
+}
 
 foreach ($bodyDirs as $dir) {
     if (!is_dir($dir)) continue;
@@ -80,7 +91,6 @@ if ($totalVerify > 0) {
     $factCount = count($distinctFacts);
     $pageCount = count($verifyFiles);
     
-    // Extract sentence count from docs/owner-verify-list.md
     $sentenceCount = $totalVerify;
     $verifyDoc = $root . '/docs/owner-verify-list.md';
     if (file_exists($verifyDoc)) {
@@ -110,36 +120,55 @@ if ($totalPricePlaceholders > 0) {
     $blockers[] = "Found {$totalPricePlaceholders} unreplaced pricing placeholders ('Rs. ___') in content bodies.";
 }
 
-// 3. Check for settings placeholders
+// 3. Check for settings business contact placeholders
 $address = $settings['address'] ?? '';
 $phone = $settings['phone'] ?? '';
+$whatsapp = $settings['whatsapp_number'] ?? ($settings['whatsapp'] ?? '');
 $email = $settings['email'] ?? '';
+$workingHours = $settings['working_hours'] ?? '';
 
 if (str_contains($address, '[') || empty($address)) {
-    $blockers[] = "Business physical address is still a placeholder: '{$address}'";
+    $blockers[] = "Business physical address is still a placeholder: '{$address}'.";
 }
 if (str_contains($phone, 'XX') || empty($phone)) {
-    $blockers[] = "Business phone/WhatsApp number is still a placeholder: '{$phone}'";
+    $blockers[] = "Business phone number is still a placeholder: '{$phone}'.";
+}
+if (str_contains($whatsapp, 'XX') || empty($whatsapp)) {
+    $blockers[] = "WhatsApp contact number is still a placeholder: '{$whatsapp}'.";
 }
 if (str_contains($email, 'example.com') || empty($email)) {
-    $blockers[] = "Business contact email is still an example placeholder: '{$email}'";
+    $blockers[] = "Business contact email is still an example placeholder: '{$email}'.";
+}
+if (str_contains($workingHours, '[') || stripos($workingHours, 'working hours') !== false || empty($workingHours)) {
+    $blockers[] = "Business operational working hours are still a placeholder: '{$workingHours}'.";
 }
 
-// 4. Lucky Draw Bank Details Placeholders
+// 4. Lucky Draw Bank & Scheme Details Placeholders
 $ldData = $pages['lucky-draw'] ?? [];
 $bankName = $ldData['bank_name'] ?? '';
 $accountTitle = $ldData['account_title'] ?? '';
-$iban = $ldData['iban'] ?? '';
 $accountNumber = $ldData['account_number'] ?? '';
+$iban = $ldData['iban'] ?? '';
+$qrImage = $ldData['qr_image'] ?? '';
+$schemeDetails = $ldData['scheme_details'] ?? '';
 
 if (str_contains($bankName, '[') || empty($bankName)) {
-    $blockers[] = "Lucky Draw bank name is still a placeholder: '{$bankName}'";
+    $blockers[] = "Lucky Draw bank name is still a placeholder: '{$bankName}'.";
 }
 if (str_contains($accountTitle, '[') || empty($accountTitle)) {
-    $blockers[] = "Lucky Draw account title is still a placeholder: '{$accountTitle}'";
+    $blockers[] = "Lucky Draw account title is still a placeholder: '{$accountTitle}'.";
+}
+if (str_contains($accountNumber, '00000000') || str_contains($accountNumber, 'X') || empty($accountNumber)) {
+    $blockers[] = "Lucky Draw account number is still a placeholder: '{$accountNumber}'.";
 }
 if (str_contains($iban, 'XX') || str_contains($iban, '00000000') || empty($iban)) {
-    $blockers[] = "Lucky Draw IBAN is still a placeholder: '{$iban}'";
+    $blockers[] = "Lucky Draw IBAN is still a placeholder: '{$iban}'.";
+}
+if (stripos($qrImage, 'placeholder') !== false || empty($qrImage)) {
+    $blockers[] = "Lucky Draw payment QR code image is still a placeholder: '{$qrImage}'.";
+}
+if (stripos($schemeDetails, 'yahan add ki jayen gi') !== false || str_contains($schemeDetails, '[') || empty($schemeDetails)) {
+    $blockers[] = "Lucky Draw scheme details are still a placeholder: '{$schemeDetails}'.";
 }
 
 // 5. Scholar Review Sign-Off (7 religious pages)
@@ -169,15 +198,21 @@ if (!empty($missingSignoffs)) {
 $logoHeader = $settings['logo_header'] ?? '';
 $logoFooter = $settings['logo_footer'] ?? '';
 
-if (stripos($logoHeader, 'placeholder') !== false || empty($logoHeader)) {
-    $blockers[] = "Placeholder header logo is still configured: '{$logoHeader}'.";
+if (stripos($logoHeader, 'placeholder') !== false || $logoHeader === '/assets/img/logo.svg' || empty($logoHeader)) {
+    $blockers[] = "Header logo is still an unverified placeholder: '{$logoHeader}'. Replace with official agency logo.";
 }
-if (stripos($logoFooter, 'placeholder') !== false || empty($logoFooter)) {
-    $blockers[] = "Placeholder footer logo is still configured: '{$logoFooter}'.";
+if (stripos($logoFooter, 'placeholder') !== false || $logoFooter === '/assets/img/logo-footer.svg' || empty($logoFooter)) {
+    $blockers[] = "Footer logo is still an unverified placeholder: '{$logoFooter}'. Replace with official agency logo.";
 }
 
-// 7. Base URL Configuration
-$configFile = $root . '/config/config.php';
+// 7. Hero / Default OG Image Placeholder
+$defaultOgImage = $settings['default_og_image'] ?? '';
+if (stripos($defaultOgImage, 'placeholder') !== false || empty($defaultOgImage)) {
+    $blockers[] = "Hero / Default OG social image is still a placeholder: '{$defaultOgImage}'. Replace with production photograph.";
+}
+
+// 8. Base URL Configuration
+$configFile = getenv('MTS_CONFIG_FILE') ?: ($root . '/config/config.php');
 $baseUrl = '';
 $isLocalEnv = true;
 
@@ -194,14 +229,13 @@ if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($base
     $blockers[] = "Site base URL is unconfigured or pointing to localhost: '{$baseUrl}' (Must be set to production domain).";
 }
 
-// 8. Template Leftovers in Rendered Public Pages
+// 9. Template Leftovers in Rendered Public Pages
 $renderedRoutes = ['/', '/services', '/guides', '/contact', '/about', '/privacy', '/terms', '/faqs', '/umrah-package-lucky-draw'];
 foreach (glob($root . '/public_html/storage/content/bodies/*/*.html') as $bf) {
     $renderedRoutes[] = '/' . basename(dirname($bf)) . '/' . basename($bf, '.html');
 }
 
 $templateLeftovers = [];
-// Sample key routes for leftovers
 $sampleRoutes = ['/', '/services', '/guides', '/contact', '/umrah-package-lucky-draw', '/guides/how-to-perform-umrah', '/services/umrah-packages'];
 foreach ($sampleRoutes as $r) {
     $resp = @file_get_contents('http://127.0.0.1:8000' . $r);
@@ -216,7 +250,7 @@ if (!empty($templateLeftovers)) {
     $blockers[] = "Found " . count($templateLeftovers) . " template tag leftovers ({{...}}) in rendered pages: " . implode('; ', array_slice($templateLeftovers, 0, 3));
 }
 
-// 9. Warnings (Non-Blocking for local testing, mandatory awareness for production)
+// 10. Warnings (Non-Blocking for local testing, mandatory awareness for production)
 if (!file_exists($configFile)) {
     $warnings[] = "config/config.php is missing locally (expected on fresh deployment before Step 5).";
 }
@@ -232,7 +266,7 @@ if (empty($socials)) {
     $warnings[] = "Social media links are empty or unconfigured.";
 }
 
-// 10. Report Gate Status
+// 11. Report Gate Status
 echo "PRE-LAUNCH GATE AUDIT RESULTS:\n";
 echo "----------------------------------------------------------------------\n";
 
