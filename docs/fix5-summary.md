@@ -139,15 +139,13 @@ Next Steps for Owner & Admin:
 
 ### 2.4 Top Repeated Sentences (from docs/repetition-report.md)
 
-`markdown
 | # | Repetition Count | Pages | Sentence Text |
 |---|:---:|---|---|
 | 1 | **3** | `guides/hajj-vs-umrah.html`, `guides/umrah-visa-from-pakistan.html`, `services/visa-assistance.html` | "Processing time varies by season and by how complete your documents and Nusuk booking are [VERIFY]" |
 | 2 | **3** | `guides/umrah-visa-fee-pakistan.html`, `guides/umrah-visa-from-pakistan.html`, `services/visa-assistance.html` | "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry [VERIFY] — check the dates printed on your visa" |
 | 3 | **3** | `services/10-days-umrah-package.html`, `services/15-days-umrah-package.html`, `services/21-days-umrah-package.html` | "Farewell prayers; transfer to airport for scheduled return flight to Pakistan" |
-| 4 | **3** | `services/3-star-umrah-packages.html`, `services/4-star-umrah-packages.html`, `services/5-star-vip-umrah-packages.html` | "250m – 500m (4–7 min walk [VERIFY] )" |
+| 4 | **3** | `services/3-star-umrah-packages.html`, `services/4-star-umrah-packages.html`, `services/5-star-vip-umrah-packages.html` | "250m – 500m (4–7 min walk [VERIFY])" |
 | 5 | **3** | `services/economy-umrah-packages.html`, `services/family-umrah-packages.html`, `services/ramadan-umrah-packages.html` | "Review our full guide on What is Included in an Umrah Package" |
-`
 *(All remaining sentences appear on <= 2 pages. No sentence in the entire 29-page repository appears on >3 pages).*
 
 ---

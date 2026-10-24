@@ -1,6 +1,7 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Audit Execution:** 2026-10-24 19:12:30
+**Audit Execution:** 2026-10-24 19:31:32 (PKT / UTC+05:00)
+**Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
 
@@ -10,13 +11,13 @@
 |---|---|---|---|---|---|---|---|---|
 | `umrah-packages` | pillar | umrah packages from Pakistan {{seo_year}} | 2198 | 2000–3500 | PASS | Yes | Yes | 5 |
 | `economy-umrah-packages` | cluster | economy umrah packages from Pakistan | 1061 | 800–1800 | PASS | Yes | Yes | 11 |
-| `3-star-umrah-packages` | cluster | 3 star umrah packages Pakistan | 886 | 800–1800 | PASS | Yes | Yes | 8 |
-| `4-star-umrah-packages` | cluster | 4 star umrah packages Pakistan | 813 | 800–1800 | PASS | Yes | Yes | 9 |
+| `3-star-umrah-packages` | cluster | 3 star umrah packages Pakistan | 887 | 800–1800 | PASS | Yes | Yes | 8 |
+| `4-star-umrah-packages` | cluster | 4 star umrah packages Pakistan | 814 | 800–1800 | PASS | Yes | Yes | 9 |
 | `5-star-vip-umrah-packages` | cluster | 5 star umrah packages from Pakistan | 851 | 800–1800 | PASS | Yes | Yes | 5 |
 | `7-days-umrah-package` | cluster | 7 days umrah package from Pakistan | 928 | 800–1800 | PASS | Yes | Yes | 6 |
 | `10-days-umrah-package` | cluster | 10 days umrah package from Pakistan | 867 | 800–1800 | PASS | Yes | Yes | 10 |
-| `15-days-umrah-package` | cluster | 15 days umrah package from Pakistan | 864 | 800–1800 | PASS | Yes | Yes | 8 |
-| `21-days-umrah-package` | cluster | 21 days umrah package from Pakistan | 859 | 800–1800 | PASS | Yes | Yes | 8 |
+| `15-days-umrah-package` | cluster | 15 days umrah package from Pakistan | 862 | 800–1800 | PASS | Yes | Yes | 8 |
+| `21-days-umrah-package` | cluster | 21 days umrah package from Pakistan | 857 | 800–1800 | PASS | Yes | Yes | 8 |
 | `ramadan-umrah-packages` | cluster | Ramadan umrah packages from Pakistan | 842 | 800–1800 | PASS | Yes | Yes | 7 |
 | `family-umrah-packages` | cluster | family umrah packages from Pakistan | 813 | 800–1800 | PASS | Yes | Yes | 4 |
 | `visa-assistance` | standard | umrah visa assistance Pakistan | 807 | 700–1500 | PASS | Yes | Yes | 12 |
