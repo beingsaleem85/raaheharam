@@ -1,10 +1,6 @@
-> [!NOTE]
-> **LOCAL DEVELOPMENT & HISTORICAL CONTEXT:**
-> Audit scores and metrics were measured locally on localhost under simulated mobile throttling. Real-world performance on remote production servers may differ. Self-hosted fonts using ont-display: optional carry a fallback swap risk on slower cellular connections.
-
 # Marvelous Travel Services — Lighthouse Mobile Audit Report
 
-**Audit Date:** 2026-10-24 11:28:22 PKT (UTC+5)  
+**Audit Date:** 2026-10-24 19:25:57 PKT (UTC+5)  
 **Target Profile:** Mobile Device (390x844px, simulated 4G mobile throttling)  
 **Engine:** Lighthouse 12+ on Google Chrome Headless  
 **Environment:** Local test server (http://127.0.0.1:8000). *Note: Production scores on live hosting and CDN may vary slightly based on server hardware and global network routing.*  

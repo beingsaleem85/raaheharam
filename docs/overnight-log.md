@@ -1,6 +1,6 @@
 > [!NOTE]
 > **LOCAL DEVELOPMENT & HISTORICAL CONTEXT:**
-> Audit scores and metrics were measured locally on localhost under simulated mobile throttling. Real-world performance on remote production servers may differ. Self-hosted fonts using ont-display: optional carry a fallback swap risk on slower cellular connections.
+> Audit scores and metrics were measured locally on localhost under simulated mobile throttling. Real-world performance on remote production servers may differ. Self-hosted fonts using font-display: optional carry a fallback swap risk on slower cellular connections.
 
 # Marvelous Travel Services — Overnight Execution Log
 
