@@ -58,6 +58,18 @@ class Config {
         self::load();
         return self::$config ?? [];
     }
+
+    public static function getBaseUrl(): string {
+        $configured = self::get('site.base_url');
+        if (!empty($configured) && !str_contains($configured, 'localhost') && !str_contains($configured, '127.0.0.1')) {
+            return rtrim($configured, '/');
+        }
+        if (!empty($_SERVER['HTTP_HOST'])) {
+            $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+            return $scheme . '://' . $_SERVER['HTTP_HOST'];
+        }
+        return rtrim($configured ?: 'https://marveloustravelservices.com', '/');
+    }
 }
 
 // Initialize config & timezone

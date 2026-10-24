@@ -40,7 +40,7 @@ require TEMPLATES_ROOT . '/partials/head.php';
 require TEMPLATES_ROOT . '/partials/header.php';
 ?>
 <main id="main-content" class="section">
-  <div class="container narrow-container">
+  <div class="container detail-container">
     <?php require TEMPLATES_ROOT . '/partials/breadcrumbs.php'; ?>
 
     <article>

@@ -255,11 +255,12 @@ try {
     $jsonPub = json_decode(substr($respPub, curl_getinfo($ch, CURLINFO_HEADER_SIZE)), true);
 
     $versionSnapshots = glob(__DIR__ . '/../public_html/storage/versions/v_*.json');
-    $sitemapExists = file_exists(__DIR__ . '/../public_html/sitemap.xml');
-    if ($codePub === 200 && !empty($jsonPub['success']) && !empty($versionSnapshots) && $sitemapExists) {
-        echo "✓ Test 12 (Publish draft & sitemap.xml auto-regeneration): PASS (Version snapshot: " . basename(end($versionSnapshots)) . ")\n";
+    $sitemapXml = @file_get_contents($baseUrl . '/sitemap.xml');
+    $sitemapValid = ($sitemapXml !== false && str_contains($sitemapXml, '<urlset'));
+    if ($codePub === 200 && !empty($jsonPub['success']) && !empty($versionSnapshots) && $sitemapValid) {
+        echo "✓ Test 12 (Publish draft & sitemap.xml dynamic routing): PASS (Version snapshot: " . basename(end($versionSnapshots)) . ")\n";
     } else {
-        echo "❌ Test 12 failed: Expected 200 with version snapshot and sitemap.xml, got {$codePub}\n";
+        echo "❌ Test 12 failed: Expected 200 with version snapshot and valid sitemap.xml, got {$codePub}\n";
         exit(1);
     }
 

@@ -38,14 +38,14 @@ class ContentRepository {
         $shortName = $settings['short_name'] ?? Config::get('site.short_name', 'MTS');
         $tagline = $settings['tagline'] ?? Config::get('site.tagline', 'Your Trusted Umrah & Travel Partner');
         $seoYear = !empty($settings['seo_year']) ? $settings['seo_year'] : date('Y');
-        $baseUrl = Config::get('site.base_url', 'http://localhost');
+        $baseUrl = Config::getBaseUrl();
 
         $replacements = [
             '{{site_name}}'  => $siteName,
             '{{short_name}}' => $shortName,
             '{{tagline}}'    => $tagline,
             '{{seo_year}}'   => $seoYear,
-            '{{base_url}}'   => rtrim($baseUrl, '/')
+            '{{base_url}}'   => $baseUrl
         ];
 
         self::$data = self::interpolateRecursive($json, $replacements);
@@ -180,7 +180,7 @@ class ContentRepository {
         $siteName = $settings['site_name'] ?? 'Marvelous Travel Services';
         $shortName = $settings['short_name'] ?? 'MTS';
         $seoYear = !empty($settings['seo_year']) ? $settings['seo_year'] : date('Y');
-        $baseUrl = rtrim(Config::get('site.base_url', 'http://localhost:8000'), '/');
+        $baseUrl = Config::getBaseUrl();
 
         $html = str_replace(
             ['{{site_name}}', '{{short_name}}', '{{seo_year}}', '{{base_url}}'],
@@ -666,62 +666,16 @@ class ContentRepository {
     }
 
     /**
-     * Generate static sitemap.xml on publish
+     * Manage sitemap routing on publish
      */
     public static function generateSitemapFile(): bool {
-        $baseUrl = rtrim(Config::get('site.base_url', 'http://localhost'), '/');
-        $pages = self::getPages();
-        $services = self::getServices();
-        $guides = self::getGuides();
-
-        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-
-        $staticUrls = [
-            '/' => 'daily',
-            '/about' => 'monthly',
-            '/services' => 'weekly',
-            '/guides' => 'weekly',
-            '/faqs' => 'monthly',
-            '/contact' => 'monthly',
-            '/umrah-package-lucky-draw' => 'daily'
-        ];
-
-        $today = date('Y-m-d');
-        foreach ($staticUrls as $path => $freq) {
-            $prio = ($path === '/' ? '1.0' : '0.8');
-            $xml .= "  <url>\n";
-            $xml .= "    <loc>" . htmlspecialchars($baseUrl . $path, ENT_QUOTES, 'UTF-8') . "</loc>\n";
-            $xml .= "    <lastmod>{$today}</lastmod>\n";
-            $xml .= "    <changefreq>{$freq}</changefreq>\n";
-            $xml .= "    <priority>{$prio}</priority>\n";
-            $xml .= "  </url>\n";
-        }
-
-        foreach ($services as $slug => $s) {
-            $mod = $s['last_updated'] ?? $today;
-            $xml .= "  <url>\n";
-            $xml .= "    <loc>" . htmlspecialchars("{$baseUrl}/services/{$slug}", ENT_QUOTES, 'UTF-8') . "</loc>\n";
-            $xml .= "    <lastmod>{$mod}</lastmod>\n";
-            $xml .= "    <changefreq>weekly</changefreq>\n";
-            $xml .= "    <priority>0.7</priority>\n";
-            $xml .= "  </url>\n";
-        }
-
-        foreach ($guides as $slug => $g) {
-            $mod = $g['last_updated'] ?? $today;
-            $xml .= "  <url>\n";
-            $xml .= "    <loc>" . htmlspecialchars("{$baseUrl}/guides/{$slug}", ENT_QUOTES, 'UTF-8') . "</loc>\n";
-            $xml .= "    <lastmod>{$mod}</lastmod>\n";
-            $xml .= "    <changefreq>monthly</changefreq>\n";
-            $xml .= "    <priority>0.6</priority>\n";
-            $xml .= "  </url>\n";
-        }
-
-        $xml .= "</urlset>\n";
-
+        // Dynamic sitemap routing via Router::renderSitemap() ensures
+        // host/protocol always match the live incoming request (avoiding static localhost).
         $dest = dirname(__DIR__) . '/sitemap.xml';
-        return file_put_contents($dest, $xml) !== false;
+        if (file_exists($dest)) {
+            @unlink($dest);
+        }
+        return true;
     }
 
     /**

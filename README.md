@@ -34,7 +34,6 @@ d:/AntiGravity/umrah/
 │   ├── .htaccess                  # Apache rewrites, security headers, directory protection
 │   ├── index.php                  # Master front-controller
 │   ├── robots.txt                 # Search engine directives & sitemap reference
-│   ├── sitemap.xml                # Automated XML sitemap
 │   ├── admin-editor/              # Isolated administrative CMS (noindex)
 │   │   ├── index.php              # Secure login shell with lockout defense
 │   │   └── dashboard.php          # Interactive CMS management console
@@ -175,5 +174,26 @@ powershell -ExecutionPolicy Bypass -File tools/run-checks.ps1
 Every time an administrator clicks **"Publish to Live"** in the Admin Editor:
 1. The previous live site state is automatically archived into `public_html/storage/versions/v_<timestamp>_<user>.json`.
 2. Draft content is atomically committed to production.
-3. `public_html/sitemap.xml` is automatically regenerated.
+3. The dynamic XML sitemap (`/sitemap.xml`) automatically reflects published slugs using the active domain.
 4. Administrators can instantly rollback to any prior snapshot from the **Version History** tab in the dashboard.
+
+---
+
+## 8. Pre-Launch Test Data Reset Utility
+
+Before deploying to live production, clear development test submissions, email outbox logs, rate-limiting counters, and draft snapshots using the automated reset CLI utility:
+
+```bash
+# Preview safety check (fails without --confirm)
+php tools/reset-test-data.php
+
+# Execute atomic reset with automated ZIP archive creation
+php tools/reset-test-data.php --confirm
+```
+
+### Safety Guarantees:
+- **Automatic Backup:** Creates a complete timestamped ZIP archive of `public_html/storage/` under `backups/pre_reset_storage_backup_<TIMESTAMP>.zip` before making any changes.
+- **Data Cleanse:** Empties `lucky_draw_entries.json` and `contact_messages.json` to clean `[]` arrays.
+- **Log Purge:** Deletes all mock emails in `public_html/storage/mail-outbox/` and resets IP rate limit tracking files in `public_html/storage/tmp/`.
+- **Draft/Version Cleanup:** Clears test draft snapshots, leaving a fresh clean state.
+- **Account Preservation:** Preserves all registered administrative user accounts in `admin_users.json`.

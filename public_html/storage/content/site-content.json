@@ -9,7 +9,7 @@
         "favicon": "/assets/img/favicon.svg",
         "apple_touch_icon": "/assets/img/favicon.svg",
         "og_image": "/assets/img/hero-placeholder.svg",
-        "logo_email": "http://localhost/assets/img/logo.svg",
+        "logo_email": "/assets/img/logo.svg",
         "logo_version": "1.0.0",
         "assets_version": "1.0.0",
         "phone": "03XX-XXXXXXX",
@@ -267,7 +267,7 @@
                 {
                     "category": "Visa & Regulations",
                     "q": "How long is the Saudi electronic Umrah visa valid?",
-                    "a": "The electronic Umrah visa is typically valid for 90 days from the date of issuance, permitting stay and travel across all regions and cities within Saudi Arabia."
+                    "a": "Standard single-entry Umrah e-visas are valid for entry within 90 days of issuance with up to 90 days stay. Additionally, 1-year multiple-entry Umrah visas (365 days validity, cumulative 90 days stay across the year) are available via Nusuk platform package bookings outside the Hajj blackout period."
                 },
                 {
                     "category": "Visa & Regulations",

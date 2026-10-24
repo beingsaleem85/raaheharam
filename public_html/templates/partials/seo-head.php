@@ -7,7 +7,7 @@
 
 $seo = $pageData['seo'] ?? [];
 $siteName = $settings['site_name'] ?? 'Marvelous Travel Services';
-$baseUrl = rtrim(Config::get('site.base_url', 'http://localhost:8000'), '/');
+$baseUrl = Config::getBaseUrl();
 
 // Title fallback & limit (<= 60 chars)
 $rawTitle = !empty($seo['seo_title']) ? $seo['seo_title'] : (($pageData['title'] ?? 'Welcome') . ' | ' . $siteName);

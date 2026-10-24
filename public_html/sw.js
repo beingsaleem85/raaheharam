@@ -4,7 +4,7 @@
  * Explicitly excludes /api/ and /admin-editor/
  */
 
-const CACHE_NAME = 'mts-cache-v1';
+const CACHE_NAME = 'mts-cache-v2';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_ASSETS = [

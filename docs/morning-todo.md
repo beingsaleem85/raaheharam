@@ -72,6 +72,11 @@ Informational guides authentic Sunnah aur mashhoor maroof manasik ke mutabiq lik
 
 Jab site ko live server (cPanel / DirectAdmin / VPS) par upload karein:
 
+- [ ] **Reset Test Data:** Live deploy se pehle (aur har naye test suite run ke baad) runtime test data reset script chalayein:
+  ```powershell
+  & "D:\xamp\php\php.exe" tools/reset-test-data.php --confirm
+  ```
+  *(Ye tool storage ka automatic zip backup `backups/` mein banata hai, test inquiries/entries reset karta hai taake pehla live entry #000001 ho, outbox khali karta hai, aur rate locks saaf karta hai).*
 - [ ] Web server DocumentRoot ko `public_html/` folder par point karein.
 - [ ] Apache par `mod_rewrite` aur `mod_headers` active hon (`.htaccess` file pehle se configured aur verified hai).
 - [ ] Folder permissions: `public_html/storage/` folder ko PHP write permission (`0755` ya `0775`) dein.

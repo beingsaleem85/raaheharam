@@ -241,6 +241,7 @@ button, input, select, textarea {
   position: sticky;
   top: 0;
   z-index: 1000;
+  min-height: var(--header-height);
   background-color: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
@@ -252,6 +253,12 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   height: var(--header-height);
+  min-height: var(--header-height);
+}
+
+.brand-container {
+  min-width: 176px;
+  min-height: 44px;
 }
 
 .brand-container a {
@@ -261,8 +268,11 @@ button, input, select, textarea {
 }
 
 .site-logo {
+  width: 176px;
+  height: 44px;
+  aspect-ratio: 176 / 44;
   max-height: 44px;
-  width: auto;
+  object-fit: contain;
 }
 
 .nav-desktop {
@@ -731,7 +741,13 @@ button, input, select, textarea {
 
 .trust-note {
   font-size: 0.75rem;
-  color: var(--color-text-muted);
+  color: #334155;
+}
+
+.footer-app-block .trust-note,
+.footer-grid .trust-note,
+.site-footer .trust-note {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* --------------------------------------------------------------------------
@@ -870,9 +886,19 @@ button, input, select, textarea {
 
 .form-disclaimer {
   text-align: center;
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  color: #334155;
   margin-top: 0.75rem;
+}
+
+.form-disclaimer a {
+  color: #005a52;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.form-disclaimer a:hover {
+  color: #003a35;
 }
 
 .btn-block {
@@ -1043,6 +1069,25 @@ button, input, select, textarea {
 }
 
 @media (max-width: 768px) {
+  .page-header-title {
+    font-size: 1.75rem;
+    line-height: 1.25;
+  }
+  .breadcrumb-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .breadcrumb-list::-webkit-scrollbar {
+    display: none;
+  }
+  .breadcrumb-item:last-child {
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .nav-desktop, .header-cta-group {
     display: none;
   }
@@ -1466,12 +1511,13 @@ button, input, select, textarea {
 }
 
 .breadcrumb-link {
-  color: var(--color-accent);
-  font-weight: 500;
+  color: #006056;
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 .breadcrumb-link:hover {
-  color: var(--color-accent-hover);
+  color: #003a35;
 }
 
 .breadcrumb-separator {
@@ -1705,8 +1751,11 @@ button, input, select, textarea {
 
 /* Footer Helpers */
 .footer-brand-logo {
+  width: 176px;
+  height: 44px;
+  aspect-ratio: 176 / 44;
   max-height: 44px;
-  width: auto;
+  object-fit: contain;
   margin-bottom: 0.75rem;
 }
 
@@ -1850,6 +1899,49 @@ button, input, select, textarea {
   border-radius: var(--radius-card, 12px);
   padding: 1.25rem 1.5rem;
   margin-bottom: 2.25rem;
+  contain: layout;
+}
+
+.key-takeaway-box {
+  background: var(--color-bg-sky);
+  border-left: 4px solid var(--color-accent);
+  padding: 1.5rem 1.75rem;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  margin-bottom: 2.5rem;
+  contain: layout;
+}
+
+/* Arabic Duas & Spiritual Quotations */
+.arabic-quote {
+  font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', Arial, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.9;
+  background: #F8FAFC;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.25rem 1.5rem;
+  margin: 1.75rem 0;
+  contain: layout;
+}
+
+.arabic-quote strong {
+  display: block;
+  direction: rtl;
+  text-align: right;
+  font-size: 1.45rem;
+  line-height: 1.8;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.arabic-quote em {
+  display: block;
+  direction: ltr;
+  text-align: left;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #334155;
 }
 
 .toc-title {

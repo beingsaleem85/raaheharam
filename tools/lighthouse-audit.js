@@ -90,10 +90,12 @@ const PAGES = [
   await browser.close();
 
   // Generate Report
+  const nowPkt = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Karachi' }).replace(' ', ' ');
   let md = '# Marvelous Travel Services — Lighthouse Mobile Audit Report\n\n';
-  md += `**Audit Date:** ${new Date().toISOString().replace('T', ' ').substring(0, 19)} PKT  \n`;
+  md += `**Audit Date:** ${nowPkt} PKT (UTC+5)  \n`;
   md += `**Target Profile:** Mobile Device (390x844px, simulated 4G mobile throttling)  \n`;
-  md += `**Engine:** Lighthouse 12+ on Google Chrome Headless  \n\n`;
+  md += `**Engine:** Lighthouse 12+ on Google Chrome Headless  \n`;
+  md += `**Environment:** Local test server (http://127.0.0.1:8000). *Note: Production scores on live hosting and CDN may vary slightly based on server hardware and global network routing.*  \n\n`;
   md += '## 1. Summary Scorecard (Target >= 90 across all categories)\n\n';
   md += '| Page | Performance | Accessibility | Best Practices | SEO | Core Web Vitals (FCP / LCP / CLS) |\n';
   md += '| :--- | :---: | :---: | :---: | :---: | :--- |\n';

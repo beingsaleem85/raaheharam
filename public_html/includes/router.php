@@ -175,7 +175,7 @@ class Router {
 
     private static function renderSitemap(): void {
         header('Content-Type: application/xml; charset=utf-8');
-        $baseUrl = rtrim(Config::get('site.base_url', 'http://localhost'), '/');
+        $baseUrl = Config::getBaseUrl();
         $pages = ContentRepository::getPages();
         $services = ContentRepository::getServices();
         $guides = ContentRepository::getGuides();
@@ -230,7 +230,7 @@ class Router {
 
     private static function renderRobots(): void {
         header('Content-Type: text/plain; charset=utf-8');
-        $baseUrl = rtrim(Config::get('site.base_url', 'http://localhost'), '/');
+        $baseUrl = Config::getBaseUrl();
         echo "User-agent: *\n";
         echo "Disallow: /admin-editor/\n";
         echo "Disallow: /api/\n";

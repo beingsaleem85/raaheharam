@@ -16,6 +16,8 @@ $currentUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
           src="<?= htmlspecialchars($headerLogo, ENT_QUOTES, 'UTF-8') ?>?v=<?= htmlspecialchars($assetsVersion, ENT_QUOTES, 'UTF-8') ?>" 
           alt="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>" 
           class="site-logo"
+          width="176"
+          height="44"
         >
       </a>
     </div>
