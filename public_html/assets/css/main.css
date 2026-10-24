@@ -2237,3 +2237,34 @@ table.data-table {
     gap: 2rem;
   }
 }
+
+
+/* Part E Fixes: Safe offsets, footer wrapping, and floating WhatsApp positioning */
+.floating-whatsapp {
+  position: fixed;
+  bottom: clamp(20px, 4vw, 32px);
+  right: clamp(16px, 3vw, 28px);
+  z-index: 999;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.floating-whatsapp.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+}
+
+.btn-app-download.disabled-pill {
+  white-space: nowrap;
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.footer-app-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

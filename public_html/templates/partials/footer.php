@@ -138,7 +138,7 @@ $socialIcons = [
     <!-- Bottom Copyright -->
     <div class="footer-bottom">
       <div>
-        &copy; <?= date('Y') ?> <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>. All rights reserved. Registered Umrah &amp; Travel Consultancy.
+        &copy; <?= date('Y') ?> <?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>. All rights reserved. Umrah &amp; Travel Consultancy.
       </div>
       <div class="footer-legal-links">
         <a href="/privacy-policy">Privacy Policy</a>

@@ -81,4 +81,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Hide floating WhatsApp button when footer enters viewport to avoid obscuring links
+  const waBtn = document.querySelector('.floating-whatsapp');
+  const footerEl = document.querySelector('.site-footer');
+  if (waBtn && footerEl && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          waBtn.classList.add('is-hidden');
+        } else {
+          waBtn.classList.remove('is-hidden');
+        }
+      });
+    }, { threshold: 0.1 });
+    observer.observe(footerEl);
+  }
+
 });

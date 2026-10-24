@@ -35,7 +35,7 @@ require TEMPLATES_ROOT . '/partials/header.php';
             <div class="avatar-circle">S</div>
           </div>
           <div>
-            <strong>Dedicated Pilgrimage Coordination</strong> &bull; Nationwide departures
+            <strong>Umrah &amp; Travel Consultancy Across Pakistan</strong> &bull; Personalized pilgrim guidance
           </div>
         </div>
       </div>
@@ -305,22 +305,22 @@ require TEMPLATES_ROOT . '/partials/header.php';
       <div class="trust-item">
         <div class="trust-value">&mdash;</div>
         <div class="trust-label">Pilgrims Coordinated</div>
-        <div class="trust-note">Real metrics to be confirmed</div>
+        <div class="trust-note">Inquiry-based quotations</div>
       </div>
       <div class="trust-item">
         <div class="trust-value">&mdash;</div>
         <div class="trust-label">Hotels &amp; Transport</div>
-        <div class="trust-note">Verified network options</div>
+        <div class="trust-note">Transparent hotel options</div>
       </div>
       <div class="trust-item">
         <div class="trust-value">&mdash;</div>
         <div class="trust-label">Post-Trip Reviews</div>
-        <div class="trust-note">Authentic feedback repository</div>
+        <div class="trust-note">Post-trip feedback repository</div>
       </div>
       <div class="trust-item">
         <div class="trust-value">&mdash;</div>
         <div class="trust-label">Consultation Support</div>
-        <div class="trust-note">Dedicated pilgrim advisory</div>
+        <div class="trust-note">Dedicated guidance</div>
       </div>
     </div>
   </section>
@@ -363,7 +363,7 @@ require TEMPLATES_ROOT . '/partials/header.php';
         <?php foreach (($pageData['testimonials'] ?? []) as $test): ?>
           <article class="card-testimonial">
             <div>
-              <div class="stars-row">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="stars-row" style="color:var(--color-primary); font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">Client Feedback</div>
               <p class="testimonial-quote">
                 &ldquo;<?= htmlspecialchars($test['text'], ENT_QUOTES, 'UTF-8') ?>&rdquo;
               </p>
@@ -372,7 +372,7 @@ require TEMPLATES_ROOT . '/partials/header.php';
               <div class="author-avatar">P</div>
               <div>
                 <div class="author-name"><?= htmlspecialchars($test['name'], ENT_QUOTES, 'UTF-8') ?></div>
-                <div class="author-meta">Verified Traveler &bull; Pakistan</div>
+                <div class="author-meta">Pilgrim Inquirer &bull; Pakistan</div>
               </div>
             </div>
           </article>
