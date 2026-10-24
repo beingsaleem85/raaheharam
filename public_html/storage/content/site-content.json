@@ -968,7 +968,8 @@
                 "og_description": "Earn the rewards of Ramadan in the Haram with our specialized packages.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Service"
-            }
+            },
+            "body_file": "bodies/services/ramadan-umrah-packages.html"
         },
         "family-umrah-packages": {
             "title": "Family Umrah Packages from Pakistan",
@@ -1010,7 +1011,8 @@
                 "og_description": "Peace of mind for your whole family on holy pilgrimage.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Service"
-            }
+            },
+            "body_file": "bodies/services/family-umrah-packages.html"
         },
         "visa-assistance": {
             "title": "Umrah Visa Assistance Pakistan",
@@ -1053,7 +1055,8 @@
                 "og_description": "Swift Saudi Umrah and tourist visa processing from Pakistan.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Service"
-            }
+            },
+            "body_file": "bodies/services/visa-assistance.html"
         },
         "air-ticketing": {
             "title": "Air Ticketing Services — Pakistan to Jeddah & Madinah",
@@ -1096,7 +1099,8 @@
                 "og_description": "Convenient flight ticketing from major Pakistan airports to Jeddah and Madinah.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Service"
-            }
+            },
+            "body_file": "bodies/services/air-ticketing.html"
         },
         "hotel-booking": {
             "title": "Makkah & Madinah Hotels Booking",
@@ -1138,7 +1142,8 @@
                 "og_description": "Secure verified accommodations in Makkah and Madinah for your pilgrimage.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Service"
-            }
+            },
+            "body_file": "bodies/services/hotel-booking.html"
         },
         "tour-packages": {
             "title": "Tour Packages from Pakistan",
@@ -1180,7 +1185,8 @@
                 "og_description": "Memorable domestic and international holiday tour packages.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Service"
-            }
+            },
+            "body_file": "bodies/services/tour-packages.html"
         }
     },
     "guides": {
@@ -1256,7 +1262,8 @@
                 "og_description": "Official document checklist for Pakistani Umrah applicants.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-visa-documents-required.html"
         },
         "umrah-visa-fee-pakistan": {
             "title": "Umrah Visa Fee Pakistan — Cost Breakdown",
@@ -1288,7 +1295,8 @@
                 "og_description": "Transparent breakdown of Saudi Umrah visa fees for Pakistani pilgrims.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-visa-fee-pakistan.html"
         },
         "umrah-vaccination-requirements": {
             "title": "Umrah Vaccination Requirements Pakistan",
@@ -1320,7 +1328,8 @@
                 "og_description": "Essential vaccination instructions for Umrah travelers departing from Pakistan.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-vaccination-requirements.html"
         },
         "how-to-perform-umrah": {
             "title": "How to Perform Umrah Step by Step",
@@ -1396,7 +1405,8 @@
                 "og_description": "Step by step Umrah guide in Roman Urdu for easy understanding.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-ka-tareeqa.html"
         },
         "umrah-for-women": {
             "title": "Umrah for Women — Special Guidelines & Rules",
@@ -1428,7 +1438,8 @@
                 "og_description": "Essential guidance and practical etiquette for women performing Umrah.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-for-women.html"
         },
         "ihram-rules": {
             "title": "Ihram Rules for Umrah — Do's and Don'ts",
@@ -1460,7 +1471,8 @@
                 "og_description": "Know the rules of Ihram to keep your pilgrimage valid and rewarding.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/ihram-rules.html"
         },
         "hajj-vs-umrah": {
             "title": "Difference Between Hajj and Umrah — Informational Guide",
@@ -1492,7 +1504,8 @@
                 "og_description": "Compare obligations, rituals, and timings between Hajj and Umrah.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/hajj-vs-umrah.html"
         },
         "umrah-cost-from-pakistan": {
             "title": "Umrah Cost from Pakistan {{seo_year}} — Complete Budget Guide",
@@ -1531,7 +1544,8 @@
                 "og_description": "Accurate, transparent cost estimation for Pakistani Umrah travelers.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-cost-from-pakistan.html"
         },
         "best-time-to-perform-umrah": {
             "title": "Best Time to Perform Umrah — Weather and Pricing Comparison",
@@ -1563,7 +1577,8 @@
                 "og_description": "Find the perfect balance of pleasant weather and affordable prices for Umrah.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/best-time-to-perform-umrah.html"
         },
         "what-is-included-in-umrah-package": {
             "title": "What is Included in an Umrah Package?",
@@ -1595,7 +1610,8 @@
                 "og_description": "Avoid surprises with our clear breakdown of standard package inclusions.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/what-is-included-in-umrah-package.html"
         },
         "umrah-packing-checklist": {
             "title": "Umrah Packing Checklist for Men and Women",
@@ -1627,7 +1643,8 @@
                 "og_description": "Never forget an essential with our complete Umrah packing checklist.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "Article"
-            }
+            },
+            "body_file": "bodies/guides/umrah-packing-checklist.html"
         },
         "avoid-fake-umrah-agents-pakistan": {
             "title": "How to Avoid Fake Umrah Agents in Pakistan — Trust & Scam Guide",
