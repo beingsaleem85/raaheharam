@@ -16,10 +16,13 @@ public_html/storage/versions/*
 # Dependencies & Build Artefacts
 node_modules/
 backups/
+dist/
 docs/screenshots/
 
 # System & OS Files
 *.log
+*.py
+tools/oneoff/
 .env
 .DS_Store
 Thumbs.db

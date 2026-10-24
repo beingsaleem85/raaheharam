@@ -13,8 +13,8 @@ Do NOT skip steps. Execute strictly in this numerical order:
 flowchart TD
     Step1["1. Confirm Real Facts & Placeholders<br>(Owner, Scholar & Pre-Launch Gate)"] --> Step2["2. Run Local Verification & Tests<br>(run-checks.ps1 locally)"]
     Step2 --> Step3["3. Reset Test & Mock Data<br>(reset-test-data.php --confirm)"]
-    Step3 --> Step4["4. Deploy Files to Hosting Server<br>(Upload via Git / SFTP)"]
-    Step4 --> Step5["5. Set Up Production config.php<br>& Create First Admin Account"]
+    Step3 --> Step4["4. Build & Upload Deploy Package<br>(make-deploy-package -> upload ZIP)"]
+    Step4 --> Step5["5. Set Up Production config.php<br>& Always Run create-admin.php"]
     Step5 --> Step6["6. Perform Live Production Smoke-Tests<br>(Forms, Mail, SSL, HTTP headers)"]
 ```
 
@@ -32,8 +32,8 @@ flowchart TD
    > **SERVER ENVIRONMENT SAFETY WARNING:** Never execute `tools/run-checks.ps1` or `php tools/reset-test-data.php` on the live production server. The test suites inject mock records and the reset tool wipes database tables/outbox logs.
 3. **Step 3: Reset Test Data (Locally Before Packaging):** Run `php tools/reset-test-data.php --confirm`.
    - **Admin User Persistence:** Note that `tools/reset-test-data.php` wipes `lucky_draw_entries.json`, `contact_messages.json`, `counters.json`, `mail-outbox/`, and temporary sessions. It **strictly preserves** `storage/data/admin_users.json`. Any established admin credentials remain intact.
-4. **Step 4: Deploy Files to Server:** Upload clean production files to your web server (e.g. Apache/Nginx webroot `public_html`).
-5. **Step 5: Configure Production Credentials:** Copy `config/config.example.php` to `config/config.php` on the server and populate real secrets (`csrf_secret`, production base URL, Supabase keys, production SMTP credentials). Run `php tools/create-admin.php` on the server if no admin account exists.
+4. **Step 4: Build & Upload Deploy Package:** Run `powershell -File tools/make-deploy-package.ps1` (or `php tools/make-deploy-package.php`) to generate a clean, hermetic `dist/mts-deploy-<timestamp>.zip`. Upload **only the ZIP contents** to the server. The builder automatically guarantees that zero local admin credentials, zero test entries, zero local configs, zero git history, and zero dev tools enter production.
+5. **Step 5: Configure Production Credentials & Create Admin:** Copy `config/config.example.php` to `config/config.php` on the server and populate real production secrets (`csrf_secret`, production base URL, Supabase keys, production SMTP credentials). Then **always run `php tools/create-admin.php` on the server** to create your initial production administrator account.
 6. **Step 6: Live Smoke Test:** Send a test inquiry through the contact form to confirm real transactional SMTP delivery to your inbox; test live HTTPS redirection and verify that `site.base_url` matches your custom production domain.
 
 ---
