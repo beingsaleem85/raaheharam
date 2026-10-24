@@ -262,6 +262,96 @@ class ContentRepository {
     }
 
     /**
+     * Whitelist-based HTML Sanitizer for rich text body content.
+     * Allows semantic tags, attributes, and strips scripts, styles, objects, and event handlers.
+     */
+    public static function sanitizeHtml(string $html): string {
+        if (trim($html) === '') return '';
+        $dom = new DOMDocument('1.0', 'UTF-8');
+        $prev = libxml_use_internal_errors(true);
+        $wrapped = '<?xml encoding="utf-8" ?><div id="__sanitizer_root__">' . $html . '</div>';
+        $dom->loadHTML($wrapped, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        libxml_clear_errors();
+        libxml_use_internal_errors($prev);
+
+        $root = $dom->getElementById('__sanitizer_root__');
+        if (!$root) return '';
+
+        $allowedTags = [
+            'h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'b', 'i', 'a', 
+            'table', 'thead', 'tbody', 'tr', 'th', 'td', 'blockquote', 
+            'hr', 'div', 'span', 'time', 'code'
+        ];
+        $allowedAttributes = [
+            'id', 'class', 'href', 'rel', 'target', 'datetime', 'colspan', 'rowspan', 'title', 'aria-label'
+        ];
+
+        $cleanNode = function(DOMNode $node) use (&$cleanNode, $allowedTags, $allowedAttributes) {
+            $children = [];
+            foreach ($node->childNodes as $child) {
+                $children[] = $child;
+            }
+
+            foreach ($children as $child) {
+                if ($child->nodeType === XML_ELEMENT_NODE) {
+                    $tag = strtolower($child->nodeName);
+                    if (!in_array($tag, $allowedTags, true)) {
+                        $node->removeChild($child);
+                        continue;
+                    }
+
+                    if ($child->hasAttributes()) {
+                        $attrsToRemove = [];
+                        foreach ($child->attributes as $attr) {
+                            $attrName = strtolower($attr->name);
+                            $attrVal = $attr->value;
+
+                            if (str_starts_with($attrName, 'on') || !in_array($attrName, $allowedAttributes, true)) {
+                                $attrsToRemove[] = $attr->name;
+                                continue;
+                            }
+
+                            if ($attrName === 'href') {
+                                $valLower = strtolower(trim($attrVal));
+                                if (str_starts_with($valLower, 'javascript:') || 
+                                    str_starts_with($valLower, 'data:') || 
+                                    str_starts_with($valLower, 'vbscript:')) {
+                                    $attrsToRemove[] = $attr->name;
+                                    continue;
+                                }
+                            }
+                        }
+                        foreach ($attrsToRemove as $an) {
+                            $child->removeAttribute($an);
+                        }
+                    }
+
+                    $cleanNode($child);
+                }
+            }
+        };
+
+        $cleanNode($root);
+
+        $output = '';
+        foreach ($root->childNodes as $child) {
+            $output .= $dom->saveHTML($child);
+        }
+        return $output;
+    }
+
+    /**
+     * SVG Sanitizer stripping embedded scripts and event handlers
+     */
+    public static function sanitizeSvg(string $svg): string {
+        $svg = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', '', $svg);
+        $svg = preg_replace('/<!--(.*?)-->/s', '', $svg);
+        $svg = preg_replace('/\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $svg);
+        $svg = preg_replace('/(href|xlink:href)\s*=\s*("|\')\s*javascript:[^"\']*("|\')/i', '', $svg);
+        return $svg;
+    }
+
+    /**
      * Check if an active draft workspace exists
      */
     public static function hasDraft(): bool {
@@ -284,7 +374,15 @@ class ContentRepository {
     /**
      * Save updates to the draft workspace without affecting the public live website
      */
-    public static function saveDraft(string $type, string $slug, array $data, ?string $bodyHtml = null): bool {
+    public static function saveDraft(string $type, string $slug, array $data, ?string $bodyHtml = null, ?string $oldSlug = null): bool {
+        // Prevent path traversal
+        if (str_contains($slug, '..') || str_contains($slug, '/') || str_contains($slug, '\\')) {
+            return false;
+        }
+        if ($oldSlug !== null && (str_contains($oldSlug, '..') || str_contains($oldSlug, '/') || str_contains($oldSlug, '\\'))) {
+            return false;
+        }
+
         $storageDir = dirname(__DIR__) . '/storage/content';
         $draftDir = "{$storageDir}/draft";
         $draftContentFile = "{$draftDir}/site-content.json";
@@ -302,30 +400,328 @@ class ContentRepository {
         $draftJson = json_decode(file_get_contents($draftContentFile), true);
         if (!is_array($draftJson)) $draftJson = [];
 
-        if ($type === 'settings') {
-            $draftJson['settings'] = array_merge($draftJson['settings'] ?? [], $data);
-        } elseif ($type === 'pages') {
-            $draftJson['pages'][$slug] = array_merge($draftJson['pages'][$slug] ?? [], $data);
-        } elseif ($type === 'services') {
-            $draftJson['services'][$slug] = array_merge($draftJson['services'][$slug] ?? [], $data);
-        } elseif ($type === 'guides') {
-            $draftJson['guides'][$slug] = array_merge($draftJson['guides'][$slug] ?? [], $data);
-        } elseif ($type === 'faqs') {
-            $draftJson['pages']['faqs']['faq_list'] = $data;
+        // Check for slug modification on services or guides
+        if (!empty($oldSlug) && $oldSlug !== $slug && ($type === 'services' || $type === 'guides')) {
+            $cleanOld = trim(preg_replace('/[^a-z0-9-]/i', '-', strtolower($oldSlug)), '-');
+            $cleanNew = trim(preg_replace('/[^a-z0-9-]/i', '-', strtolower($slug)), '-');
+
+            if (isset($draftJson[$type][$cleanOld])) {
+                $itemData = $draftJson[$type][$cleanOld];
+                unset($draftJson[$type][$cleanOld]);
+                $draftJson[$type][$cleanNew] = array_merge($itemData, $data);
+            } else {
+                $draftJson[$type][$cleanNew] = $data;
+            }
+
+            // Transfer body file if exists
+            $draftBodyDir = "{$draftDir}/bodies/{$type}";
+            if (file_exists("{$draftBodyDir}/{$cleanOld}.html")) {
+                @rename("{$draftBodyDir}/{$cleanOld}.html", "{$draftBodyDir}/{$cleanNew}.html");
+            } elseif (file_exists("{$storageDir}/bodies/{$type}/{$cleanOld}.html") && $bodyHtml === null) {
+                if (!is_dir($draftBodyDir)) @mkdir($draftBodyDir, 0755, true);
+                @copy("{$storageDir}/bodies/{$type}/{$cleanOld}.html", "{$draftBodyDir}/{$cleanNew}.html");
+            }
+
+            // Auto-record 301 Permanent Redirect
+            self::saveRedirect("/{$type}/{$cleanOld}", "/{$type}/{$cleanNew}");
+            $slug = $cleanNew;
+        } else {
+            if ($type === 'settings') {
+                $draftJson['settings'] = array_merge($draftJson['settings'] ?? [], $data);
+            } elseif ($type === 'pages') {
+                $draftJson['pages'][$slug] = array_merge($draftJson['pages'][$slug] ?? [], $data);
+            } elseif ($type === 'services') {
+                $draftJson['services'][$slug] = array_merge($draftJson['services'][$slug] ?? [], $data);
+            } elseif ($type === 'guides') {
+                $draftJson['guides'][$slug] = array_merge($draftJson['guides'][$slug] ?? [], $data);
+            } elseif ($type === 'faqs') {
+                $draftJson['pages']['faqs']['faq_list'] = $data;
+            } elseif ($type === 'lucky_draw') {
+                $draftJson['settings']['lucky_draw'] = array_merge($draftJson['settings']['lucky_draw'] ?? [], $data);
+            }
         }
 
         file_put_contents($draftContentFile, json_encode($draftJson, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 
-        // Save draft body file if provided
+        // Save sanitized draft body file if provided
         if ($bodyHtml !== null && ($type === 'services' || $type === 'guides')) {
             $draftBodyDir = "{$draftDir}/bodies/{$type}";
             if (!is_dir($draftBodyDir)) {
                 @mkdir($draftBodyDir, 0755, true);
             }
-            file_put_contents("{$draftBodyDir}/{$slug}.html", $bodyHtml);
+            $cleanHtml = self::sanitizeHtml($bodyHtml);
+            file_put_contents("{$draftBodyDir}/{$slug}.html", $cleanHtml);
         }
 
         return true;
+    }
+
+    /**
+     * Create a brand new service or guide in draft
+     */
+    public static function createItem(string $type, string $slug, array $data, string $bodyHtml = ''): array {
+        if (!in_array($type, ['services', 'guides'], true)) {
+            return ['success' => false, 'message' => 'Invalid item type.'];
+        }
+        $slug = trim(preg_replace('/[^a-z0-9-]/i', '-', strtolower($slug)), '-');
+        if (empty($slug)) {
+            return ['success' => false, 'message' => 'A valid URL slug is required.'];
+        }
+
+        $content = self::getDraftContent();
+        if (isset($content[$type][$slug])) {
+            return ['success' => false, 'message' => "An item with slug '{$slug}' already exists."];
+        }
+
+        $data['id'] = $slug;
+        $data['last_updated'] = date('Y-m-d');
+        if (empty($data['created_at'])) $data['created_at'] = date('Y-m-d');
+
+        $saved = self::saveDraft($type, $slug, $data, $bodyHtml);
+        return [
+            'success' => $saved,
+            'slug' => $slug,
+            'message' => $saved ? ucfirst($type) . ' item created in draft.' : 'Failed to create item.'
+        ];
+    }
+
+    /**
+     * Delete a service or guide from draft
+     */
+    public static function deleteItem(string $type, string $slug): array {
+        if (!in_array($type, ['services', 'guides'], true)) {
+            return ['success' => false, 'message' => 'Invalid item type.'];
+        }
+        $slug = basename($slug);
+
+        $storageDir = dirname(__DIR__) . '/storage/content';
+        $draftDir = "{$storageDir}/draft";
+        $draftContentFile = "{$draftDir}/site-content.json";
+
+        if (!is_dir($draftDir)) @mkdir($draftDir, 0755, true);
+        if (!file_exists($draftContentFile)) {
+            copy(self::getContentFilePath(), $draftContentFile);
+        }
+
+        $draftJson = json_decode(file_get_contents($draftContentFile), true) ?: [];
+        if (isset($draftJson[$type][$slug])) {
+            unset($draftJson[$type][$slug]);
+            file_put_contents($draftContentFile, json_encode($draftJson, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+            
+            // Remove draft body file if present
+            $draftBodyFile = "{$draftDir}/bodies/{$type}/{$slug}.html";
+            if (file_exists($draftBodyFile)) @unlink($draftBodyFile);
+
+            return ['success' => true, 'message' => "Item '{$slug}' deleted from draft."];
+        }
+
+        return ['success' => false, 'message' => "Item '{$slug}' not found."];
+    }
+
+    /**
+     * Save a 301 Permanent Redirect
+     */
+    public static function saveRedirect(string $from, string $to): bool {
+        $from = '/' . trim(parse_url($from, PHP_URL_PATH) ?? '', '/');
+        $to = '/' . trim(parse_url($to, PHP_URL_PATH) ?? '', '/');
+
+        if ($from === '/' || empty($from) || empty($to) || $from === $to) {
+            return false;
+        }
+
+        $file = self::getRedirectsFilePath();
+        $redirects = file_exists($file) ? (json_decode(file_get_contents($file), true) ?: []) : [];
+        $redirects[$from] = $to;
+
+        $dir = dirname($file);
+        if (!is_dir($dir)) @mkdir($dir, 0755, true);
+
+        $saved = file_put_contents($file, json_encode($redirects, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        self::$redirects = null;
+        return $saved !== false;
+    }
+
+    /**
+     * Delete a redirect rule
+     */
+    public static function deleteRedirect(string $from): bool {
+        $from = '/' . trim($from, '/');
+        $file = self::getRedirectsFilePath();
+        if (!file_exists($file)) return true;
+
+        $redirects = json_decode(file_get_contents($file), true) ?: [];
+        if (isset($redirects[$from])) {
+            unset($redirects[$from]);
+            file_put_contents($file, json_encode($redirects, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            self::$redirects = null;
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Check if a media filename is in use across JSON data or HTML bodies
+     */
+    public static function isMediaInUse(string $filename): array {
+        $baseName = basename($filename);
+        $references = [];
+
+        // Check site-content.json
+        $contentRaw = file_exists(self::getContentFilePath()) ? file_get_contents(self::getContentFilePath()) : '';
+        if (str_contains($contentRaw, $baseName)) {
+            $references[] = 'site-content.json (Settings/Pages)';
+        }
+
+        // Check bodies
+        $bodiesRoot = dirname(__DIR__) . '/storage/content/bodies';
+        if (is_dir($bodiesRoot)) {
+            foreach (['services', 'guides'] as $type) {
+                $dir = "{$bodiesRoot}/{$type}";
+                if (is_dir($dir)) {
+                    foreach (scandir($dir) as $f) {
+                        if (str_ends_with($f, '.html')) {
+                            $html = file_get_contents("{$dir}/{$f}");
+                            if (str_contains($html, $baseName)) {
+                                $references[] = "{$type}/{$f}";
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return $references;
+    }
+
+    /**
+     * Get rich list of all media files in /assets/img with usage metrics
+     */
+    public static function getMediaList(): array {
+        $imgDir = dirname(__DIR__) . '/assets/img';
+        if (!is_dir($imgDir)) return [];
+
+        $list = [];
+        foreach (scandir($imgDir) as $f) {
+            if ($f === '.' || $f === '..' || is_dir("{$imgDir}/{$f}")) continue;
+
+            $fullPath = "{$imgDir}/{$f}";
+            $ext = strtolower(pathinfo($f, PATHINFO_EXTENSION));
+            $size = filesize($fullPath);
+            $mtime = filemtime($fullPath);
+
+            $dims = ['width' => 0, 'height' => 0];
+            if (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'])) {
+                $imgInfo = @getimagesize($fullPath);
+                if ($imgInfo) {
+                    $dims['width'] = $imgInfo[0];
+                    $dims['height'] = $imgInfo[1];
+                }
+            }
+
+            $refs = self::isMediaInUse($f);
+
+            $list[] = [
+                'filename' => $f,
+                'url' => "/assets/img/{$f}",
+                'ext' => $ext,
+                'size' => $size,
+                'size_formatted' => round($size / 1024, 1) . ' KB',
+                'dimensions' => $dims,
+                'modified_at' => date('Y-m-d H:i', $mtime),
+                'in_use' => count($refs) > 0,
+                'references' => $refs
+            ];
+        }
+
+        usort($list, fn($a, $b) => strcmp($b['filename'], $a['filename']));
+        return $list;
+    }
+
+    /**
+     * Delete media file with safety check
+     */
+    public static function deleteMedia(string $filename, bool $force = false): array {
+        $safeName = basename($filename);
+        $filePath = dirname(__DIR__) . "/assets/img/{$safeName}";
+
+        if (!file_exists($filePath)) {
+            return ['success' => false, 'message' => 'File not found.'];
+        }
+
+        $refs = self::isMediaInUse($safeName);
+        if (!empty($refs) && !$force) {
+            return [
+                'success' => false,
+                'in_use' => true,
+                'references' => $refs,
+                'message' => "Warning: '{$safeName}' is currently referenced in " . count($refs) . " location(s)."
+            ];
+        }
+
+        if (@unlink($filePath)) {
+            return ['success' => true, 'message' => "File '{$safeName}' deleted successfully."];
+        }
+
+        return ['success' => false, 'message' => "Failed to delete file from disk."];
+    }
+
+    /**
+     * Generate static sitemap.xml on publish
+     */
+    public static function generateSitemapFile(): bool {
+        $baseUrl = rtrim(Config::get('site.base_url', 'http://localhost'), '/');
+        $pages = self::getPages();
+        $services = self::getServices();
+        $guides = self::getGuides();
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        $staticUrls = [
+            '/' => 'daily',
+            '/about' => 'monthly',
+            '/services' => 'weekly',
+            '/guides' => 'weekly',
+            '/faqs' => 'monthly',
+            '/contact' => 'monthly',
+            '/umrah-package-lucky-draw' => 'daily'
+        ];
+
+        $today = date('Y-m-d');
+        foreach ($staticUrls as $path => $freq) {
+            $prio = ($path === '/' ? '1.0' : '0.8');
+            $xml .= "  <url>\n";
+            $xml .= "    <loc>" . htmlspecialchars($baseUrl . $path, ENT_QUOTES, 'UTF-8') . "</loc>\n";
+            $xml .= "    <lastmod>{$today}</lastmod>\n";
+            $xml .= "    <changefreq>{$freq}</changefreq>\n";
+            $xml .= "    <priority>{$prio}</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        foreach ($services as $slug => $s) {
+            $mod = $s['last_updated'] ?? $today;
+            $xml .= "  <url>\n";
+            $xml .= "    <loc>" . htmlspecialchars("{$baseUrl}/services/{$slug}", ENT_QUOTES, 'UTF-8') . "</loc>\n";
+            $xml .= "    <lastmod>{$mod}</lastmod>\n";
+            $xml .= "    <changefreq>weekly</changefreq>\n";
+            $xml .= "    <priority>0.7</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        foreach ($guides as $slug => $g) {
+            $mod = $g['last_updated'] ?? $today;
+            $xml .= "  <url>\n";
+            $xml .= "    <loc>" . htmlspecialchars("{$baseUrl}/guides/{$slug}", ENT_QUOTES, 'UTF-8') . "</loc>\n";
+            $xml .= "    <lastmod>{$mod}</lastmod>\n";
+            $xml .= "    <changefreq>monthly</changefreq>\n";
+            $xml .= "    <priority>0.6</priority>\n";
+            $xml .= "  </url>\n";
+        }
+
+        $xml .= "</urlset>\n";
+
+        $dest = dirname(__DIR__) . '/sitemap.xml';
+        return file_put_contents($dest, $xml) !== false;
     }
 
     /**
@@ -376,6 +772,9 @@ class ContentRepository {
 
         // 5. Invalidate repository in-memory cache
         self::$data = null;
+
+        // 6. Regenerate sitemap.xml
+        self::generateSitemapFile();
 
         return [
             'success' => true,

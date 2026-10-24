@@ -6,6 +6,10 @@ $baseUrl = getenv('APP_URL') ?: 'http://127.0.0.1:8000';
 
 echo "Testing Lucky Draw API against {$baseUrl}...\n";
 
+// Reset any local rate limiting files in tmp for test determinism
+$rateFiles = glob(__DIR__ . '/../public_html/storage/tmp/rate_ld_*.json');
+foreach ($rateFiles as $rf) @unlink($rf);
+
 // 1. Fetch lucky draw page to obtain valid session cookie & CSRF token
 $ch = curl_init("{$baseUrl}/umrah-package-lucky-draw");
 curl_setopt_array($ch, [

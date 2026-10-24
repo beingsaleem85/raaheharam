@@ -160,9 +160,6 @@ async function runAudit() {
   });
   console.log(`  FAQ Accordion Interaction: ${accordionResult.ok ? 'PASS' : 'FAIL'}`);
 
-  await interactivePage.close();
-  await browser.close();
-
   fs.writeFileSync(
     path.join(SCREENSHOT_DIR, 'fullpage-test-results.json'),
     JSON.stringify(results, null, 2)
@@ -170,6 +167,15 @@ async function runAudit() {
 
   console.log('='.repeat(70));
   console.log(`Audit Finished. Total Failures: ${totalErrors}. Full results saved to docs/screenshots/fullpage-test-results.json`);
+
+  try {
+    await interactivePage.close().catch(() => {});
+    await Promise.race([
+      browser.close(),
+      new Promise(r => setTimeout(r, 2000))
+    ]);
+  } catch(e) {}
+
   process.exit(totalErrors > 0 ? 1 : 0);
 }
 

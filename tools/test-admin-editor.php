@@ -136,7 +136,112 @@ try {
         exit(1);
     }
 
-    // 7. Test publish draft
+    // 7. Test XSS sanitization on rich-text save
+    $dirtyHtml = "<script>alert('xss')</script><h2>Legitimate Section</h2><p onclick=\"malicious()\">Clean content <a href=\"javascript:evil()\">Bad Link</a></p>";
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "{$baseUrl}/api/editor-save.php",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'csrf_token' => $adminCsrf,
+            'type' => 'services',
+            'slug' => 'test-sanitizer',
+            'data' => json_encode(['title' => 'Sanitizer Test Service']),
+            'body_html' => $dirtyHtml
+        ])
+    ]);
+    $respXss = curl_exec($ch);
+    $savedDraftFile = __DIR__ . '/../public_html/storage/content/draft/bodies/services/test-sanitizer.html';
+    $draftHtml = file_exists($savedDraftFile) ? file_get_contents($savedDraftFile) : '';
+    if (!str_contains($draftHtml, '<script>') && !str_contains($draftHtml, 'onclick') && !str_contains($draftHtml, 'javascript:') && str_contains($draftHtml, 'Legitimate Section')) {
+        echo "✓ Test 7 (Rich-Text XSS sanitization): PASS (Malicious tags & event handlers stripped)\n";
+    } else {
+        echo "❌ Test 7 failed: HTML not properly sanitized. Saved: {$draftHtml}\n";
+        exit(1);
+    }
+
+    // 8. Test Path Traversal rejection
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "{$baseUrl}/api/editor-save.php",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'csrf_token' => $adminCsrf,
+            'type' => 'services',
+            'slug' => '../../evil-traversal',
+            'data' => json_encode(['title' => 'Evil Service'])
+        ])
+    ]);
+    $respTrav = curl_exec($ch);
+    $codeTrav = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    if ($codeTrav === 400) {
+        echo "✓ Test 8 (Path traversal rejection): PASS (HTTP 400)\n";
+    } else {
+        echo "❌ Test 8 failed: Expected 400, got {$codeTrav}\n";
+        exit(1);
+    }
+
+    // 9. Test Slug modification & Auto-301 Permanent Redirect
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "{$baseUrl}/api/editor-save.php",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'csrf_token' => $adminCsrf,
+            'type' => 'services',
+            'slug' => 'test-sanitizer-renamed',
+            'old_slug' => 'test-sanitizer',
+            'data' => json_encode(['title' => 'Sanitizer Renamed Service'])
+        ])
+    ]);
+    $respRename = curl_exec($ch);
+    $redirects = ContentRepository::getRedirects();
+    if (isset($redirects['/services/test-sanitizer']) && $redirects['/services/test-sanitizer'] === '/services/test-sanitizer-renamed') {
+        echo "✓ Test 9 (Slug modification auto-301 redirect): PASS (/services/test-sanitizer -> /services/test-sanitizer-renamed)\n";
+        // Clean up test redirect
+        ContentRepository::deleteRedirect('/services/test-sanitizer');
+    } else {
+        echo "❌ Test 9 failed: Auto 301 redirect not established in redirects.json\n";
+        exit(1);
+    }
+
+    // 10. Test CSRF Protection
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "{$baseUrl}/api/editor-save.php",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'csrf_token' => 'invalid_csrf_token_value_000000000000000000000000000000000000000000',
+            'type' => 'settings',
+            'slug' => 'global',
+            'data' => json_encode(['tagline' => 'CSRF Hacked'])
+        ])
+    ]);
+    $respCsrf = curl_exec($ch);
+    $codeCsrf = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    if ($codeCsrf === 403) {
+        echo "✓ Test 10 (CSRF enforcement): PASS (HTTP 403 on invalid token)\n";
+    } else {
+        echo "❌ Test 10 failed: Expected 403, got {$codeCsrf}\n";
+        exit(1);
+    }
+
+    // 11. Test Media Deletion In-Use Warning
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "{$baseUrl}/api/editor-upload.php",
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => http_build_query([
+            'csrf_token' => $adminCsrf,
+            'action' => 'delete',
+            'filename' => 'logo.svg' // logo.svg is actively referenced
+        ])
+    ]);
+    $respDel = curl_exec($ch);
+    $jsonDel = json_decode(substr($respDel, curl_getinfo($ch, CURLINFO_HEADER_SIZE)), true);
+    if (!empty($jsonDel['in_use']) && empty($jsonDel['success'])) {
+        echo "✓ Test 11 (Media deletion safety in-use warning): PASS (Deletion prevented without force)\n";
+    } else {
+        echo "❌ Test 11 failed: Expected in_use warning, got: " . substr($respDel, curl_getinfo($ch, CURLINFO_HEADER_SIZE)) . "\n";
+        exit(1);
+    }
+
+    // 12. Test publish draft & sitemap.xml generation
     curl_setopt_array($ch, [
         CURLOPT_URL => "{$baseUrl}/api/editor-publish.php",
         CURLOPT_POST => true,
@@ -150,18 +255,23 @@ try {
     $jsonPub = json_decode(substr($respPub, curl_getinfo($ch, CURLINFO_HEADER_SIZE)), true);
 
     $versionSnapshots = glob(__DIR__ . '/../public_html/storage/versions/v_*.json');
-    if ($codePub === 200 && !empty($jsonPub['success']) && !empty($versionSnapshots)) {
-        echo "✓ Test 6 (Publish draft & create version snapshot): PASS (Version snapshot: " . basename(end($versionSnapshots)) . ")\n";
+    $sitemapExists = file_exists(__DIR__ . '/../public_html/sitemap.xml');
+    if ($codePub === 200 && !empty($jsonPub['success']) && !empty($versionSnapshots) && $sitemapExists) {
+        echo "✓ Test 12 (Publish draft & sitemap.xml auto-regeneration): PASS (Version snapshot: " . basename(end($versionSnapshots)) . ")\n";
     } else {
-        echo "❌ Test 6 failed: Expected 200 with version snapshot, got {$codePub}\n";
+        echo "❌ Test 12 failed: Expected 200 with version snapshot and sitemap.xml, got {$codePub}\n";
         exit(1);
     }
 
-    // Revert tagline back to default
+    // Clean up test service from live site-content.json
     $liveContentFile = __DIR__ . '/../public_html/storage/content/site-content.json';
     $liveData = json_decode(file_get_contents($liveContentFile), true);
+    unset($liveData['services']['test-sanitizer']);
+    unset($liveData['services']['test-sanitizer-renamed']);
     $liveData['settings']['tagline'] = 'Your Trusted Umrah & Travel Partner';
     file_put_contents($liveContentFile, json_encode($liveData, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    @unlink(__DIR__ . '/../public_html/storage/content/bodies/services/test-sanitizer.html');
+    @unlink(__DIR__ . '/../public_html/storage/content/bodies/services/test-sanitizer-renamed.html');
 
     curl_close($ch);
     echo "All Admin Editor tests passed successfully!\n";
