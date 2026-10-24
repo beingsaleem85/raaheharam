@@ -1,16 +1,16 @@
 # Marvelous Travel Services — Verified Content Sources & Regulatory References
 
 > **Audit & Fact Verification Record**  
-> **Verification Date:** 2026-10-24 (FIX ROUND 4)  
-> **Verification Method:** Direct official regulatory document analysis and search grounding executed during this run.
+> **Verification Date:** 2026-10-24 (FIX ROUND 5 Reconciliation Pass)  
+> **Verification Method:** Hybrid Review — Official health rules confirmed by reviewer's verified analysis; secondary news and commercial reports ground-checked via search; no direct PDF or article GET fetching was logged in this session.
 
 ---
 
-## 1. Official Primary Regulations Fetched This Run (2026-10-24)
+## 1. Official Primary Regulations (Confirmed by Reviewer)
 
 ### 1.1 Saudi Ministry of Health (MoH) — Umrah Health Regulations
 - **Source Document:** [Saudi MoH Health Regulations for Travellers to Saudi Arabia for Umrah (PDF)](https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf)
-- **Fetched During This Run:** 2026-10-24 via search grounding
+- **Verification Status:** `confirmed (by reviewer's own fetch, earlier)` — Document retrieved by reviewer; not fetched via agent tool call in this run.
 - **Confirmed Facts:**
   1. **Meningococcal Meningitis:** Mandatory for all travelers aged 2 years and above arriving from all countries.
      - ACYW conjugate vaccine or pentavalent ACYWX conjugate vaccine: administered within the last **5 years** and at least **10 days** prior to arrival.
@@ -22,23 +22,25 @@
 
 ---
 
-## 2. Regulatory Updates Reported by Secondary Sources (Gulf News, Wego, Travel Bulletins)
+## 2. Regulatory Updates Reported by Secondary Sources — Timeline & Reconciliation
 
-The following regulatory updates were reported by secondary news agencies and industry portals. Because these policies frequently evolve or conflict between releases, all corresponding statements on website pages are tagged with `<span class="verify">[VERIFY]</span>`:
+The following regulatory updates were reported across secondary news agencies, industry portals, and commercial travel blogs. Because policies evolve frequently and conflicting reports exist across different dates, all related website content is tagged with `<span class="verify">[VERIFY]</span>`:
 
-### 2.1 Single-Entry Umrah Visa Entry Window & Stay Conflict
-- **Secondary Reports:**
-  - *Gulf News (June 2024 / reports on MoHU circulars):* Reports that standard Umrah visa entry validity was shortened from 90 days down to **30 days from issuance** to enter the Kingdom, while permitted stay upon arrival remains up to **90 days**.
-  - *Wego Travel Blog (Sep 2026):* Cites 30-day entry validity from issuance with 90-day permitted stay.
-- **Regulatory Status:** Conflict / Evolving. The entry window and stay length have changed across circulars. Pages must state: *"Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry `[VERIFY]` — check the dates printed on your visa."* Never assert flat "90 days from issuance" as an absolute fact.
+### 2.1 Single-Entry Umrah Visa Entry Window & Stay Validity Timeline
+- **Timeline of Secondary Claims:**
+  - *20 June 2024 (Gulf News — "Applications for 90-day Umrah visas now open on Nusuk app…"):* Reported that standard Umrah visa validity was **extended from 30 days to 90 days** (with mandatory comprehensive medical insurance reported reduced by 63%).
+  - *Mid-2024 / 2025 (Outlook Traveller & Industry Bulletins):* Published headlines such as *"Saudi Arabia Shortens Umrah Entry Visa Validity To One Month"*, indicating an operational circular shortening the entry window down to **30 days from issuance**, while permitted stay length after entry remained up to **90 days**.
+  - *8 September 2026 (Wego Travel Blog — commercial blog update):* Stated that entry validity from issuance is 30 days, while stay within Saudi Arabia is up to 90 days.
+- **Current Operational Reality:** Conflicting / Evolving across circulars. Pages must state: *"Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry `[VERIFY]` — check the dates printed on your visa."* Never assert flat "90 days from issuance" as an absolute fact. Status: `verify`.
 
 ### 2.2 Visa Health Insurance Fee Reduction
-- **Secondary Report:** *Gulf News (Reporting official Saudi Ministry of Hajj & Umrah policy):* Mandatory comprehensive medical insurance for foreign Umrah pilgrims was significantly reduced by **63%** (dropping from SR 235 down to SR 87 per pilgrim).
+- **Source:** *Gulf News (20 June 2024 — reporting Ministry of Hajj and Umrah announcements):* Reported that mandatory health insurance for foreign Umrah pilgrims was reduced by **63%** (reported from SR 235 down to SR 87).
+- **Status:** `verify` (Reported secondary figure; not official gazette text).
 - **Page Implementation:** Historical fixed totals ("SAR 80–110" and "SAR 390–425") are removed. Component names are preserved and tagged with `<span class="verify">[VERIFY]</span>` with amounts indicated as `Rs. ___` or `SAR ___`.
 
-### 2.3 Multiple-Entry 1-Year Umrah / Tourist Visa
-- **Secondary Report:** *Gulf News (July 2026) & MoHU Directives:* 365-day validity with up to 90 days cumulative stay per year.
-- **Requirements:** Requires confirmed Nusuk package bookings; deactivates upon departure and reactivates on next booking; strictly suspended during the annual Hajj season (1 Dhu Al-Qi'dah to 13 Dhu Al-Hijjah) `<span class="verify">[VERIFY]</span>`.
+### 2.3 Multiple-Entry 1-Year Tourist / Umrah Visa
+- **Secondary Reports:** Gulf News & Saudi Ministry of Hajj & Umrah releases (July 2026).
+- **Reported Terms:** 365-day validity with up to 90 days cumulative stay per year. Requires confirmed Nusuk package bookings; deactivates upon departure and reactivates on next booking; strictly suspended during the annual Hajj season (1 Dhu Al-Qi'dah to 13 Dhu Al-Hijjah) `<span class="verify">[VERIFY]</span>`. Status: `verify`.
 
 ---
 
