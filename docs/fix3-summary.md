@@ -1,3 +1,7 @@
+> [!CAUTION]
+> **HISTORICAL NOTICE — Superseded by Fix Round 4 & Fix Round 5.**
+> The metrics and descriptions below reflect earlier development stages. The numbers in this historical document are out of date (e.g. [VERIFY] tags stand at 220 in Round 4/5, not 29; live regulatory fetches were conducted via search grounding rather than direct agent document fetches). Refer to docs/fix4-summary.md and docs/fix5-summary.md for current verified records.
+
 # Marvelous Travel Services — FIX ROUND 3 Verification Summary
 
 **Execution Date:** 2026-10-24 11:39 PKT (UTC+5)  

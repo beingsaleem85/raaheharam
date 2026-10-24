@@ -74,6 +74,8 @@ if (is_dir($dataDir)) {
         file_put_contents($counterFile, json_encode(['lucky_draw' => 0], JSON_PRETTY_PRINT));
         echo "✓ Reset counters.json -> 0\n";
     }
+
+    echo "✓ Note: storage/data/admin_users.json is preserved (admin accounts retained).\n";
 }
 
 // 3. Clear storage/mail-outbox/*

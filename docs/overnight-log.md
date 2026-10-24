@@ -1,3 +1,7 @@
+> [!NOTE]
+> **LOCAL DEVELOPMENT & HISTORICAL CONTEXT:**
+> Audit scores and metrics were measured locally on localhost under simulated mobile throttling. Real-world performance on remote production servers may differ. Self-hosted fonts using ont-display: optional carry a fallback swap risk on slower cellular connections.
+
 # Marvelous Travel Services — Overnight Execution Log
 
 > Autonomous execution log tracking all phases, tasks, test outputs, and checkpoints in Pakistan Standard Time (PKT / UTC+5).

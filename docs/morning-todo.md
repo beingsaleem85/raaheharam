@@ -11,19 +11,29 @@ Do NOT skip steps. Execute strictly in this numerical order:
 
 ```mermaid
 flowchart TD
-    Step1["1. Confirm Real Facts & Placeholders<br>(Owner & Scholar)"] --> Step2["2. Run Local Verification & Tests<br>(run-checks.ps1)"]
+    Step1["1. Confirm Real Facts & Placeholders<br>(Owner, Scholar & Pre-Launch Gate)"] --> Step2["2. Run Local Verification & Tests<br>(run-checks.ps1 locally)"]
     Step2 --> Step3["3. Reset Test & Mock Data<br>(reset-test-data.php --confirm)"]
     Step3 --> Step4["4. Deploy Files to Hosting Server<br>(Upload via Git / SFTP)"]
     Step4 --> Step5["5. Set Up Production config.php<br>& Create First Admin Account"]
     Step5 --> Step6["6. Perform Live Production Smoke-Tests<br>(Forms, Mail, SSL, HTTP headers)"]
 ```
 
-1. **Step 1: Confirm Facts & Business Details:** Site owner fills in real business parameters (phone, physical address, banking, DTS registration) and scholar reviews tagged religious rulings.
-2. **Step 2: Run Local Automated Checks:** Execute `tools/run-checks.ps1` and verify all tests pass locally.
-3. **Step 3: Reset Test Data:** Run `php tools/reset-test-data.php --confirm` to flush all local mock inquiries and test lucky draw receipts before packaging.
+1. **Step 1: Confirm Facts & Business Details:**
+   - Run `php tools/prelaunch-gate.php` initially and after each batch of content edits to monitor unresolved blockers.
+   - Replace business contact placeholders (phone, physical address, banking, official email). Note: Company registration or DTS details should only be displayed if you actively choose to publish them.
+   - Note on confirmation markers: Custom `{{CONFIRM:...}}` template placeholders do not exist in the codebase; all unconfirmed items are marked with `<span class="verify" data-fact="F-xx">[VERIFY]</span>`.
+   - Upload official brand logos and authentic hero photography (replacing placeholder gradients/SVGs).
+   - Configure live social media URLs in site settings.
+   - Set up Google Search Console verification token (`gsc_verification`) and GA4 Measurement ID (`ga4_id`) in site settings.
+   - Scholar reviews and approves the 5 tagged religious guides and 2 service ritual sections.
+2. **Step 2: Run Local Automated Checks:** Execute `tools/run-checks.ps1` locally.
+   > [!CAUTION]
+   > **SERVER ENVIRONMENT SAFETY WARNING:** Never execute `tools/run-checks.ps1` or `php tools/reset-test-data.php` on the live production server. The test suites inject mock records and the reset tool wipes database tables/outbox logs.
+3. **Step 3: Reset Test Data (Locally Before Packaging):** Run `php tools/reset-test-data.php --confirm`.
+   - **Admin User Persistence:** Note that `tools/reset-test-data.php` wipes `lucky_draw_entries.json`, `contact_messages.json`, `counters.json`, `mail-outbox/`, and temporary sessions. It **strictly preserves** `storage/data/admin_users.json`. Any established admin credentials remain intact.
 4. **Step 4: Deploy Files to Server:** Upload clean production files to your web server (e.g. Apache/Nginx webroot `public_html`).
-5. **Step 5: Configure Production Credentials:** Copy `config/config.example.php` to `config/config.php` on the server and populate real secrets. Run `php tools/create-admin.php` on the server to create the initial admin account.
-6. **Step 6: Live Smoke Test:** Verify form submissions, outbound transactional SMTP delivery, SSL enforcement, and mobile responsiveness.
+5. **Step 5: Configure Production Credentials:** Copy `config/config.example.php` to `config/config.php` on the server and populate real secrets (`csrf_secret`, production base URL, Supabase keys, production SMTP credentials). Run `php tools/create-admin.php` on the server if no admin account exists.
+6. **Step 6: Live Smoke Test:** Send a test inquiry through the contact form to confirm real transactional SMTP delivery to your inbox; test live HTTPS redirection and verify that `site.base_url` matches your custom production domain.
 
 ---
 
@@ -39,6 +49,7 @@ Review and replace the following items in `public_html/storage/content/site-cont
 | **Operating Hours** | `[Operating Hours, e.g. Mon–Sat 10:00 AM – 7:00 PM]` | Define actual client support hours and time zone. |
 | **Bank Account** | `[Bank Name, Title, Account Number, IBAN]` | Set official collection account details for lucky draw entry verification. |
 | **Package Prices** | `Rs. ___` | Replace placeholders with seasonal calculated package quotations. |
+| **Company Reg / DTS** | Optional | Add company registration details only if you choose to display them on the site. |
 
 ---
 
@@ -112,10 +123,3 @@ There are **7 sections** containing fiqhi rulings tagged for scholarly alignment
 5. `public_html/storage/content/bodies/guides/hajj-vs-umrah.html` (Fundamental structural and ritual distinctions).
 6. `public_html/storage/content/bodies/services/ramadan-umrah-packages.html` (Taraweeh in Haramain; voluntary ritual observations).
 7. `public_html/storage/content/bodies/services/15-days-umrah-package.html` (Performing repeat Umrah from Taneem / Ji'ranah).
-
----
-
-## 5. Verification Markers Status
-
-- **Total `[VERIFY]` tags in published bodies:** 220 tags. These represent time-sensitive facts (vaccination window rules, visa fees, dynamic hotel distances, infant fare policies). They remain tagged until the owner confirms live vendor rates and policies.
-- **Pre-Launch Gate Rule:** The gate script `php tools/prelaunch-gate.php` will enforce that all `[VERIFY]` markers and price placeholders (`Rs. ___`) are replaced with confirmed figures prior to production release.
