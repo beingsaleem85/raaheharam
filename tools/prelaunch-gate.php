@@ -174,7 +174,7 @@ if (stripos($schemeDetails, 'yahan add ki jayen gi') !== false || str_contains($
     $blockers[] = "Lucky Draw scheme details are still a placeholder: '{$schemeDetails}'.";
 }
 
-// 5. Scholar Review Sign-Off (7 religious pages)
+// 5. Scholar Review Sign-Off (8 religious pages)
 $requiredSignoffs = [
     'how-to-perform-umrah' => 'Guide: How to Perform Umrah',
     'umrah-ka-tareeqa' => 'Guide: Umrah Ka Tareeqa',
@@ -182,7 +182,8 @@ $requiredSignoffs = [
     'umrah-for-women' => 'Guide: Umrah for Women',
     'hajj-vs-umrah' => 'Guide: Hajj vs Umrah',
     'ramadan-umrah-packages' => 'Service: Ramadan Umrah Packages',
-    '15-days-umrah-package' => 'Service: 15 Days Umrah Package'
+    '15-days-umrah-package' => 'Service: 15 Days Umrah Package',
+    '7-days-umrah-package' => 'Service: 7 Days Umrah Package'
 ];
 
 $missingSignoffs = [];

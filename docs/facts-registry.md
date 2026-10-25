@@ -2,7 +2,7 @@
 
 **Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  
 **Status:** Canonical Single Source of Truth  
-**Verification Scope:** 28 shared canonical facts (+ 30 page-specific confirmations) across 215 total tags (0 blanks) on 29 pages.  
+**Verification Scope:** 29 shared canonical facts (+ 29 page-specific confirmations) across 216 total tags (0 blanks) on 29 pages.  
 **Enforcement:** Every page, template, JSON data file, and documentation file must strictly agree with this registry.
 
 ---
@@ -48,7 +48,7 @@
 | **F-VACCINE-POLIO** | Polio Vaccination Requirement for Travelers from Pakistan (bOPV/IPV & NADRA QR) | `Saudi Ministry of Health (https://www.moh.gov.sa) / NADRA NIMS` | 2 | `verify` |
 | **F-VISA-BILATERAL-ROUTES** | Alternative Entry Pathways (GCC Resident Visas, US/UK/Schengen e-Visa Waivers) | `Saudi MOFA (https://visa.mofa.gov.sa)` | 1 | `verify` |
 | **F-VISA-BIOMETRICS-APP** | Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio) | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` | 14 | `verify` |
-| **F-VISA-DOCS-PASSPORT-VALIDITY** | Mandatory Travel Document Standards (Minimum 6 Months Passport Validity) | `Directorate General of Immigration & Passports (DGIP) / IATA` | 1 | `verify` |
+| **F-VISA-DOCS-PASSPORT-VALIDITY** | Mandatory Travel Document Standards (Minimum 6 Months Passport Validity) | `Directorate General of Immigration & Passports (DGIP) / IATA` | 2 | `verify` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` | 5 | `verify` |
 | **F-VISA-FAMILY-VISIT** | Electronic Personal & Family Visit Visa Conversion for Umrah Pilgrimage | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` | 1 | `verify` |
 | **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` | 5 | `verify` |

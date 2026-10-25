@@ -1,7 +1,7 @@
 # Marvelous Travel Services — Owner Pre-Launch Fact Verification Master List
 
 **Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  
-**Verification Scope:** 28 shared canonical facts (+ 30 page-specific confirmations) across 215 total tags (0 blanks) on 29 pages.  
+**Verification Scope:** 29 shared canonical facts (+ 29 page-specific confirmations) across 216 total tags (0 blanks) on 29 pages.  
 **Governing Rule:** Truth Rule & Anti-Deception Standard. No claim may be verified without confirming with vendor contracts or official government portals. Numbers alone never decide fact categories.
 
 > [!IMPORTANT]
@@ -30,6 +30,7 @@
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | 5 | 5 | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | 4 | 3 | `Owner's own supplier quote / contract (no public authority)` |
 | **F-VISA-BIOMETRICS-APP** | Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio) | 14 | 3 | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` |
+| **F-VISA-DOCS-PASSPORT-VALIDITY** | Mandatory Travel Document Standards (Minimum 6 Months Passport Validity) | 2 | 2 | `Directorate General of Immigration & Passports (DGIP) / IATA` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | 5 | 3 | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` |
 | **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | 5 | 3 | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` |
 | **F-VISA-HOTEL-VOUCHER** | Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers) | 3 | 2 | `Saudi Ministry of Hajj & Umrah / Nusuk Platform` |
@@ -102,21 +103,22 @@
 - **Appears In Pages:** `3-star-umrah-packages`, `economy-umrah-packages`, `hotel-booking`, `ramadan-umrah-packages`
 - **Distinct Claims / Full Sentences:**
   - **[`3-star-umrah-packages`]** "800m – 1,800m (or shuttle bus [VERIFY])"
-  - **[`economy-umrah-packages`]** "An economy pilgrimage is planned around simplicity and spiritual dedication. Rather than allocating large sums toward luxury hotel lobbies and immediate courtyard frontage, economy travelers focus on the core rituals of Tawaf, Sa'i, and continuous prayer in the Two Holy Mosques. In Makkah and Madinah, economy accommodations typically refer to clean, functional hotels situated between 800 meters and 1,800 meters from the mosque perimeter [VERIFY], or properties located in districts such as Misfalah, Kudai, or Aziziya that are connected to the central area by dedicated shuttle buses."
+  - **[`economy-umrah-packages`]** "An economy pilgrimage is planned around simplicity and spiritual dedication. Rather than allocating large sums toward luxury hotel lobbies and immediate courtyard frontage, economy travelers focus on the core rituals of Tawaf, Sa'i, and continuous prayer in the Two Holy Mosques. In Makkah and Madinah, economy accommodations typically refer to clean, functional hotels situated between 800 meters and 1,200 meters from the outer mosque perimeter in walking districts such as Misfalah or Jarwal, or properties situated further out (1,200m to 2,500m) in districts such as Kudai or Aziziya that connect to central transit stations via scheduled shuttle buses [VERIFY]."
   - **[`economy-umrah-packages`]** "1,200m – 2,500m (requires bus transit [VERIFY])"
   - **[`hotel-booking`]** "1,200m – 2,500m [VERIFY]"
-  - **[`ramadan-umrah-packages`]** "Shuttle buses operate up to designated transit terminals (such as Kudai or Jarwal) where roads close to normal traffic [VERIFY]. Pilgrims walk the remaining distance to the courtyard entrances."
+  - **[`ramadan-umrah-packages`]** "Shuttle buses operate up to designated municipal transit terminals (such as the Kudai terminal or Ajyad tunnel hub) where roads close to normal traffic during prayer intervals [VERIFY]. Pilgrims walk the remaining distance to the outer courtyard entrances."
 
 ### F-HOTEL-DIST-WALKING: Standard Walking Category Accommodations (250m–900m / 4–14 Minute Walk)
 - **Authority / Portal:** `Measure per actual hotel on Google Maps; owner's contracted hotel list`
 - **Total Tags in Content:** 16 across 6 pages
 - **Appears In Pages:** `3-star-umrah-packages`, `4-star-umrah-packages`, `5-star-vip-umrah-packages`, `economy-umrah-packages`, `family-umrah-packages`, `hotel-booking`
 - **Distinct Claims / Full Sentences:**
-  - **[`3-star-umrah-packages`]** "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah [VERIFY], and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 14 minutes [VERIFY]."
-  - **[`3-star-umrah-packages`]** "500m – 900m (8–14 min walk [VERIFY])"
+  - **[`3-star-umrah-packages`]** "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah [VERIFY], and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes [VERIFY]."
+  - **[`3-star-umrah-packages`]** "500m – 900m (8–12 min walk [VERIFY])"
   - **[`3-star-umrah-packages`]** "250m – 500m (4–7 min walk [VERIFY])"
   - **[`4-star-umrah-packages`]** "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah [VERIFY], and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes [VERIFY]. This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
   - **[`4-star-umrah-packages`]** "The transition from a 3-star to a 4-star property significantly reduces physical strain. Located within 250m to 500m of the outer perimeter gates [VERIFY], 4-star hotels offer level walking paths that are straightforward to navigate for families with children or middle-aged worshippers. Pilgrims can return to their rooms easily between Dhuhr and Asr, freshen up with ease, and return for Maghrib without feeling rushed."
+  - **[`4-star-umrah-packages`]** "500m – 900m (8–14 min walk [VERIFY])"
   - **[`economy-umrah-packages`]** "800m – 1,200m (12–18 min walking route [VERIFY])"
   - **[`family-umrah-packages`]** "Hotels within 250m – 500m walking radius with step-free access [VERIFY]."
   - **[`hotel-booking`]** "250m – 700m [VERIFY]"
@@ -228,6 +230,14 @@
   - **[`umrah-visa-from-pakistan`]** "Biometric Submission: Complete your facial and fingerprint scans using the official Saudi Visa Bio mobile app where applicable [VERIFY]."
   - **[`visa-assistance`]** "Saudi Visa Bio Registration: Digital biometric enrollment via the official smartphone app where required for the applicant category [VERIFY]."
   - **[`visa-assistance`]** "Zero Fee for Biometrics: Official biometric capture on the smartphone app does not incur third-party government charges [VERIFY]."
+
+### F-VISA-DOCS-PASSPORT-VALIDITY: Mandatory Travel Document Standards (Minimum 6 Months Passport Validity)
+- **Authority / Portal:** `Directorate General of Immigration & Passports (DGIP) / IATA`
+- **Total Tags in Content:** 2 across 2 pages
+- **Appears In Pages:** `3-star-umrah-packages`, `umrah-visa-documents-required`
+- **Distinct Claims / Full Sentences:**
+  - **[`umrah-visa-documents-required`]** "Your passport is the foundational travel document. Saudi immigration systems enforce the following technical criteria (subject to latest DGIP parameters [VERIFY]):"
+  - **[`3-star-umrah-packages`]** "Applicants must provide a valid Pakistani passport with at least 6 months of validity [VERIFY], CNIC scan, passport-sized photographs, and official vaccination records per our Vaccination Requirements Guide."
 
 ### F-VISA-ELIGIBILITY-ROUTES: Nusuk Application Channels & Approved Umrah Company Submissions
 - **Authority / Portal:** `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)`
@@ -496,9 +506,6 @@ The following items appear on only one page and represent page-specific operatio
   - **Claim:** "Regulatory Interval: The official Saudi MoH Pilgrims Health Regulations mandate proof of vaccination upon entry; no minimum interval is specified in the official MoH decree. Travelers should confirm airline boarding check procedures before travel [VERIFY]."
 
 ### Page: `umrah-visa-documents-required`
-- **F-VISA-DOCS-PASSPORT-VALIDITY**: Mandatory Travel Document Standards (Minimum 6 Months Passport Validity)
-  - **Authority:** `Directorate General of Immigration & Passports (DGIP) / IATA`
-  - **Claim:** "Your passport is the foundational travel document. Saudi immigration systems enforce the following technical criteria (subject to latest DGIP parameters [VERIFY]):"
 - **F-VISA-TRANSPORT-VOUCHER**: Intercity Ground Transportation Voucher Requirements for Land Transfers
   - **Authority:** `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)`
   - **Claim:** "Intercity Transport Confirmations: Pre-arranged transportation vouchers or bus transfer confirmation [VERIFY]."

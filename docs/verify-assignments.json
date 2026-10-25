@@ -1136,7 +1136,7 @@
     "anchor": "With eight days in Makkah, worshippers are not pre",
     "fact_id": "F-MOSQUE-TAHAJJUD-TIMING",
     "kind": "verify",
-    "action": "Confirm voluntary night prayer / late-night Mataf timing benchmarks",
+    "action": "Confirm voluntary night prayer (Tahajjud) / late-night Tawaf timing benchmarks",
     "sentence": "With eight days in Makkah, worshippers are not pressured to perform multiple Tawafs in the heat of midday. Experienced pilgrims schedule their voluntary circumambulations during the hours between midnight and early dawn (Tahajjud time ), when the white marble flooring of the central courtyard is cool and crowds are thinner. This mindful scheduling prevents foot blistering and dehydration."
   },
   {
@@ -1297,7 +1297,7 @@
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 14 minutes ."
+    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes ."
   },
   {
     "tag_index": 131,
@@ -1307,17 +1307,17 @@
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 14 minutes ."
+    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes ."
   },
   {
     "tag_index": 132,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
-    "anchor": "500m \u2013 900m (8\u201314 min walk )",
+    "anchor": "500m \u2013 900m (8\u201312 min walk )",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "500m \u2013 900m (8\u201314 min walk )"
+    "sentence": "500m \u2013 900m (8\u201312 min walk )"
   },
   {
     "tag_index": 133,
@@ -1361,13 +1361,13 @@
   },
   {
     "tag_index": 137,
-    "page": "4-star-umrah-packages",
-    "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
-    "anchor": "A 4-star pilgrimage is tailored for travelers who ",
-    "fact_id": "F-HOTEL-DIST-WALKING",
+    "page": "3-star-umrah-packages",
+    "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
+    "anchor": "Applicants must provide a valid Pakistani passport",
+    "fact_id": "F-VISA-DOCS-PASSPORT-VALIDITY",
     "kind": "verify",
-    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah , and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes . This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
+    "action": "Confirm minimum 6-month passport validity requirement per DGIP and Saudi directives",
+    "sentence": "Applicants must provide a valid Pakistani passport with at least 6 months of validity , CNIC scan, passport-sized photographs, and official vaccination records per our Vaccination Requirements Guide ."
   },
   {
     "tag_index": 138,
@@ -1383,6 +1383,16 @@
     "tag_index": 139,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
+    "anchor": "A 4-star pilgrimage is tailored for travelers who ",
+    "fact_id": "F-HOTEL-DIST-WALKING",
+    "kind": "verify",
+    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
+    "sentence": "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah , and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes . This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
+  },
+  {
+    "tag_index": 140,
+    "page": "4-star-umrah-packages",
+    "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "The transition from a 3-star to a 4-star property ",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
@@ -1390,7 +1400,7 @@
     "sentence": "The transition from a 3-star to a 4-star property significantly reduces physical strain. Located within 250m to 500m of the outer perimeter gates , 4-star hotels offer level walking paths that are straightforward to navigate for families with children or middle-aged worshippers. Pilgrims can return to their rooms easily between Dhuhr and Asr, freshen up with ease, and return for Maghrib without feeling rushed."
   },
   {
-    "tag_index": 140,
+    "tag_index": 141,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "250m \u2013 500m (4\u20137 min walk )",
@@ -1400,7 +1410,7 @@
     "sentence": "250m \u2013 500m (4\u20137 min walk )"
   },
   {
-    "tag_index": 141,
+    "tag_index": 142,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "500m \u2013 900m (8\u201314 min walk )",
@@ -1410,7 +1420,7 @@
     "sentence": "500m \u2013 900m (8\u201314 min walk )"
   },
   {
-    "tag_index": 142,
+    "tag_index": 143,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "0m \u2013 150m (Direct step-out access )",
@@ -1420,7 +1430,7 @@
     "sentence": "0m \u2013 150m (Direct step-out access )"
   },
   {
-    "tag_index": 143,
+    "tag_index": 144,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "Intercity High-Speed Train: Pilgrims frequently ch",
@@ -1430,7 +1440,7 @@
     "sentence": "Intercity High-Speed Train: Pilgrims frequently choose to upgrade intercity transit to the Haramain bullet train, costing roughly SAR 150 to SAR 250 per seat ."
   },
   {
-    "tag_index": 144,
+    "tag_index": 145,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "Daily Incidentals: Plan approximately SAR 70 \u2013 SAR",
@@ -1440,7 +1450,7 @@
     "sentence": "Daily Incidentals: Plan approximately SAR 70 \u2013 SAR 120 per person per day for lunch, dinner, and personal shopping."
   },
   {
-    "tag_index": 145,
+    "tag_index": 146,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "The primary benefit of a 5-star front-row hotel is",
@@ -1450,7 +1460,7 @@
     "sentence": "The primary benefit of a 5-star front-row hotel is immediate proximity. Stepping directly from the lobby onto the outer marble prayer plazas within 0 to 150 meters eliminates walking fatigue completely. This feature is especially beneficial for elderly pilgrims, wheelchair users, and families with young children. Guests can join congregational prayers with minimal transit time and return promptly to their rooms between rituals."
   },
   {
-    "tag_index": 146,
+    "tag_index": 147,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "0m \u2013 150m (Direct step-out access )",
@@ -1460,7 +1470,7 @@
     "sentence": "0m \u2013 150m (Direct step-out access )"
   },
   {
-    "tag_index": 147,
+    "tag_index": 148,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "250m \u2013 500m (4\u20137 min walk )",
@@ -1470,7 +1480,7 @@
     "sentence": "250m \u2013 500m (4\u20137 min walk )"
   },
   {
-    "tag_index": 148,
+    "tag_index": 149,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "Private family vehicle or Haramain First Class",
@@ -1480,7 +1490,7 @@
     "sentence": "Private family vehicle or Haramain First Class"
   },
   {
-    "tag_index": 149,
+    "tag_index": 150,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "Haramain High-Speed Train First Class: Upgrading i",
@@ -1490,7 +1500,7 @@
     "sentence": "Haramain High-Speed Train First Class: Upgrading intercity rail travel to Business/First Class provides quiet lounges and spacious seating ."
   },
   {
-    "tag_index": 150,
+    "tag_index": 151,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Direct Rail Intercity Transit: Utilize the Haramai",
@@ -1500,7 +1510,7 @@
     "sentence": "Direct Rail Intercity Transit: Utilize the Haramain High-Speed Railway between Makkah and Madinah, which reduces intercity transit to roughly 2 hours and 20 minutes compared to 6 or 7 hours by road coach ."
   },
   {
-    "tag_index": 151,
+    "tag_index": 152,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Scheduled Rawdah Permit Booking: Secure your manda",
@@ -1510,7 +1520,7 @@
     "sentence": "Scheduled Rawdah Permit Booking: Secure your mandatory Rawdah Sharif prayer permit on the official Nusuk application immediately upon receiving your visa, choosing a slot that fits your tight schedule ."
   },
   {
-    "tag_index": 152,
+    "tag_index": 153,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Prayers in the Prophet's Mosque; scheduled Rawdah ",
@@ -1520,7 +1530,7 @@
     "sentence": "Prayers in the Prophet's Mosque; scheduled Rawdah Sharif visit via Nusuk permit ."
   },
   {
-    "tag_index": 153,
+    "tag_index": 154,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "High-Speed Rail Option: Adding train tickets betwe",
@@ -1530,7 +1540,7 @@
     "sentence": "High-Speed Rail Option: Adding train tickets between Makkah and Madinah typically adds approximately SAR 150 to SAR 250 per seat ."
   },
   {
-    "tag_index": 154,
+    "tag_index": 155,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Daily Meals: Budget approximately SAR 35 to SAR 60",
@@ -1540,7 +1550,7 @@
     "sentence": "Daily Meals: Budget approximately SAR 35 to SAR 60 per person per day for dining at local eateries."
   },
   {
-    "tag_index": 155,
+    "tag_index": 156,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "We recommend submitting your documentation at leas",
@@ -1550,7 +1560,7 @@
     "sentence": "We recommend submitting your documentation at least 2 to 3 weeks before travel to accommodate document audits and Nusuk Rawdah permit reservations."
   },
   {
-    "tag_index": 156,
+    "tag_index": 157,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "4.5 to 5.5 Hours",
@@ -1560,7 +1570,7 @@
     "sentence": "4.5 to 5.5 Hours"
   },
   {
-    "tag_index": 157,
+    "tag_index": 158,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "8 to 14 Hours (with layover )",
@@ -1570,7 +1580,7 @@
     "sentence": "8 to 14 Hours (with layover )"
   },
   {
-    "tag_index": 158,
+    "tag_index": 159,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Airlines serving routes between Pakistan and Saudi",
@@ -1580,7 +1590,7 @@
     "sentence": "Airlines serving routes between Pakistan and Saudi Arabia include Pakistan International Airlines (PIA), Saudia, Airblue, SereneAir, and regional Gulf carriers ."
   },
   {
-    "tag_index": 159,
+    "tag_index": 160,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Landing at Jeddah (King Abdulaziz International Ai",
@@ -1588,16 +1598,6 @@
     "kind": "verify",
     "action": "Confirm Haramain bullet train transit durations and high-speed rail specs",
     "sentence": "Landing at Jeddah (King Abdulaziz International Airport - JED): Convenient if your itinerary begins in Makkah. Terminal 1 features an on-site Haramain High-Speed Railway station, connecting passengers to Makkah in approximately 54 minutes ."
-  },
-  {
-    "tag_index": 160,
-    "page": "air-ticketing",
-    "file": "public_html/storage/content/bodies/services/air-ticketing.html",
-    "anchor": "Checked Baggage: Economy class tickets typically a",
-    "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
-    "kind": "verify",
-    "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
-    "sentence": "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers ). Hand luggage is generally limited to one piece up to 7kg ."
   },
   {
     "tag_index": 161,
@@ -1613,6 +1613,16 @@
     "tag_index": 162,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
+    "anchor": "Checked Baggage: Economy class tickets typically a",
+    "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
+    "kind": "verify",
+    "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
+    "sentence": "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers ). Hand luggage is generally limited to one piece up to 7kg ."
+  },
+  {
+    "tag_index": 163,
+    "page": "air-ticketing",
+    "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Zamzam Water Policy: Saudi civil aviation regulati",
     "fact_id": "F-ZAMZAM-ALLOWANCE",
     "kind": "verify",
@@ -1620,7 +1630,7 @@
     "sentence": "Zamzam Water Policy: Saudi civil aviation regulations permit departing Umrah pilgrims to transport one officially sealed 5-liter container of Zamzam water as a separate checked item, subject to individual airline baggage rules and airport handling fees . Packing liquid Zamzam inside regular suitcases is strictly prohibited."
   },
   {
-    "tag_index": 163,
+    "tag_index": 164,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Cabin Bag Restrictions: Sharp objects such as scis",
@@ -1630,7 +1640,7 @@
     "sentence": "Cabin Bag Restrictions: Sharp objects such as scissors, razors, or certain metal tools are restricted in cabin luggage ; pack them securely in checked bags."
   },
   {
-    "tag_index": 164,
+    "tag_index": 165,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Infants under 2 years who do not occupy an individ",
@@ -1640,17 +1650,17 @@
     "sentence": "Infants under 2 years who do not occupy an individual seat are charged an infant fare (typically around 10% of the adult base fare plus airport taxes )."
   },
   {
-    "tag_index": 165,
+    "tag_index": 166,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "An economy pilgrimage is planned around simplicity",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "An economy pilgrimage is planned around simplicity and spiritual dedication. Rather than allocating large sums toward luxury hotel lobbies and immediate courtyard frontage, economy travelers focus on the core rituals of Tawaf, Sa'i, and continuous prayer in the Two Holy Mosques. In Makkah and Madinah, economy accommodations typically refer to clean, functional hotels situated between 800 meters and 1,800 meters from the mosque perimeter , or properties located in districts such as Misfalah, Kudai, or Aziziya that are connected to the central area by dedicated shuttle buses."
+    "sentence": "An economy pilgrimage is planned around simplicity and spiritual dedication. Rather than allocating large sums toward luxury hotel lobbies and immediate courtyard frontage, economy travelers focus on the core rituals of Tawaf, Sa'i, and continuous prayer in the Two Holy Mosques. In Makkah and Madinah, economy accommodations typically refer to clean, functional hotels situated between 800 meters and 1,200 meters from the outer mosque perimeter in walking districts such as Misfalah or Jarwal, or properties situated further out (1,200m to 2,500m) in districts such as Kudai or Aziziya that connect to central transit stations via scheduled shuttle buses ."
   },
   {
-    "tag_index": 166,
+    "tag_index": 167,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "1,200m \u2013 2,500m (requires bus transit )",
@@ -1660,7 +1670,7 @@
     "sentence": "1,200m \u2013 2,500m (requires bus transit )"
   },
   {
-    "tag_index": 167,
+    "tag_index": 168,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "800m \u2013 1,200m (12\u201318 min walking route )",
@@ -1670,7 +1680,7 @@
     "sentence": "800m \u2013 1,200m (12\u201318 min walking route )"
   },
   {
-    "tag_index": 168,
+    "tag_index": 169,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Shuttle operations halt 30\u201345 min before prayer du",
@@ -1680,7 +1690,7 @@
     "sentence": "Shuttle operations halt 30\u201345 min before prayer due to police cordon"
   },
   {
-    "tag_index": 169,
+    "tag_index": 170,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Because returning to an outlying economy hotel bet",
@@ -1690,7 +1700,7 @@
     "sentence": "Because returning to an outlying economy hotel between every single prayer can cause unnecessary physical fatigue, experienced pilgrims adopt smart scheduling strategies. Arriving at Masjid al-Haram before Dhuhr prayer and remaining inside the air-conditioned prayer halls through Asr allows uninterrupted Quran recitation and study. Similarly, entering the mosque before Maghrib and staying through Isha and voluntary night prayers minimizes transit back and forth. Performing voluntary Tawaf during late night hours (between 1:00 AM and 3:30 AM ) provides cooler marble temperatures and lower crowd densities on the Mataf floor."
   },
   {
-    "tag_index": 170,
+    "tag_index": 171,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Economy packages are typically sold on a room-only",
@@ -1700,7 +1710,7 @@
     "sentence": "Economy packages are typically sold on a room-only basis, giving travelers freedom to select meals matching their taste and budget. Districts such as Misfalah and Kudai feature numerous affordable cafeterias and Pakistani restaurants serving traditional lentils, rice, flatbreads, and chicken dishes. Pilgrims typically budget between SAR 35 and SAR 60 per person per day for meals . Bottled water is readily available, and cool Zamzam dispensers are distributed abundantly throughout both Holy Mosques free of charge."
   },
   {
-    "tag_index": 171,
+    "tag_index": 172,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Daily Sustenance: Budget approximately SAR 35 \u2013 SA",
@@ -1710,7 +1720,7 @@
     "sentence": "Daily Sustenance: Budget approximately SAR 35 \u2013 SAR 60 per person per day for meals and incidental refreshments."
   },
   {
-    "tag_index": 172,
+    "tag_index": 173,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Local Taxi Fares: If taking occasional private tax",
@@ -1720,7 +1730,7 @@
     "sentence": "Local Taxi Fares: If taking occasional private taxis from outer zones, short rides typically range between SAR 20 and SAR 40 ."
   },
   {
-    "tag_index": 173,
+    "tag_index": 174,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Saudi traffic police restrict vehicular movement i",
@@ -1730,7 +1740,7 @@
     "sentence": "Saudi traffic police restrict vehicular movement in the immediate vicinity of the Grand Mosque shortly before each prayer . During these windows, pilgrims walk from the designated bus terminal or remain in the mosque courtyards until roads reopen."
   },
   {
-    "tag_index": 174,
+    "tag_index": 175,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Booking 4 to 6 weeks in advance generally secures ",
@@ -1740,7 +1750,7 @@
     "sentence": "Booking 4 to 6 weeks in advance generally secures better flight selections and ensures hotel voucher confirmation before preferred properties fill up."
   },
   {
-    "tag_index": 175,
+    "tag_index": 176,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Hotels within 250m \u2013 500m walking radius with step",
@@ -1750,7 +1760,7 @@
     "sentence": "Hotels within 250m \u2013 500m walking radius with step-free access ."
   },
   {
-    "tag_index": 176,
+    "tag_index": 177,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Ask whether the transfer is a shared coach or priv",
@@ -1760,7 +1770,7 @@
     "sentence": "Ask whether the transfer is a shared coach or private family vehicle ."
   },
   {
-    "tag_index": 177,
+    "tag_index": 178,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Package Cost: Starting approximately from Rs. ___ ",
@@ -1770,7 +1780,7 @@
     "sentence": "Package Cost: Starting approximately from Rs. ___ per adult on quad/triple sharing, with discounted child airline fares and infant tickets (typically around 10% of adult base fare )."
   },
   {
-    "tag_index": 178,
+    "tag_index": 179,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Private Family Van Transfers: Private van transfer",
@@ -1780,7 +1790,7 @@
     "sentence": "Private Family Van Transfers: Private van transfers between Jeddah, Makkah, and Madinah vary by vehicle capacity and season (approx. SAR 600 to SAR 1,200 )."
   },
   {
-    "tag_index": 179,
+    "tag_index": 180,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "0m \u2013 150m (Direct frontage )",
@@ -1790,7 +1800,7 @@
     "sentence": "0m \u2013 150m (Direct frontage )"
   },
   {
-    "tag_index": 180,
+    "tag_index": 181,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "100m \u2013 300m",
@@ -1800,7 +1810,7 @@
     "sentence": "100m \u2013 300m"
   },
   {
-    "tag_index": 181,
+    "tag_index": 182,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "250m \u2013 700m",
@@ -1810,7 +1820,7 @@
     "sentence": "250m \u2013 700m"
   },
   {
-    "tag_index": 182,
+    "tag_index": 183,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "500m \u2013 1,000m",
@@ -1820,7 +1830,7 @@
     "sentence": "500m \u2013 1,000m"
   },
   {
-    "tag_index": 183,
+    "tag_index": 184,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "1,200m \u2013 2,500m",
@@ -1830,7 +1840,7 @@
     "sentence": "1,200m \u2013 2,500m"
   },
   {
-    "tag_index": 184,
+    "tag_index": 185,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Southern Central Area (Markaziyya Janubiyya): Feat",
@@ -1840,7 +1850,7 @@
     "sentence": "Southern Central Area (Markaziyya Janubiyya): Features comfortable 3-star and 4-star properties within a 3 to 8-minute walk to the southern prayer plazas ."
   },
   {
-    "tag_index": 185,
+    "tag_index": 186,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Western Area: Budget-friendly properties positione",
@@ -1850,7 +1860,7 @@
     "sentence": "Western Area: Budget-friendly properties positioned within 400 to 800 meters of the mosque perimeter with flat walkways ."
   },
   {
-    "tag_index": 186,
+    "tag_index": 187,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Umrah package bookings are typically confirmed thr",
@@ -1860,7 +1870,7 @@
     "sentence": "Umrah package bookings are typically confirmed through licensed portals, though eligible travelers on tourist e-visas can book accommodations directly ."
   },
   {
-    "tag_index": 187,
+    "tag_index": 188,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Reputable travel consultancies provide 24/7 on-gro",
@@ -1870,7 +1880,7 @@
     "sentence": "Reputable travel consultancies provide 24/7 on-ground emergency resolution. Complaints regarding non-compliant hotels can also be escalated to the Saudi Ministry of Tourism hotline (930) ."
   },
   {
-    "tag_index": 188,
+    "tag_index": 189,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Ramadan brings unprecedented crowd densities to Ma",
@@ -1880,7 +1890,7 @@
     "sentence": "Ramadan brings unprecedented crowd densities to Makkah and Madinah, particularly during the final ten nights. Saudi authorities implement strict pedestrian and vehicular crowd-control plans. Vehicular roads surrounding the Grand Mosque are closed to standard traffic several hours before prayer times . Pilgrims must plan their movements early, often entering the mosque courtyards two hours before the call to prayer to secure space inside air-conditioned halls."
   },
   {
-    "tag_index": 189,
+    "tag_index": 190,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Taraweeh format and timings are announced each Ram",
@@ -1888,16 +1898,6 @@
     "kind": "verify",
     "action": "Confirm official Taraweeh prayer schedules and congregational guidelines",
     "sentence": "Taraweeh format and timings are announced each Ramadan by the Haramain authorities . Detailed prayer schedules and Imam assignments are released ahead of the blessed month by the General Authority. [SCHOLAR-REVIEW] During the final ten nights, voluntary Tahajjud (Qiyam al-Layl) prayers are conducted in the late hours of the night leading up to Suhoor. Pilgrims should manage their sleep cycles carefully to maintain physical endurance throughout the month."
-  },
-  {
-    "tag_index": 190,
-    "page": "ramadan-umrah-packages",
-    "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
-    "anchor": "Worshippers planning to perform I'tikaf (spiritual",
-    "fact_id": "F-RAMADAN-ITIKAF-NUSUK",
-    "kind": "verify",
-    "action": "Confirm Itikaf registration requirements on Nusuk portal",
-    "sentence": "Worshippers planning to perform I'tikaf (spiritual seclusion during the final ten nights) in Masjid al-Haram or Masjid an-Nabawi must complete formal digital registration. Saudi authorities open I'tikaf registration via the official Nusuk portal in mid-Ramadan . Slots are strictly limited and allocated on a first-come, first-served basis . Confirmed participants receive a digital badge authorizing access to designated lower-level or roof I'tikaf areas."
   },
   {
     "tag_index": 191,
@@ -1913,6 +1913,16 @@
     "tag_index": 192,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
+    "anchor": "Worshippers planning to perform I'tikaf (spiritual",
+    "fact_id": "F-RAMADAN-ITIKAF-NUSUK",
+    "kind": "verify",
+    "action": "Confirm Itikaf registration requirements on Nusuk portal",
+    "sentence": "Worshippers planning to perform I'tikaf (spiritual seclusion during the final ten nights) in Masjid al-Haram or Masjid an-Nabawi must complete formal digital registration. Saudi authorities open I'tikaf registration via the official Nusuk portal in mid-Ramadan . Slots are strictly limited and allocated on a first-come, first-served basis . Confirmed participants receive a digital badge authorizing access to designated lower-level or roof I'tikaf areas."
+  },
+  {
+    "tag_index": 193,
+    "page": "ramadan-umrah-packages",
+    "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Due to heavy international demand and rapid hotel ",
     "fact_id": "F-RAMADAN-BOOKING-WINDOW",
     "kind": "verify",
@@ -1920,7 +1930,7 @@
     "sentence": "Due to heavy international demand and rapid hotel capacity sell-outs, we strongly recommend finalizing Ramadan arrangements 8 to 12 weeks before the start of the month ."
   },
   {
-    "tag_index": 193,
+    "tag_index": 194,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Strollers are strictly restricted from the Mataf c",
@@ -1930,17 +1940,17 @@
     "sentence": "Strollers are strictly restricted from the Mataf courtyard and central interior prayer halls during Ramadan due to high crowd density. Strollers must be parked in designated outdoor plaza areas ."
   },
   {
-    "tag_index": 194,
+    "tag_index": 195,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
-    "anchor": "Shuttle buses operate up to designated transit ter",
+    "anchor": "Shuttle buses operate up to designated municipal t",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "Shuttle buses operate up to designated transit terminals (such as Kudai or Jarwal) where roads close to normal traffic . Pilgrims walk the remaining distance to the courtyard entrances."
+    "sentence": "Shuttle buses operate up to designated municipal transit terminals (such as the Kudai terminal or Ajyad tunnel hub) where roads close to normal traffic during prayer intervals . Pilgrims walk the remaining distance to the outer courtyard entrances."
   },
   {
-    "tag_index": 195,
+    "tag_index": 196,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "Seasonal Weather Windows: The peak summer season r",
@@ -1950,7 +1960,7 @@
     "sentence": "Seasonal Weather Windows: The peak summer season runs from May through September when high mountain passes (such as Babusar Pass) are open. Winter tourism (November to March) offers snow landscapes but requires winter-equipped 4x4 vehicles and contingency days for road blockages ."
   },
   {
-    "tag_index": 196,
+    "tag_index": 197,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "Visa Application Lead Times: Visa processing requi",
@@ -1960,7 +1970,7 @@
     "sentence": "Visa Application Lead Times: Visa processing requirements vary significantly across destinations (such as UAE, Turkey, Malaysia, Azerbaijan, or Schengen states). Always check current consulate processing timelines and submit documentation well in advance ."
   },
   {
-    "tag_index": 197,
+    "tag_index": 198,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "May through October offers pleasant weather, bloss",
@@ -1970,7 +1980,7 @@
     "sentence": "May through October offers pleasant weather, blossoming orchards in spring, and clear mountain vistas. Autumn (October) is famous for vibrant golden foliage across the valleys ."
   },
   {
-    "tag_index": 198,
+    "tag_index": 199,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "Yes. Under modern Saudi immigration directives, an",
@@ -1980,7 +1990,7 @@
     "sentence": "Yes. Under modern Saudi immigration directives, an electronic Umrah visa permits domestic travel across all provinces throughout the authorized stay period ."
   },
   {
-    "tag_index": 199,
+    "tag_index": 200,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Airlines allow one 5L sealed bottle per passenger ",
@@ -1990,7 +2000,7 @@
     "sentence": "Airlines allow one 5L sealed bottle per passenger as dedicated checked baggage on return (airline policy dependent )."
   },
   {
-    "tag_index": 200,
+    "tag_index": 201,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Haramain High-Speed Railway: Operating at speeds u",
@@ -2000,7 +2010,7 @@
     "sentence": "Haramain High-Speed Railway: Operating at speeds up to 300 km/h , the electric bullet train connects Jeddah International Airport (KAIA) to Makkah in approximately 54 minutes, and Makkah to Madinah in just 2 hours and 20 minutes. It offers business and economy classes with comfortable seating, luggage storage, and full air conditioning."
   },
   {
-    "tag_index": 201,
+    "tag_index": 202,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Under official Saudi regulations, women are permit",
@@ -2010,7 +2020,7 @@
     "sentence": "Under official Saudi regulations, women are permitted to enter Saudi Arabia for Umrah without a male relative (Mahram) . For full religious nuances and scholarly perspectives across different schools of jurisprudence, refer to our comprehensive Umrah Guide for Women ."
   },
   {
-    "tag_index": 202,
+    "tag_index": 203,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Entry window and stay length have changed more tha",
@@ -2020,7 +2030,7 @@
     "sentence": "Entry window and stay length have changed more than once; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa offers 365 days validity with cumulative 90 days stay . Both permit Umrah outside the annual Hajj season. Learn more in our Umrah Visa Guide ."
   },
   {
-    "tag_index": 203,
+    "tag_index": 204,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Entry window and stay length have changed more tha",
@@ -2030,7 +2040,7 @@
     "sentence": "Entry window and stay length have changed more than once; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa offers 365 days validity with cumulative 90 days stay . Both permit Umrah outside the annual Hajj season. Learn more in our Umrah Visa Guide ."
   },
   {
-    "tag_index": 204,
+    "tag_index": 205,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Umrah visas are issued through the official Nusuk ",
@@ -2040,7 +2050,7 @@
     "sentence": "Umrah visas are issued through the official Nusuk digital platform, either in conjunction with a licensed operator's travel package or, where eligible, directly . Once an electronic visa application is submitted and approved, an official digital visa document in PDF format is generated with a unique visa number and QR code. This document is linked directly to your passport in Saudi immigration databases."
   },
   {
-    "tag_index": 205,
+    "tag_index": 206,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Passport Photographs: Recent colored photographs a",
@@ -2050,7 +2060,7 @@
     "sentence": "Passport Photographs: Recent colored photographs against a solid white background with approximately 70% to 80% facial exposure ."
   },
   {
-    "tag_index": 206,
+    "tag_index": 207,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Saudi Visa Bio Registration: Digital biometric enr",
@@ -2060,7 +2070,7 @@
     "sentence": "Saudi Visa Bio Registration: Digital biometric enrollment via the official smartphone app where required for the applicant category ."
   },
   {
-    "tag_index": 207,
+    "tag_index": 208,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Statutory Government Visa Tariff: Baseline officia",
@@ -2070,7 +2080,7 @@
     "sentence": "Statutory Government Visa Tariff: Baseline official fee (subject to official tariff confirmation )."
   },
   {
-    "tag_index": 208,
+    "tag_index": 209,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Compulsory Health Insurance: Official medical insu",
@@ -2080,7 +2090,7 @@
     "sentence": "Compulsory Health Insurance: Official medical insurance coverage (reported reduced by 63% to SR 87 per pilgrim , with premiums varying by age bracket)."
   },
   {
-    "tag_index": 209,
+    "tag_index": 210,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Digital Platform Processing Charges: Standard elec",
@@ -2090,7 +2100,7 @@
     "sentence": "Digital Platform Processing Charges: Standard electronic platform administration fee ."
   },
   {
-    "tag_index": 210,
+    "tag_index": 211,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Zero Fee for Biometrics: Official biometric captur",
@@ -2100,7 +2110,7 @@
     "sentence": "Zero Fee for Biometrics: Official biometric capture on the smartphone app does not incur third-party government charges ."
   },
   {
-    "tag_index": 211,
+    "tag_index": 212,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Submitting and monitoring the application through ",
@@ -2110,7 +2120,7 @@
     "sentence": "Submitting and monitoring the application through official portals ."
   },
   {
-    "tag_index": 212,
+    "tag_index": 213,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Processing time varies by season and by how comple",
@@ -2120,7 +2130,7 @@
     "sentence": "Processing time varies by season and by how complete your documents and Nusuk booking are . Turnaround during off-peak periods may be a few business days, while peak periods prior to Ramadan require additional lead time."
   },
   {
-    "tag_index": 213,
+    "tag_index": 214,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Entry window and stay length have changed more tha",
@@ -2130,7 +2140,7 @@
     "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa provides 365 days validity with cumulative 90 days stay ."
   },
   {
-    "tag_index": 214,
+    "tag_index": 215,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Entry window and stay length have changed more tha",
@@ -2140,7 +2150,7 @@
     "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa provides 365 days validity with cumulative 90 days stay ."
   },
   {
-    "tag_index": 215,
+    "tag_index": 216,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Current Saudi regulations permit women of any age ",

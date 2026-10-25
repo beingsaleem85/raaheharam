@@ -119,7 +119,8 @@ $religiousPages = [
     'umrah-for-women',
     'hajj-vs-umrah',
     'ramadan-umrah-packages',
-    '15-days-umrah-package'
+    '15-days-umrah-package',
+    '7-days-umrah-package'
 ];
 
 $prodContent['review_signoff'] = [];
