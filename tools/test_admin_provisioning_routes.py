@@ -37,6 +37,10 @@ def run_cmd(cmd, cwd=None):
     return res.returncode, res.stdout, res.stderr
 
 print("=== Starting Admin Provisioning Routes Test ===")
+# Overall timeout limit: 300 seconds (5 minutes)
+start_overall_time = time.time()
+MAX_SUITE_SECONDS = 300
+
 
 # --- ROUTE A TEST ---
 print("\n--- Testing Route A (make-admin-file -> deploy package --with-admin) ---")
@@ -113,7 +117,7 @@ try:
         
         # 4a. Fetch login page to get CSRF token and session cookie
         login_page_url = f"http://127.0.0.1:{port}/admin-editor/index.php"
-        with opener.open(login_page_url) as resp:
+        with opener.open(login_page_url, timeout=60) as resp:
             html = resp.read().decode('utf-8')
         
         csrf_match = re.search(r'name=["\']csrf_token["\']\s+value=["\']([^"\']+)["\']', html)
@@ -130,7 +134,7 @@ try:
         }).encode('utf-8')
         req = urllib.request.Request(login_api_url, data=post_data, headers={"Content-Type": "application/x-www-form-urlencoded"})
         try:
-            with opener.open(req) as resp:
+            with opener.open(req, timeout=60) as resp:
                 resp_data = json.loads(resp.read().decode('utf-8'))
                 assert resp_data.get("success") is False, "Login with wrong password should fail"
         except urllib.error.HTTPError as e:
@@ -139,7 +143,7 @@ try:
         print("✓ Login rejected invalid credentials.")
 
         # 4c. Test right password (refresh CSRF token from login page)
-        with opener.open(login_page_url) as resp:
+        with opener.open(login_page_url, timeout=60) as resp:
             html = resp.read().decode('utf-8')
         csrf_match = re.search(r'name=["\']csrf_token["\']\s+value=["\']([^"\']+)["\']', html)
         csrf_token = csrf_match.group(1)
@@ -150,14 +154,17 @@ try:
             "password": "PassRouteA12345!"
         }).encode('utf-8')
         req = urllib.request.Request(login_api_url, data=post_data, headers={"Content-Type": "application/x-www-form-urlencoded"})
-        with opener.open(req) as resp:
+        with opener.open(req, timeout=60) as resp:
             resp_data = json.loads(resp.read().decode('utf-8'))
             assert resp_data.get("success") is True, f"Login failed: {resp_data}"
             assert resp_data.get("redirect") == "/admin-editor/dashboard"
         print("✓ Login succeeded with valid Route A credentials.")
     finally:
-        server_proc.terminate()
-        server_proc.wait()
+        try:
+            server_proc.terminate()
+            server_proc.wait(timeout=5)
+        except Exception:
+            server_proc.kill()
 
     # Confirm workspace dist/prebuilt-admin-users.json does not exist
     assert not os.path.exists(os.path.join(workspace, "dist", "prebuilt-admin-users.json")), "Workspace must not have leaked prebuilt-admin-users.json"
@@ -245,7 +252,7 @@ try:
         opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 
         login_page_url = f"http://127.0.0.1:{port}/admin-editor/index.php"
-        with opener.open(login_page_url) as resp:
+        with opener.open(login_page_url, timeout=60) as resp:
             html = resp.read().decode('utf-8')
         csrf_match = re.search(r'name=["\']csrf_token["\']\s+value=["\']([^"\']+)["\']', html)
         assert csrf_match, "Failed to extract CSRF token"
@@ -258,14 +265,17 @@ try:
             "password": "PassRouteB12345!"
         }).encode('utf-8')
         req = urllib.request.Request(login_api_url, data=post_data, headers={"Content-Type": "application/x-www-form-urlencoded"})
-        with opener.open(req) as resp:
+        with opener.open(req, timeout=60) as resp:
             resp_data = json.loads(resp.read().decode('utf-8'))
             assert resp_data.get("success") is True, f"Route B login failed: {resp_data}"
             assert resp_data.get("redirect") == "/admin-editor/dashboard"
         print("✓ Login succeeded with Route B provisioned admin user.")
     finally:
-        server_proc.terminate()
-        server_proc.wait()
+        try:
+            server_proc.terminate()
+            server_proc.wait(timeout=5)
+        except Exception:
+            server_proc.kill()
 
     print("✓ Route B positive test passed completely.")
 

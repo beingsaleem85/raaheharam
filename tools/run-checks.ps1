@@ -10,7 +10,7 @@ Write-Host "=========================================================="
 Write-Host "  MTS Autonomous Master Verification Runner"
 Write-Host "=========================================================="
 
-$TOTAL_SUITES = 14
+$TOTAL_SUITES = 15
 
 # 1. PHP Linting across all PHP files
 Write-Host "[1/$TOTAL_SUITES] Running PHP Syntax Check (php -l)..."
@@ -176,6 +176,14 @@ try {
     node tools/browser-test.js
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Browser audit failed."
+        exit 1
+    }
+
+    # 15. Documentation & Storage Format Linter
+    Write-Host "[15/$TOTAL_SUITES] Running Documentation & Store Linter..."
+    python tools/lint_docs.py
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Documentation linter failed."
         exit 1
     }
 } finally {
