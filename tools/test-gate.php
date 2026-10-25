@@ -31,7 +31,7 @@ if ($codeA !== 1) {
 }
 
 $expectedBlockers = [
-    'sentences to confirm' => '[VERIFY] markers blocker',
+    'tags /' => '[VERIFY] markers blocker',
     'Rs. ___' => 'Pricing placeholders blocker',
     'address is still a placeholder' => 'Address placeholder blocker',
     'phone number is still a placeholder' => 'Phone placeholder blocker',

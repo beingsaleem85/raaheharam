@@ -24,11 +24,18 @@ if (!is_dir($distDir)) {
 $outputFile = $distDir . '/prebuilt-admin-users.json';
 
 // Parse options
-$options = getopt('', ['username::', 'password::', 'name::', 'confirm::']);
+$options = getopt('', ['username:', 'password:', 'name:', 'confirm:', 'output:']);
 
 $username = $options['username'] ?? null;
 $password = $options['password'] ?? null;
 $fullName = $options['name'] ?? null;
+if (!empty($options['output'])) {
+    $outputFile = $options['output'];
+    $outDir = dirname($outputFile);
+    if (!is_dir($outDir)) {
+        @mkdir($outDir, 0755, true);
+    }
+}
 
 echo "======================================================================\n";
 echo "  MARVELOUS TRAVEL SERVICES — PRE-DEPLOYMENT ADMIN GENERATOR\n";
@@ -43,9 +50,13 @@ if ($username === null) {
 }
 
 if ($fullName === null) {
-    echo "Enter Administrator Full Name [default: System Administrator]: ";
-    $line = trim(fgets(STDIN));
-    $fullName = !empty($line) ? $line : 'System Administrator';
+    if (PHP_SAPI === 'cli' && (!empty($username) && !empty($password))) {
+        $fullName = 'System Administrator';
+    } else {
+        echo "Enter Administrator Full Name [default: System Administrator]: ";
+        $line = trim(fgets(STDIN));
+        $fullName = !empty($line) ? $line : 'System Administrator';
+    }
 }
 
 if ($password === null) {
@@ -101,7 +112,7 @@ $json = json_encode($record, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n";
 file_put_contents($outputFile, $json);
 
 echo "\n✓ SUCCESS: Production admin record created successfully!\n";
-echo "Saved bcrypt hash to: dist/prebuilt-admin-users.json\n";
+echo "Saved bcrypt hash to: {$outputFile}\n";
 echo "User: {$username} ({$fullName})\n";
 echo "Role: superadmin\n";
 echo "\nNext Step: Run 'php tools/make-deploy-package.php --with-admin' to embed this account.\n";

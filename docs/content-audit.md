@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-25 21:07:49 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-25 21:39:55 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -38,9 +38,9 @@
 | `umrah-for-women` | cluster | umrah for women | 1343 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
 | `ihram-rules` | cluster | ihram rules for umrah | 1277 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1186 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
-| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2217 | 2000–3500 | PASS | Yes | Yes | 24 | 0 |
+| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2221 | 2000–3500 | PASS | Yes | Yes | 22 | 0 |
 | `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1307 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
-| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1206 | 800–1800 | PASS | Yes | Yes | 9 | 0 |
+| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1208 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
 | `umrah-packing-checklist` | cluster | umrah packing checklist | 1495 | 800–1800 | PASS | Yes | Yes | 8 | 0 |
 | `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2077 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
 

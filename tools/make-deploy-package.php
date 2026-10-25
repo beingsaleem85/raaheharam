@@ -36,9 +36,12 @@ if (!is_dir($distDir)) {
     @mkdir($distDir, 0755, true);
 }
 
+// Parse CLI options early for custom output
+$opts = getopt('', ['with-admin', 'confirm', 'output::', 'admin-file::']);
+
 $timestamp = date('Ymd_His');
 $zipFilename = "mts-deploy-{$timestamp}.zip";
-$zipPath = "{$distDir}/{$zipFilename}";
+$zipPath = !empty($opts['output']) ? $opts['output'] : "{$distDir}/{$zipFilename}";
 
 $zip = new ZipArchive();
 if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
@@ -108,8 +111,7 @@ foreach ($iterator as $item) {
 $emptyJson = json_encode([], JSON_PRETTY_PRINT) . "\n";
 $emptyCounters = json_encode(['lucky_draw' => 0, 'contact' => 0], JSON_PRETTY_PRINT) . "\n";
 
-$prebuiltAdminFile = $root . '/dist/prebuilt-admin-users.json';
-$opts = getopt('', ['with-admin', 'confirm']);
+$prebuiltAdminFile = !empty($opts['admin-file']) ? $opts['admin-file'] : ($root . '/dist/prebuilt-admin-users.json');
 $adminJsonToEmbed = "[]\n";
 $isPrebuiltAdminActive = false;
 $embeddedUsername = null;

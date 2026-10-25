@@ -88,17 +88,19 @@ def check_clock_sync():
             if b_diff > 120:
                 violations.append(f"Latest backup zip name ({os.path.basename(latest_backup)}) timestamp {b_time} drifts from file mtime ({f_mtime}) by {b_diff:.1f}s (>120s)")
 
-    # 5. Check latest deploy zip filename timestamp vs its mtime
-    deploy_zips = sorted(glob.glob(os.path.join(root, 'dist', 'mts-deploy-*.zip')), key=os.path.getmtime, reverse=True)
-    if deploy_zips:
-        latest_deploy = deploy_zips[0]
-        dm = re.search(r'mts-deploy-([0-9]{8}_[0-9]{6})\.zip', os.path.basename(latest_deploy))
+    # 5. Check deploy zips in dist/
+    deploy_zips = sorted(glob.glob(os.path.join(root, 'dist', 'mts-deploy-*.zip')))
+    if len(deploy_zips) > 1:
+        zip_names = [os.path.basename(z) for z in deploy_zips]
+        violations.append(f"dist/ holds more than one zip ({len(deploy_zips)} zips found): {zip_names}. Production dist/ must contain at most one release zip.")
+    for dz in deploy_zips:
+        dm = re.search(r'mts-deploy-([0-9]{8}_[0-9]{6})\.zip', os.path.basename(dz))
         if dm:
             d_time = datetime.strptime(dm.group(1), '%Y%m%d_%H%M%S')
-            f_mtime = datetime.fromtimestamp(os.path.getmtime(latest_deploy))
+            f_mtime = datetime.fromtimestamp(os.path.getmtime(dz))
             d_diff = abs((d_time - f_mtime).total_seconds())
             if d_diff > 120:
-                violations.append(f"Latest deploy zip name ({os.path.basename(latest_deploy)}) timestamp {d_time} drifts from file mtime ({f_mtime}) by {d_diff:.1f}s (>120s)")
+                violations.append(f"Deploy zip name ({os.path.basename(dz)}) timestamp {d_time} drifts from file mtime ({f_mtime}) by {d_diff:.1f}s (>120s)")
 
     print("======================================================================")
     print("  MARVELOUS TRAVEL SERVICES — CLOCK & TIMEZONE AUDIT")

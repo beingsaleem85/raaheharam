@@ -10,7 +10,7 @@ Write-Host "=========================================================="
 Write-Host "  MTS Autonomous Master Verification Runner"
 Write-Host "=========================================================="
 
-$TOTAL_SUITES = 12
+$TOTAL_SUITES = 14
 
 # 1. PHP Linting across all PHP files
 Write-Host "[1/$TOTAL_SUITES] Running PHP Syntax Check (php -l)..."
@@ -63,8 +63,16 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-# 6. Pre-Launch Gate Test Harness
-Write-Host "[6/$TOTAL_SUITES] Running Pre-Launch Gate Test Harness..."
+# 6. Generated Documents Staleness Audit
+Write-Host "[6/$TOTAL_SUITES] Running Generated Documents Staleness Suite..."
+python tools/test_generated_docs_staleness.py
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Generated documents staleness check failed."
+    exit 1
+}
+
+# 7. Pre-Launch Gate Test Harness
+Write-Host "[7/$TOTAL_SUITES] Running Pre-Launch Gate Test Harness..."
 & $phpPath tools/test-gate.php
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Gate test harness failed."
@@ -76,16 +84,16 @@ $serverJob = Start-Process -FilePath $phpPath -ArgumentList "-S", "127.0.0.1:800
 Start-Sleep -Seconds 2
 
 try {
-    # 7. HTTP Routes & Security Blocks
-    Write-Host "[7/$TOTAL_SUITES] Running HTTP Route and Security Tests..."
+    # 8. HTTP Routes & Security Blocks
+    Write-Host "[8/$TOTAL_SUITES] Running HTTP Route and Security Tests..."
     & $phpPath tools/route-test.php "http://127.0.0.1:8000"
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Route testing failed."
         exit 1
     }
 
-    # 8. Backend Service Unit & Integration Tests (Mailer, Supabase, Contact, Lucky Draw, Admin)
-    Write-Host "[8/$TOTAL_SUITES] Running Backend Integration and Security Test Suites..."
+    # 9. Backend Service Unit & Integration Tests (Mailer, Supabase, Contact, Lucky Draw, Admin)
+    Write-Host "[9/$TOTAL_SUITES] Running Backend Integration and Security Test Suites..."
     & $phpPath tools/test-mailer.php
     if ($LASTEXITCODE -ne 0) { Write-Host "Mailer test failed."; exit 1 }
 
@@ -104,16 +112,36 @@ try {
     & $phpPath tools/test-schema-jsonld.php
     if ($LASTEXITCODE -ne 0) { Write-Host "Schema JSON-LD test failed."; exit 1 }
 
-    # 9. Deploy Package Zero-Byte & $2y$ Secret Leak Scan
-    Write-Host "[9/$TOTAL_SUITES] Running Deploy Package Integrity & Secret Leak Scanner..."
-    & $phpPath tools/test_deploy_serve.php
+    # 10. Admin Provisioning Routes (Route A & Route B)
+    Write-Host "[10/$TOTAL_SUITES] Running Admin Provisioning Routes Suite (Route A & B)..."
+    python tools/test_admin_provisioning_routes.py
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Deploy package test failed."
+        Write-Host "Admin provisioning routes test failed."
         exit 1
     }
 
-    # 10. Apache .htaccess Live Verification (Port 8085)
-    Write-Host "[10/$TOTAL_SUITES] Running Apache .htaccess Verification..."
+    # 11. Deploy Package Zero-Byte & $2y$ Secret Leak Scan (Fresh Isolated Build)
+    Write-Host "[11/$TOTAL_SUITES] Running Deploy Package Integrity & Secret Leak Scanner..."
+    $testZipPath = "$env:TEMP\mts-deploy-check-suite.zip"
+    & $phpPath tools/make-deploy-package.php --output="$testZipPath"
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Deploy packaging failed."
+        exit 1
+    }
+    try {
+        & $phpPath tools/test_deploy_serve.php --zip="$testZipPath"
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Deploy package test failed."
+            exit 1
+        }
+    } finally {
+        if (Test-Path "$testZipPath") {
+            Remove-Item -Force "$testZipPath"
+        }
+    }
+
+    # 12. Apache .htaccess Live Verification (Port 8085)
+    Write-Host "[12/$TOTAL_SUITES] Running Apache .htaccess Verification..."
     $apacheExe = "D:\xamp\apache\bin\httpd.exe"
     if (Test-Path $apacheExe) {
         $apacheJob = Start-Process -FilePath $apacheExe -ArgumentList "-f", "d:\AntiGravity\umrah\tools\apache-test.conf" -PassThru
@@ -131,8 +159,8 @@ try {
         Write-Host "  Apache executable not found at $apacheExe, skipping live Apache test."
     }
 
-    # 11. Apache Dual Deployment Modes (Ports 8086 & 8087)
-    Write-Host "[11/$TOTAL_SUITES] Running Apache Dual Deployment Modes (Option A & None)..."
+    # 13. Apache Dual Deployment Modes (Ports 8086 & 8087)
+    Write-Host "[13/$TOTAL_SUITES] Running Apache Dual Deployment Modes (Option A & None)..."
     if (Test-Path $apacheExe) {
         & $phpPath tools/test-apache-deploy-modes.php
         if ($LASTEXITCODE -ne 0) {
@@ -143,8 +171,8 @@ try {
         Write-Host "  Apache executable not found, skipping Apache deploy modes test."
     }
 
-    # 12. Browser Headless Chrome Visual & Interactive Test
-    Write-Host "[12/$TOTAL_SUITES] Running Headless Chrome Browser and Overflow Audit..."
+    # 14. Browser Headless Chrome Visual & Interactive Test
+    Write-Host "[14/$TOTAL_SUITES] Running Headless Chrome Browser and Overflow Audit..."
     node tools/browser-test.js
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Browser audit failed."

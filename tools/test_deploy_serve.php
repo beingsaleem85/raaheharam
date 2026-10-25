@@ -11,14 +11,39 @@ require_once __DIR__ . '/tool-bootstrap.php';
 $root = dirname(__DIR__);
 $phpCli = PHP_BINARY;
 
-$zips = glob($root . '/dist/mts-deploy-*.zip');
-if (empty($zips)) {
-    echo "ERROR: No deploy zip found in dist/\n";
+$options = getopt('', ['zip::', 'allow-old']);
+
+$zipFile = null;
+if (!empty($options['zip'])) {
+    $zipFile = $options['zip'];
+} else {
+    $zips = glob($root . '/dist/mts-deploy-*.zip');
+    if (empty($zips)) {
+        echo "ERROR: No deploy zip found in dist/\n";
+        exit(1);
+    }
+    sort($zips);
+    $zipFile = end($zips);
+}
+
+if (!file_exists($zipFile)) {
+    echo "ERROR: Zip file '{$zipFile}' does not exist.\n";
     exit(1);
 }
-sort($zips);
-$zipFile = end($zips);
+
+$allowOld = isset($options['allow-old']);
+$mtime = filemtime($zipFile);
+$ageSeconds = time() - $mtime;
+$ageMinutes = round($ageSeconds / 60, 1);
+
 echo "Deploy Zip to Test: " . basename($zipFile) . "\n";
+echo "Zip mtime: " . date('Y-m-d H:i:s T', $mtime) . "\n";
+echo "Zip age: {$ageSeconds}s ({$ageMinutes} minutes)\n";
+
+if (!$allowOld && $ageSeconds > 900) {
+    echo "ERROR: Zip file is older than 15 minutes ({$ageMinutes} mins > 15 mins max threshold). Run a fresh build or pass --allow-old.\n";
+    exit(1);
+}
 
 $tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'mts_unzip_test_' . uniqid();
 mkdir($tempDir, 0777, true);
