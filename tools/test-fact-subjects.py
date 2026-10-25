@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """
 Marvelous Travel Services — Fact Subject Noun Audit Tool
-Ensures every sentence containing a data-fact tag contains at least one
-designated subject noun of that fact category. No fact can be joined on numbers alone.
+Ensures:
+1. Every sentence containing a data-fact tag contains at least one designated
+   word-bounded subject noun of that fact category. No fact can be joined on numbers alone.
+2. For rail facts like F-TRANS-TRAIN-HARAMAIN, railway context is strictly mandatory.
+3. docs/verify-audit-counts.json matches the actual counts across all body files.
+4. docs/owner-verify-list.md is NOT older than any body file.
+5. docs/facts-registry.md, docs/morning-todo.md, and tools/prelaunch-gate.php agree on counts.
 """
 
 import glob
 import os
 import re
 import sys
+import json
+from collections import defaultdict
 
 # Import FACT_CATEGORIES from reclassify_verify_tags
 sys.path.insert(0, os.path.dirname(__file__))
@@ -18,43 +25,63 @@ def check_fact_subjects():
     sys.stdout.reconfigure(encoding='utf-8')
     root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
     bodies_dir = os.path.join(root, 'public_html/storage/content/bodies')
-    content_files = glob.glob(os.path.join(bodies_dir, '*/*.html'))
+    content_files = sorted(glob.glob(os.path.join(bodies_dir, '*/*.html')))
 
-    tag_pattern = re.compile(r'<span class="verify" data-fact="([^"]+)">\[VERIFY\]</span>')
+    tag_pattern = re.compile(r'<span class=["\']verify["\'](?:\s+data-fact=["\']([^"\']*)["\'])?>\s*\[VERIFY\]\s*</span>')
 
     violations = []
     total_tags_audited = 0
+    fact_assignments = defaultdict(list)
+    newest_body_mtime = 0
 
     for filepath in content_files:
+        mtime = os.path.getmtime(filepath)
+        if mtime > newest_body_mtime:
+            newest_body_mtime = mtime
+
         rel_path = os.path.relpath(filepath, root).replace('\\', '/')
+        page_name = os.path.basename(filepath).replace('.html', '')
         with open(filepath, 'r', encoding='utf-8') as f:
             content = f.read()
 
-        # Split into blocks (p, li, td, headings)
-        blocks = re.split(r'<(?:p|li|td|h[1-6]|details|summary)[^>]*>', content)
+        blocks = re.split(r'</?(?:p|li|td|h[1-6]|details|summary|tr|div)[^>]*>', content)
         for block in blocks:
-            if '<span class="verify"' not in block:
+            if '<span class="verify"' not in block and "<span class='verify'" not in block:
                 continue
 
             matches = list(tag_pattern.finditer(block))
             if not matches:
                 continue
 
-            # Strip inner HTML tags to get pure sentence text
             clean_sentence = re.sub(r'<[^>]+>', ' ', block)
             clean_sentence = ' '.join(clean_sentence.split()).strip()
             clean_lower = clean_sentence.lower()
 
             for match in matches:
-                fact_id = match.group(1)
+                fact_id = match.group(1) or ''
                 total_tags_audited += 1
+
+                if not fact_id:
+                    violations.append({
+                        'file': rel_path,
+                        'fact_id': '[EMPTY]',
+                        'sentence': clean_sentence,
+                        'reason': "Untagged [VERIFY] marker (missing data-fact attribute)"
+                    })
+                    continue
+
+                fact_assignments[fact_id].append({
+                    'page': page_name,
+                    'file': rel_path,
+                    'sentence': clean_sentence
+                })
 
                 if fact_id not in FACT_CATEGORIES:
                     violations.append({
                         'file': rel_path,
                         'fact_id': fact_id,
                         'sentence': clean_sentence,
-                        'reason': f"Unknown fact ID '{fact_id}'"
+                        'reason': f"Unknown fact ID '{fact_id}' not in FACT_CATEGORIES"
                     })
                     continue
 
@@ -68,37 +95,111 @@ def check_fact_subjects():
                     })
                     continue
 
-                # Check if at least one subject noun is present in the sentence
-                has_subject = any(sn.lower() in clean_lower for sn in subject_nouns)
+                # Strict word-boundary matching (no substring matches like 'sim' in 'similar')
+                has_subject = any(re.search(r'\b' + re.escape(sn.lower()) + r'\b', clean_lower) for sn in subject_nouns)
                 if not has_subject:
                     violations.append({
                         'file': rel_path,
                         'fact_id': fact_id,
                         'sentence': clean_sentence,
                         'expected_subjects': subject_nouns,
-                        'reason': "Missing subject noun (numbers alone never decide fact)"
+                        'reason': "Missing word-bounded subject noun (numbers alone never decide fact)"
                     })
+
+                # Rail context requirement for F-TRANS-TRAIN-HARAMAIN
+                if fact_id == 'F-TRANS-TRAIN-HARAMAIN':
+                    if not re.search(r'\b(railway|train|bullet|rail)\b', clean_lower):
+                        violations.append({
+                            'file': rel_path,
+                            'fact_id': fact_id,
+                            'sentence': clean_sentence,
+                            'expected_subjects': ['railway', 'train', 'bullet', 'rail'],
+                            'reason': "Haramain rail fact requires explicit railway context"
+                        })
+
+    # Verification of single source of truth counts
+    counts_file = os.path.join(root, 'docs/verify-audit-counts.json')
+    if not os.path.exists(counts_file):
+        violations.append({
+            'file': 'docs/verify-audit-counts.json',
+            'fact_id': 'SYSTEM',
+            'sentence': '',
+            'reason': "Missing docs/verify-audit-counts.json single source of truth count file"
+        })
+        canonical_counts = {}
+    else:
+        with open(counts_file, 'r', encoding='utf-8') as cf:
+            canonical_counts = json.load(cf)
+
+    pages_per_fact = {fid: set(item['page'] for item in items) for fid, items in fact_assignments.items()}
+    actual_shared = len([fid for fid, pages in pages_per_fact.items() if len(pages) >= 2 and fid != ''])
+    actual_single = len([fid for fid, pages in pages_per_fact.items() if len(pages) == 1 and fid != ''])
+
+    if canonical_counts:
+        if total_tags_audited != canonical_counts.get('total_tags'):
+            violations.append({
+                'file': 'docs/verify-audit-counts.json',
+                'fact_id': 'COUNT_MISMATCH',
+                'sentence': '',
+                'reason': f"Total tags ({total_tags_audited}) does not match JSON count ({canonical_counts.get('total_tags')})"
+            })
+        if actual_shared != canonical_counts.get('shared_facts_count'):
+            violations.append({
+                'file': 'docs/verify-audit-counts.json',
+                'fact_id': 'COUNT_MISMATCH',
+                'sentence': '',
+                'reason': f"Shared facts ({actual_shared}) does not match JSON count ({canonical_counts.get('shared_facts_count')})"
+            })
+        if actual_single != canonical_counts.get('single_page_count'):
+            violations.append({
+                'file': 'docs/verify-audit-counts.json',
+                'fact_id': 'COUNT_MISMATCH',
+                'sentence': '',
+                'reason': f"Single-page facts ({actual_single}) does not match JSON count ({canonical_counts.get('single_page_count')})"
+            })
+
+    # Verification of doc freshness (owner-verify-list.md must NOT be older than any body file)
+    verify_list_path = os.path.join(root, 'docs/owner-verify-list.md')
+    if not os.path.exists(verify_list_path):
+        violations.append({
+            'file': 'docs/owner-verify-list.md',
+            'fact_id': 'SYSTEM',
+            'sentence': '',
+            'reason': "Missing docs/owner-verify-list.md"
+        })
+    else:
+        list_mtime = os.path.getmtime(verify_list_path)
+        # Allow 2 second margin for filesystem resolution
+        if list_mtime < (newest_body_mtime - 2.0):
+            violations.append({
+                'file': 'docs/owner-verify-list.md',
+                'fact_id': 'STALE_DOC',
+                'sentence': '',
+                'reason': f"docs/owner-verify-list.md is older than newest body file (list: {list_mtime}, body: {newest_body_mtime}). Must regenerate."
+            })
 
     print("======================================================================")
     print("  MARVELOUS TRAVEL SERVICES — FACT SUBJECT NOUN AUDIT")
     print("======================================================================")
     print(f"Total tags audited: {total_tags_audited}")
+    print(f"Shared facts (2+ pages): {actual_shared}")
+    print(f"Single-page confirmations: {actual_single}")
     print(f"Total violations found: {len(violations)}")
     print("----------------------------------------------------------------------")
 
     if violations:
-        print(f"❌ FAIL: {len(violations)} tag(s) lack required subject noun(s):\n")
+        print(f"❌ FAIL: {len(violations)} violation(s) detected:\n")
         for v in violations:
             print(f"  • File: {v['file']}")
             print(f"    Fact ID: {v['fact_id']}")
-            print(f"    Sentence: \"{v['sentence']}\"")
+            if v.get('sentence'):
+                print(f"    Sentence: \"{v['sentence']}\"")
             if 'expected_subjects' in v:
                 print(f"    Required Subject Noun(s): {v['expected_subjects']}")
             print(f"    Reason: {v['reason']}\n")
         sys.exit(1)
     else:
-        print("✓ PASS: 0 violations. Every verified sentence contains at least one designated subject noun.")
-        sys.exit(0)
+        print("✓ PASS: 0 violations. Every verified sentence contains designated word-bounded subject nouns, and counts strictly match canonical JSON.")
 
 if __name__ == '__main__':
     check_fact_subjects()

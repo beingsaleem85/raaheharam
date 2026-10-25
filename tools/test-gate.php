@@ -201,6 +201,6 @@ if ($codeB !== 0) {
 
 echo "✓ TEST B PASSED: The pre-launch gate exited with code 0 on a fully verified production fixture!\n\n";
 echo "======================================================================\n";
-echo "  SUMMARY: Pre-Launch Gate Test Harness 100% Verified\n";
+echo "  SUMMARY: Pre-Launch Gate Test Harness Verified\n";
 echo "======================================================================\n";
 exit(0);

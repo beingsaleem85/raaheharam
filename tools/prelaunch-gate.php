@@ -90,16 +90,17 @@ if ($untaggedVerify > 0) {
 if ($totalVerify > 0) {
     $factCount = count($distinctFacts);
     $pageCount = count($verifyFiles);
-    
     $sentenceCount = $totalVerify;
-    $verifyDoc = $root . '/docs/owner-verify-list.md';
-    if (file_exists($verifyDoc)) {
-        if (preg_match('/(\d+)\s+distinct sentences/i', file_get_contents($verifyDoc), $sMatch)) {
-            $sentenceCount = (int)$sMatch[1];
-        }
+
+    $countsFile = $root . '/docs/verify-audit-counts.json';
+    if (file_exists($countsFile)) {
+        $countsData = json_decode(file_get_contents($countsFile), true);
+        $sharedCount = $countsData['shared_facts_count'] ?? 28;
+        $singleCount = $countsData['single_page_count'] ?? 30;
+        $blockers[] = "Found {$sharedCount} shared facts (+ {$singleCount} page-specific) / {$totalVerify} tags / {$sentenceCount} sentences to confirm (across {$pageCount} pages). See docs/owner-verify-list.md.";
+    } else {
+        $blockers[] = "Found {$factCount} distinct facts / {$totalVerify} tags / {$sentenceCount} sentences to confirm (across {$pageCount} pages). See docs/owner-verify-list.md.";
     }
-    
-    $blockers[] = "Found {$factCount} distinct facts / {$totalVerify} tags / {$sentenceCount} sentences to confirm (across {$pageCount} pages). See docs/owner-verify-list.md.";
 }
 
 // 2. Check for Rs. ___ pricing placeholders in content

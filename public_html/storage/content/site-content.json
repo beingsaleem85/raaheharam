@@ -115,7 +115,7 @@
             "promo_banner": {
                 "enabled": true,
                 "title": "Umrah Package Lucky Draw — Enter for only Rs. 500!",
-                "text": "umrah kijiye sirf 500 rupy mein. abi apni qismat azamayen aur umrah ka moqa hasil kren",
+                "text": "umrah kijiye sirf 500 rupy mein. Abi apni qismat azamayen aur umrah ka moqa hasil kren",
                 "cta_text": "Enter Lucky Draw",
                 "cta_url": "/umrah-package-lucky-draw"
             },
@@ -439,7 +439,7 @@
             },
             "seo": {
                 "seo_title": "Umrah Package Lucky Draw | {{site_name}}",
-                "meta_description": "umrah kijiye sirf 500 rupy mein. abi apni qismat azamayen aur umrah ka moqa hasil kren. Enter the official Umrah Lucky Draw by {{site_name}}.",
+                "meta_description": "umrah kijiye sirf 500 rupy mein. Abi apni qismat azamayen aur umrah ka moqa hasil kren. Enter the official Umrah Lucky Draw by {{site_name}}.",
                 "primary_keyword": "umrah package lucky draw",
                 "secondary_keywords": [
                     "umrah lucky draw Pakistan",
@@ -450,7 +450,7 @@
                 "canonical_url": "/umrah-package-lucky-draw",
                 "robots": "index, follow",
                 "og_title": "Umrah Package Lucky Draw | {{site_name}}",
-                "og_description": "umrah kijiye sirf 500 rupy mein. abi apni qismat azamayen aur umrah ka moqa hasil kren.",
+                "og_description": "umrah kijiye sirf 500 rupy mein. Abi apni qismat azamayen aur umrah ka moqa hasil kren.",
                 "og_image": "/assets/img/hero-placeholder.svg",
                 "schema_type": "WebPage"
             }

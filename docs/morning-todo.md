@@ -20,9 +20,9 @@ flowchart TD
 
 1. **Step 1: Confirm Facts & Business Details:**
    - Run `php tools/prelaunch-gate.php` initially and after each batch of content edits to monitor unresolved blockers.
-   - Review and confirm vendor claims in the [Owner Verification Registry](file:///d:/AntiGravity/umrah/docs/owner-verify-list.md) (`docs/owner-verify-list.md`), which catalogs all 54 granular fact categories and their exact source sentences.
+   - Review and confirm vendor claims in the [Owner Verification Registry](file:///d:/AntiGravity/umrah/docs/owner-verify-list.md) (`docs/owner-verify-list.md`), which catalogs all 28 shared canonical facts and 30 page-specific confirmations (214 tags total across 26 pages, 0 blanks) and their exact source sentences.
    - Replace business contact placeholders (phone, physical address, banking, official email). Note: Company registration or DTS details should only be displayed if you actively choose to publish them.
-   - Note on confirmation markers: Custom `{{CONFIRM:...}}` template placeholders do not exist in the codebase; all unconfirmed items are marked with `<span class="verify" data-fact="F-xx">[VERIFY]</span>` and cataloged in [owner-verify-list.md](file:///d:/AntiGravity/umrah/docs/owner-verify-list.md).
+   - Note on confirmation markers: Custom `{{CONFIRM:...}}` template placeholders do not exist in the codebase; all unconfirmed items are marked with `<span class="verify" data-fact="...">[VERIFY]</span>` and cataloged in [owner-verify-list.md](file:///d:/AntiGravity/umrah/docs/owner-verify-list.md).
    - Upload official brand logos and authentic hero photography (replacing placeholder gradients/SVGs).
    - Configure live social media URLs in site settings.
    - Set up Google Search Console verification token (`gsc_verification`) and GA4 Measurement ID (`ga4_id`) in site settings.

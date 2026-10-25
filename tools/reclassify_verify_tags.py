@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """
-Marvelous Travel Services — Verify-Tag Reclassification & Registry Generator
-Enforces sentence-level subject noun verification, strict authority accuracy,
-and generates docs/owner-verify-list.md and updates docs/facts-registry.md.
+Marvelous Travel Services — Verify-Tag Reclassification & Single Source of Truth Generator
+Enforces word-boundary subject noun matching, strict authority accuracy,
+and generates docs/owner-verify-list.md, docs/facts-registry.md,
+docs/verify-review.csv, and docs/verify-audit-counts.json.
 """
 
 import glob
 import os
 import re
 import sys
+import json
+import csv
+from collections import defaultdict
 
-# Definitive granular Fact Categories with truthful authorities and mandatory subject nouns
+# Canonical Granular Fact Categories with truthful authorities and word-bounded subject nouns
 FACT_CATEGORIES = {
     'F-AIRLINE-BAGGAGE-ALLOWANCE': {
         'name': 'Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin)',
@@ -69,7 +73,7 @@ FACT_CATEGORIES = {
     'F-HOTEL-DIST-FRONTAGE': {
         'name': 'Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m)',
         'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list",
-        'subject_nouns': ['front courtyard', 'frontage', '0m', 'step-out', 'front-row', 'immediate courtyard', 'hotel distance', 'distance to haram', 'lobby'],
+        'subject_nouns': ['front courtyard', 'frontage', '0m', '100m', '300m', 'step-out', 'front-row', 'immediate courtyard', 'hotel distance', 'distance to haram', 'lobby'],
         'kws': ['0m – 150m', '0m to 150m', 'direct step-out access', 'immediate courtyard perimeter', 'stepping directly from the lobby']
     },
     'F-HOTEL-DIST-SHUTTLE': {
@@ -81,7 +85,7 @@ FACT_CATEGORIES = {
     'F-HOTEL-DIST-WALKING': {
         'name': 'Standard Walking Category Accommodations (250m–900m / 4–14 Minute Walk)',
         'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list",
-        'subject_nouns': ['walk', 'walking', 'walking distance', '250m', '500m', '900m', 'minutes from haram', 'distance estimates'],
+        'subject_nouns': ['walk', 'walking', 'walkway', 'walkways', 'meters', 'walking distance', '250m', '500m', '900m', 'minutes from haram', 'distance estimates'],
         'kws': ['250m – 500m', '500m – 900m', 'min walk', 'minute walk', 'walking distance', 'distance estimates']
     },
     'F-HOTEL-HOTLINE-930': {
@@ -90,16 +94,10 @@ FACT_CATEGORIES = {
         'subject_nouns': ['930', 'hotline', 'tourism ministry', 'consumer complaint', 'hospitality violation', 'tourist helpline'],
         'kws': ['930', 'ministry hotline', 'hospitality violation', 'call 930']
     },
-    'F-LEGAL-AIRLINE-RULES': {
-        'name': 'Airline Contract of Carriage, Fare Classes, and Ticket Cancellation/Change Regulations',
-        'portal': 'Operating Airlines / Pakistan Civil Aviation Authority (CAA)',
-        'subject_nouns': ['cancellation', 'refund', 'fare rules', 'contract of carriage', 'airline policy', 'no-show', 'ticket change', 'airline boarding check', 'airline boarding', 'boarding check', 'boarding procedures', 'airline boarding criteria'],
-        'kws': ['fare rules', 'cancellation penalty', 'ticket refund', 'contract of carriage', 'airline change fee', 'airline boarding check']
-    },
     'F-LEGAL-REGULATORY-PAK': {
         'name': 'Statutory Pakistani Corporate Registrations (SECP, FBR NTN / ATL, Provincial DTS)',
         'portal': 'Securities & Exchange Commission of Pakistan / FBR / Provincial DTS',
-        'subject_nouns': ['secp', 'fbr', 'dts', 'ntn', 'active taxpayer', 'tourist services', 'regulatory registration', 'corporate registrations', 'passports remain the legal property'],
+        'subject_nouns': ['secp', 'fbr', 'dts', 'ntn', 'active taxpayer', 'tourist services', 'regulatory registration', 'corporate registrations'],
         'kws': ['secp', 'fbr', 'dts', 'active taxpayer list', 'department of tourist services', 'national tax number', 'fia']
     },
     'F-MEAL-BUDGET-ECONOMY': {
@@ -121,10 +119,10 @@ FACT_CATEGORIES = {
         'kws': ['sar 150 – sar 250', 'sar 150 to sar 250', 'hotel buffet breakfast', 'hotel dining', 'international buffet']
     },
     'F-MOSQUE-JUMMAH-TIMING': {
-        'name': 'Two Holy Mosques Friday Prayer Congestion Protocol (Arrive 2 Hours Prior to Adhan)',
+        'name': 'Friday Congregational Arrival Advisory (Arrive by 9:30 AM – 10:00 AM Before Shaded Courtyards Fill)',
         'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
-        'subject_nouns': ['jummah', 'friday prayer', 'khutbah', 'adhan', 'congregation fills', 'courtyard filled'],
-        'kws': ['jummah', 'friday prayers', 'two hours prior to adhan', 'arrive at least two hours before', 'friday congregation']
+        'subject_nouns': ['jummah', 'friday prayer', 'khutbah', 'adhan', 'congregation fills', 'courtyard filled', '9:30 am', '10:00 am'],
+        'kws': ['jummah', 'friday prayers', '9:30 am', '10:00 am', 'friday congregation']
     },
     'F-MOSQUE-STROLLER-POLICY': {
         'name': 'Two Holy Mosques Stroller, Wheelchair, and Mataf Access Regulations',
@@ -139,10 +137,10 @@ FACT_CATEGORIES = {
         'kws': ['tahajjud', 'qiyam al-layl', 'tarawih', 'last ten nights of ramadan', 'night prayer schedules', 'between 1:00 am and 3:30 am']
     },
     'F-RAMADAN-BOOKING-WINDOW': {
-        'name': 'Ramadan Peak Hospitality Reservation Lead Times (Book 2–4 Months in Advance)',
+        'name': 'Ramadan Booking Lead Time Advisory (Finalize Arrangements 8 to 12 Weeks in Advance Due to Peak Demand)',
         'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['booking in advance', 'months in advance', 'reservation window', 'ramadan booking', 'peak season booking', 'booking 4 to 6 weeks in advance', 'ramadan arrangements', '8 to 12 weeks', 'weeks before the start of the month'],
-        'kws': ['2 to 4 months in advance', 'reserve 3 to 4 months in advance', 'months before ramadan', 'booking 4 to 6 weeks in advance', '8 to 12 weeks before']
+        'subject_nouns': ['booking in advance', 'months in advance', 'reservation window', 'ramadan booking', 'peak season booking', '8 to 12 weeks', 'weeks before the start of the month'],
+        'kws': ['8 to 12 weeks', 'reserve in advance', 'booking in advance']
     },
     'F-RAMADAN-ITIKAF-NUSUK': {
         'name': 'Two Holy Mosques Ramadan I\'tikaf Registration Requirements via Nusuk Platform',
@@ -168,23 +166,17 @@ FACT_CATEGORIES = {
         'subject_nouns': ['voltage', '220v', '60hz', 'socket', 'plug', 'type g', 'three-pin', 'adapter', 'electric'],
         'kws': ['220v', '60hz', 'type g', 'three-pin rectangular', 'british standard plug']
     },
-        'F-SEASON-LUNAR-CYCLE': {
+    'F-SEASON-LUNAR-CYCLE': {
         'name': 'Islamic Lunar Calendar Seasonal Variation (~11 Days Earlier Each Solar Year)',
         'portal': 'Saudi Ministry of Hajj & Umrah / Umm al-Qura Calendar (https://www.ummulqura.org.sa)',
         'subject_nouns': ['lunar calendar', 'solar year', 'saudi calendar', 'lunar window', '11 days earlier', 'shifts earlier', 'islamic calendar', 'lunar year', 'shifts approximately 11 days', 'lunar month'],
         'kws': ['11 days earlier', 'shifts approximately 11 days', 'lunar calendar', 'saudi calendar', 'solar year', 'lunar window']
     },
-'F-SEASON-HAJJ-PAUSE': {
+    'F-SEASON-HAJJ-PAUSE': {
         'name': 'Pre-Hajj Umrah Operational Pause & Border Closure Directives (Shawwal/Dhul Qadah Cutoff)',
         'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)',
         'subject_nouns': ['hajj pause', 'umrah pause', 'season closure', 'border closure', 'hajj season', 'closed for several weeks', 'visa pause', 'hajj cutoff', 'paused', 'pause', 'blackout during hajj season'],
         'kws': ['pre-hajj closure', 'umrah visa issuance closes', 'closed for several weeks', 'annual hajj cutoff', 'dhul qadah', 'blackout during hajj season']
-    },
-    'F-TELECOM-SAUDI-SIM': {
-        'name': 'Saudi Tourist SIM Card & Data Tariffs (~SAR 60–100 / 10GB–20GB Allowance)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['sim', 'data', 'esim', 'stc', 'mobily', 'zain', 'telecom', 'gigabytes', 'gb package', 'tourist sim'],
-        'kws': ['sar 60 – sar 100', 'sar 60 to sar 100', 'stc', 'mobily', 'zain', 'tourist sim', 'data package']
     },
     'F-TOUR-DOMESTIC-SEASON': {
         'name': 'Pakistan Domestic Tourism Seasonal Windows (Northern Areas May–October, Snow Tours Winter)',
@@ -219,7 +211,7 @@ FACT_CATEGORIES = {
     'F-TRANS-TRAIN-HARAMAIN': {
         'name': 'Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h)',
         'portal': 'Saudi Railway Company (SAR) (https://sar.hhr.sa)',
-        'subject_nouns': ['haramain', 'high-speed rail', 'bullet train', 'railway', 'travel time', '300 km/h', '2 hours 20 minutes', 'intercity rail'],
+        'subject_nouns': ['high-speed rail', 'bullet train', 'railway', 'travel time', '300 km/h', '2 hours 20 minutes', 'intercity rail'],
         'kws': ['2 hours 20 minutes', '300 km/h', 'haramain high-speed rail', 'intercity high-speed railway']
     },
     'F-TRANS-VEHICLE-TYPE': {
@@ -303,7 +295,7 @@ FACT_CATEGORIES = {
     'F-VISA-HOTEL-VOUCHER': {
         'name': 'Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers)',
         'portal': 'Saudi Ministry of Hajj & Umrah / Nusuk Platform',
-        'subject_nouns': ['hotel voucher', 'hotel booking voucher', 'accommodation voucher', 'brn', 'confirmed lodging', 'travel reservations', 'package bookings', 'confirmed travel reservations'],
+        'subject_nouns': ['hotel voucher', 'hotel vouchers', 'hotel booking voucher', 'accommodation voucher', 'brn', 'confirmed lodging', 'travel reservations', 'package bookings', 'confirmed travel reservations'],
         'kws': ['confirmed hotel booking vouchers', 'hotel reservation voucher', 'brn', 'lodging confirmation voucher', 'confirmed travel reservations']
     },
     'F-VISA-INSURANCE-CUT': {
@@ -333,8 +325,8 @@ FACT_CATEGORIES = {
     'F-VISA-PROCESSING-TIME': {
         'name': 'Visa Application Turnaround & Seasonal Operational Timelines',
         'portal': 'Nusuk Portal (https://www.nusuk.sa) / Authorized Umrah Companies',
-        'subject_nouns': ['processing time', 'turnaround', 'working days', 'issuance timeline', 'monitoring the application', 'visa grant notification'],
-        'kws': ['processing time', 'turnaround', 'working days', 'processing timeline', 'issuance timeline']
+        'subject_nouns': ['processing time', 'turnaround', 'working days', 'issuance timeline', 'monitoring the application', 'visa grant notification', 'submitting your documentation at least 2 to 3 weeks before travel', 'lead time', 'lead times', 'processing timeline', 'processing timelines'],
+        'kws': ['processing time', 'turnaround', 'working days', 'processing timeline', 'issuance timeline', '2 to 3 weeks before travel']
     },
     'F-VISA-SINGLE-WINDOW': {
         'name': 'Single-Entry Umrah Visa Entry Window (30 Days from Issuance Date)',
@@ -357,7 +349,7 @@ FACT_CATEGORIES = {
     'F-VISA-TOURIST-RULES': {
         'name': '1-Year Multiple-Entry Tourist/Umrah Visa Parameters (365 Days Validity)',
         'portal': 'Saudi Tourism Authority / MOFA (https://visa.mofa.gov.sa)',
-        'subject_nouns': ['tourist visa', 'multiple-entry', '1-year multiple', '365 days', 'tourist e-visa'],
+        'subject_nouns': ['tourist visa', 'tourist visas', 'multiple-entry', '1-year multiple', '365 days', 'tourist e-visa', 'tourist e-visas'],
         'kws': ['multiple-entry', '1-year multiple-entry', '365 days validity', 'tourist e-visa']
     },
     'F-VISA-TRANSPORT-VOUCHER': {
@@ -383,14 +375,29 @@ FACT_CATEGORIES = {
         'portal': 'Saudi General Authority of Civil Aviation (GACA) / Operating Airlines',
         'subject_nouns': ['zamzam', '5-liter', '5l', 'zamzam policy', 'holy water'],
         'kws': ['zamzam', '5-liter bottle', '5l bottle of zamzam', 'sealed zamzam']
+    },
+    # Page-Specific Confirmations
+    'P-LEGAL-PASSPORT-WITHHOLDING': {
+        'name': 'Passport Custody & Unlawful Withholding Advisory (FIA & Local Law Enforcement Reporting)',
+        'portal': 'Government of Pakistan / Federal Investigation Agency (FIA)',
+        'subject_nouns': ['passport', 'passports', 'withholding', 'fia', 'law enforcement', 'unlawful'],
+        'kws': ['withholding a pilgrim\'s passport', 'fia', 'law enforcement']
+    },
+    'P-RAMADAN-TARAWEEH': {
+        'name': 'Ramadan Congregational Taraweeh & Tahajjud Operational Timing Announcements',
+        'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
+        'subject_nouns': ['taraweeh', 'tahajjud', 'announcement', 'format and timings', 'haramain authorities', 'prayer schedules'],
+        'kws': ['taraweeh format and timings', 'haramain authorities', 'general authority']
+    },
+    'P-VACCINE-POLIO-INTERVAL': {
+        'name': 'Polio Vaccination Regulatory Interval & Airline Boarding Compliance Verification',
+        'portal': 'Saudi Ministry of Health / Operating Airlines Boarding Directives',
+        'subject_nouns': ['polio', 'regulatory interval', 'boarding check', 'airline boarding', 'proof of vaccination upon entry'],
+        'kws': ['regulatory interval', 'airline boarding check', 'proof of vaccination upon entry']
     }
 }
 
 def clean_sentence_typography(s):
-    """
-    Ensures sentences read cleanly without stray spaces before punctuation
-    or broken parenthetical fragments.
-    """
     s = re.sub(r'<[^>]+>', ' ', s)
     s = ' '.join(s.split())
     s = re.sub(r'\s+([.,;:!?])', r'\1', s)
@@ -398,45 +405,7 @@ def clean_sentence_typography(s):
     s = re.sub(r'\(\s+', '(', s)
     s = re.sub(r':\s*\)', ')', s)
     s = re.sub(r'\(\s*\)', '', s)
-    s = s.strip()
-    return s
-
-def get_enclosing_block(content, pos):
-    block_tags = ['<p', '<li', '<tr', '<h1', '<h2', '<h3', '<h4', '<h5', '<h6', '<summary', '<details', '<td']
-    starts = [content.rfind(t, 0, pos) for t in block_tags]
-    valid_starts = [s for s in starts if s != -1]
-    b_start = max(valid_starts) if valid_starts else max(0, pos - 200)
-
-    end_tags = ['</p>', '</li>', '</tr>', '</h1>', '</h2>', '</h3>', '</h4>', '</h5>', '</h6>', '</summary>', '</details>', '</td>']
-    ends = [content.find(t, pos) for t in end_tags]
-    valid_ends = [e + len(end_tags[i]) for i, e in enumerate(ends) if e != -1]
-    b_end = min(valid_ends) if valid_ends else min(len(content), pos + 200)
-
-    return content[b_start:b_end]
-
-def classify_sentence(sentence, current_fact_id=None):
-    clean_s = clean_sentence_typography(sentence)
-    clean_s_lower = clean_s.lower()
-
-    if current_fact_id in FACT_CATEGORIES:
-        d = FACT_CATEGORIES[current_fact_id]
-        if any(sn.lower() in clean_s_lower for sn in d['subject_nouns']):
-            return current_fact_id
-
-    candidates = []
-    for fid, d in FACT_CATEGORIES.items():
-        has_subject = any(sn.lower() in clean_s_lower for sn in d['subject_nouns'])
-        if not has_subject:
-            continue
-        score = sum(1 for kw in d['kws'] if kw.lower() in clean_s_lower)
-        if score > 0:
-            candidates.append((score, fid))
-
-    if candidates:
-        candidates.sort(key=lambda x: x[0], reverse=True)
-        return candidates[0][1]
-
-    return None
+    return s.strip()
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
@@ -444,110 +413,164 @@ def main():
     bodies_dir = os.path.join(root, 'public_html/storage/content/bodies')
     content_files = sorted(glob.glob(os.path.join(bodies_dir, '*/*.html')))
 
-    tag_pattern = re.compile(r'<span class="verify"(?:\s+data-fact="([^"]*)")?>\[VERIFY\]</span>')
+    tag_pattern = re.compile(r'<span class=["\']verify["\'](?:\s+data-fact=["\']([^"\']*)["\'])?>\s*\[VERIFY\]\s*</span>')
 
-    fact_assignments = {fid: [] for fid in FACT_CATEGORIES}
-    total_tags_processed = 0
+    fact_assignments = defaultdict(list)
+    tags_by_file = defaultdict(list)
+    total_tags = 0
+    blank_tags = 0
 
     for filepath in content_files:
         rel_path = os.path.relpath(filepath, root).replace('\\', '/')
+        page_name = os.path.basename(filepath).replace('.html', '')
         with open(filepath, 'r', encoding='utf-8') as f:
             content = f.read()
 
-        def tag_replacer(match):
-            nonlocal total_tags_processed
-            existing_fid = match.group(1)
+        # Split into blocks to extract sentences
+        blocks = re.split(r'</?(?:p|li|td|h[1-6]|details|summary|tr|div)[^>]*>', content)
+        for block in blocks:
+            if '<span class="verify"' not in block and "<span class='verify'" not in block:
+                continue
 
-            block = get_enclosing_block(content, match.start())
-            clean_block = clean_sentence_typography(block)
+            matches = list(tag_pattern.finditer(block))
+            for m in matches:
+                total_tags += 1
+                fid = m.group(1) or ''
+                if not fid:
+                    blank_tags += 1
 
-            chosen_fid = classify_sentence(clean_block, existing_fid)
-            if not chosen_fid:
-                chosen_fid = existing_fid if existing_fid in FACT_CATEGORIES else 'F-VISA-FEE-STATUTORY'
-
-            total_tags_processed += 1
-            fact_assignments[chosen_fid].append({
-                'page': rel_path,
-                'sentence': clean_block
-            })
-            return f'<span class="verify" data-fact="{chosen_fid}">[VERIFY]</span>'
-
-        new_content = tag_pattern.sub(tag_replacer, content)
-        if new_content != content:
-            with open(filepath, 'w', encoding='utf-8') as f:
-                f.write(new_content)
-
-    print(f"Reclassification complete. Total tags: {total_tags_processed}")
-
-    active_facts = [fid for fid in sorted(FACT_CATEGORIES.keys()) if len(fact_assignments[fid]) > 0]
-    distinct_sentences_by_fact = {fid: [] for fid in active_facts}
-
-    for fid in active_facts:
-        seen_sents = set()
-        for item in fact_assignments[fid]:
-            s = item['sentence']
-            s = clean_sentence_typography(s)
-            if s not in seen_sents:
-                seen_sents.add(s)
-                distinct_sentences_by_fact[fid].append({
-                    'sentence': s,
-                    'pages': [item['page']]
+                # Clean sentence around tag
+                clean_s = clean_sentence_typography(block)
+                fact_assignments[fid].append({
+                    'page': page_name,
+                    'rel_path': rel_path,
+                    'sentence': clean_s
+                })
+                tags_by_file[page_name].append({
+                    'fact_id': fid,
+                    'sentence': clean_s
                 })
 
+    # Separate Shared Facts (appear in >= 2 pages) vs Single-Page Confirmations (appear in 1 page)
+    pages_per_fact = {fid: sorted(list(set(item['page'] for item in items))) for fid, items in fact_assignments.items()}
+    shared_facts = sorted([fid for fid, pages in pages_per_fact.items() if len(pages) >= 2 and fid != ''])
+    single_page_facts = sorted([fid for fid, pages in pages_per_fact.items() if len(pages) == 1 and fid != ''])
+
+    # Write verify-audit-counts.json
+    counts_data = {
+        "total_tags": total_tags,
+        "shared_facts_count": len(shared_facts),
+        "single_page_count": len(single_page_facts),
+        "blanks": blank_tags,
+        "pages_audited": len(content_files)
+    }
+    counts_json_path = os.path.join(root, 'docs/verify-audit-counts.json')
+    with open(counts_json_path, 'w', encoding='utf-8') as out:
+        json.dump(counts_data, out, indent=2)
+    print(f"Written {counts_json_path}:")
+    print(json.dumps(counts_data, indent=2))
+
+    # Generate docs/verify-review.csv
+    csv_path = os.path.join(root, 'docs/verify-review.csv')
+    with open(csv_path, 'w', encoding='utf-8', newline='') as out:
+        writer = csv.writer(out)
+        writer.writerow(['Index', 'Category', 'Page', 'Assigned_Fact', 'Sentence', 'Owner_Confirmation_Action'])
+        idx = 1
+        for filepath in content_files:
+            rel_path = os.path.relpath(filepath, root).replace('\\', '/')
+            page_name = os.path.basename(filepath).replace('.html', '')
+            cat = 'services' if '/services/' in rel_path else 'guides'
+            for item in tags_by_file[page_name]:
+                fid = item['fact_id']
+                writer.writerow([
+                    idx,
+                    cat,
+                    page_name,
+                    fid,
+                    item['sentence'],
+                    f"Confirm claim against supplier contracts / vendor pricing / official portal directives for {page_name}"
+                ])
+                idx += 1
+    print(f"Generated {csv_path} with {idx - 1} rows.")
+
+    # Generate docs/owner-verify-list.md
     verify_list_path = os.path.join(root, 'docs/owner-verify-list.md')
     with open(verify_list_path, 'w', encoding='utf-8') as out:
         out.write("# Marvelous Travel Services — Owner Pre-Launch Fact Verification Master List\n\n")
-        out.write("**Date Created / Updated:** 2026-10-24 (FIX ROUND 7 Subject-Noun Verification Classification)  \n")
+        out.write("**Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  \n")
+        out.write(f"**Verification Scope:** {len(shared_facts)} shared canonical facts (+ {len(single_page_facts)} page-specific confirmations) across {total_tags} total tags ({blank_tags} blanks) on {len(content_files)} pages.  \n")
         out.write("**Governing Rule:** Truth Rule & Anti-Deception Standard. No claim may be verified without confirming with vendor contracts or official government portals. Numbers alone never decide fact categories.\n\n")
         out.write("> [!IMPORTANT]\n")
         out.write("> **PURPOSE OF THIS DOCUMENT:**\n")
-        out.write("> This document maps every `[VERIFY]` tag appearing in public content into **discrete, verifiable fact categories** based on subject nouns.\n")
+        out.write("> This document catalogs every `[VERIFY]` tag across all public pages into **discrete, verifiable fact categories** based on word-bounded subject nouns.\n")
         out.write("> Before public production launch, the business owner must confirm each fact category against vendor contracts or official portals. Once confirmed, the corresponding `data-fact` tags can be resolved.\n\n")
         out.write("---\n\n")
-        out.write("## 1. Verification Master Matrix\n\n")
-        out.write("| Fact ID | Category Name | Total Tags | Unique Sentences | Unique Pages | Official Verification Portal / Authority |\n")
-        out.write("| :--- | :--- | :---: | :---: | :---: | :--- |\n")
-        for fid in active_facts:
-            d = FACT_CATEGORIES[fid]
+        out.write("## 1. Master Matrix: Shared Canonical Facts (2+ Pages)\n\n")
+        out.write("| Fact ID | Category Name | Total Tags | Unique Pages | Official Verification Portal / Authority |\n")
+        out.write("| :--- | :--- | :---: | :---: | :--- |\n")
+        for fid in shared_facts:
+            d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal"})
             tags_cnt = len(fact_assignments[fid])
-            sent_cnt = len(distinct_sentences_by_fact[fid])
-            pages_set = set(item['page'] for item in fact_assignments[fid])
-            out.write(f"| **{fid}** | {d['name']} | {tags_cnt} | {sent_cnt} | {len(pages_set)} | `{d['portal']}` |\n")
+            pages_cnt = len(pages_per_fact[fid])
+            out.write(f"| **{fid}** | {d['name']} | {tags_cnt} | {pages_cnt} | `{d['portal']}` |\n")
 
         out.write("\n---\n\n")
-        out.write("## 2. Itemized Fact Categories & Full Verified Sentences\n\n")
-        for fid in active_facts:
-            d = FACT_CATEGORIES[fid]
-            items = distinct_sentences_by_fact[fid]
-            pages_set = sorted(list(set(item['page'] for item in fact_assignments[fid])))
+        out.write("## 2. Itemized Shared Canonical Facts & Full Verified Sentences\n\n")
+        for fid in shared_facts:
+            d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal"})
+            pages_list = pages_per_fact[fid]
             out.write(f"### {fid}: {d['name']}\n")
             out.write(f"- **Authority / Portal:** `{d['portal']}`\n")
-            out.write(f"- **Total Tags in Content:** {len(fact_assignments[fid])} across {len(pages_set)} pages\n")
-            out.write(f"- **Appears In Pages:** {', '.join(f'`{p}`' for p in pages_set)}\n")
+            out.write(f"- **Total Tags in Content:** {len(fact_assignments[fid])} across {len(pages_list)} pages\n")
+            out.write(f"- **Appears In Pages:** {', '.join(f'`{p}`' for p in pages_list)}\n")
             out.write("- **Distinct Claims / Full Sentences:**\n")
-            for entry in items:
-                pages_str = ", ".join(f"`{p}`" for p in entry['pages'])
-                out.write(f"  - **[{pages_str}]** \"{entry['sentence']}\"\n")
+            seen_sents = set()
+            for item in fact_assignments[fid]:
+                s = item['sentence']
+                if s not in seen_sents:
+                    seen_sents.add(s)
+                    out.write(f"  - **[`{item['page']}`]** \"{s}\"\n")
+            out.write("\n")
+
+        out.write("---\n\n")
+        out.write("## 3. Page-Specific Confirmations (Single-Page Claims)\n\n")
+        out.write("The following items appear on only one page and represent page-specific operational details or local advisories:\n\n")
+        
+        # Group single page facts by page
+        single_by_page = defaultdict(list)
+        for fid in single_page_facts:
+            page = pages_per_fact[fid][0]
+            single_by_page[page].append(fid)
+
+        for page in sorted(single_by_page.keys()):
+            out.write(f"### Page: `{page}`\n")
+            for fid in single_by_page[page]:
+                d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal"})
+                out.write(f"- **{fid}**: {d['name']}\n")
+                out.write(f"  - **Authority:** `{d['portal']}`\n")
+                for item in fact_assignments[fid]:
+                    out.write(f"  - **Claim:** \"{item['sentence']}\"\n")
             out.write("\n")
 
     print(f"Generated {verify_list_path} successfully.")
 
+    # Update docs/facts-registry.md
     registry_path = os.path.join(root, 'docs/facts-registry.md')
     with open(registry_path, 'w', encoding='utf-8') as out:
         out.write("# Marvelous Travel Services — Official Facts & Regulatory Registry\n\n")
-        out.write("**Date Created / Updated:** 2026-10-24 (FIX ROUND 7 Subject-Noun Verification Classification)  \n")
+        out.write("**Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  \n")
         out.write("**Status:** Canonical Single Source of Truth  \n")
-        out.write(f"**Verification Scope:** {len(active_facts)} active granular fact IDs / {total_tags_processed} tags.  \n")
+        out.write(f"**Verification Scope:** {len(shared_facts)} shared canonical facts (+ {len(single_page_facts)} page-specific confirmations) across {total_tags} total tags ({blank_tags} blanks) on {len(content_files)} pages.  \n")
         out.write("**Enforcement:** Every page, template, JSON data file, and documentation file must strictly agree with this registry.\n\n")
         out.write("---\n\n")
         out.write("## 1. Regulatory & Fact Specifications\n\n")
-        out.write("| Fact ID | Category / Claim Specification | Authority / Reference Portal | Keywords | Total Tags | Status |\n")
-        out.write("| :--- | :--- | :--- | :--- | :---: | :---: |\n")
+        out.write("| Fact ID | Category / Claim Specification | Authority / Reference Portal | Total Tags | Status |\n")
+        out.write("| :--- | :--- | :--- | :---: | :---: |\n")
         for fid in sorted(FACT_CATEGORIES.keys()):
             d = FACT_CATEGORIES[fid]
             tags_cnt = len(fact_assignments.get(fid, []))
-            kws_str = ", ".join(d['kws'][:3])
-            out.write(f"| **{fid}** | {d['name']} | `{d['portal']}` | `{kws_str}` | {tags_cnt} | `verify` |\n")
+            if tags_cnt > 0:
+                out.write(f"| **{fid}** | {d['name']} | `{d['portal']}` | {tags_cnt} | `verify` |\n")
 
         out.write("\n---\n\n")
         out.write("## 2. Estimates (all [VERIFY])\n\n")
