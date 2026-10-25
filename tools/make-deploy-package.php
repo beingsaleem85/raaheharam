@@ -94,7 +94,14 @@ foreach ($iterator as $item) {
     if (str_contains($rel, 'node_modules')) continue;
     if (str_ends_with($rel, '.py') || str_ends_with($rel, '.pyc')) continue;
 
-    $addFileToZip($abs, $rel);
+    // Option A Layout Transformation: map public_html/storage/... to storage/...
+    if (str_starts_with($rel, 'public_html/storage/')) {
+        $zipEntry = substr($rel, strlen('public_html/')); // becomes storage/...
+    } else {
+        $zipEntry = $rel; // remains public_html/...
+    }
+
+    $addFileToZip($abs, $zipEntry);
 }
 
 // 4. Inject Fresh Empty Data Files (or Prebuilt Local Admin Hash for Shared Hosting)
@@ -163,16 +170,16 @@ if (isset($opts['with-admin'])) {
     echo "Packaging mode: Clean release (admin_users.json = [])\n";
 }
 
-$addFromStringToZip('public_html/storage/data/admin_users.json', $adminJsonToEmbed);
-$addFromStringToZip('public_html/storage/data/lucky_draw_entries.json', $emptyJson);
-$addFromStringToZip('public_html/storage/data/contact_messages.json', $emptyJson);
-$addFromStringToZip('public_html/storage/data/counters.json', $emptyCounters);
+$addFromStringToZip('storage/data/admin_users.json', $adminJsonToEmbed);
+$addFromStringToZip('storage/data/lucky_draw_entries.json', $emptyJson);
+$addFromStringToZip('storage/data/contact_messages.json', $emptyJson);
+$addFromStringToZip('storage/data/counters.json', $emptyCounters);
 
 // Ensure empty directories have .gitkeep stubs
-$addFromStringToZip('public_html/storage/mail-outbox/.gitkeep', '');
-$addFromStringToZip('public_html/storage/tmp/.gitkeep', '');
-$addFromStringToZip('public_html/storage/versions/.gitkeep', '');
-$addFromStringToZip('public_html/storage/logs/.gitkeep', '');
+$addFromStringToZip('storage/mail-outbox/.gitkeep', '');
+$addFromStringToZip('storage/tmp/.gitkeep', '');
+$addFromStringToZip('storage/versions/.gitkeep', '');
+$addFromStringToZip('storage/logs/.gitkeep', '');
 
 $zip->close();
 
@@ -210,8 +217,18 @@ for ($i = 0; $i < $verifyZip->numFiles; $i++) {
         $securityViolations[] = "FORBIDDEN ENTRY: {$entryName}";
     }
 
-    // Verify admin_users.json content
-    if ($entryName === 'public_html/storage/data/admin_users.json') {
+    // Option A layout audit: Ensure no storage/ exists inside public_html/
+    if (str_starts_with($entryName, 'public_html/storage')) {
+        $securityViolations[] = "LAYOUT ERROR: Found '{$entryName}' inside public_html! Option A requires storage/ outside public_html.";
+    }
+
+    // Ensure no JSON file exists inside public_html/
+    if (str_starts_with($entryName, 'public_html/') && str_ends_with($entryName, '.json')) {
+        $securityViolations[] = "DATA LEAK: Found JSON file inside public_html: '{$entryName}'";
+    }
+
+    // Verify admin_users.json content in storage/data/admin_users.json
+    if ($entryName === 'storage/data/admin_users.json') {
         $content = trim($verifyZip->getFromIndex($i));
         if ($isPrebuiltAdminActive) {
             $parsed = json_decode($content, true);
@@ -228,7 +245,7 @@ for ($i = 0; $i < $verifyZip->numFiles; $i++) {
     // Scan every file for leaked password hashes ($2y$ or $argon2)
     $entryContent = $verifyZip->getFromIndex($i);
     if (preg_match('/(\$2y\$|\$argon2)/', $entryContent)) {
-        if ($entryName !== 'public_html/storage/data/admin_users.json') {
+        if ($entryName !== 'storage/data/admin_users.json') {
             $securityViolations[] = "UNEXPECTED HASH: Found password hash in unauthorized entry '{$entryName}'";
         } elseif (!$isPrebuiltAdminActive) {
             $securityViolations[] = "UNEXPECTED HASH: Found password hash in admin_users.json during default clean build!";

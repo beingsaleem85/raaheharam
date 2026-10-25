@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate docs/deploy-layout.md from the actual zip archive contents.
-Ensures zero hand-written trees, zero phantom files, and enforces Option A as REQUIRED.
+Ensures zero hand-written trees, zero phantom files, and enforces Option A as the native archive structure.
 """
 
 import os
@@ -60,7 +60,7 @@ doc_content = f"""# Marvelous Travel Services — Production Deployment Package 
 
 **Archive Reference:** `{zip_filename}`  
 **Classification:** Technical Operations & Deployment Security Reference  
-**Security Policy:** **Option A (Two-Tier Isolated Layout) is REQUIRED for Production Deployment.**  
+**Native Archive Architecture:** **Option A (Two-Tier Isolated Layout) is the default and only production package structure.**  
 
 ---
 
@@ -74,60 +74,61 @@ The tree below is generated automatically from the actual entries in `{zip_filen
 
 ---
 
-## 2. Security Decision: Option A is REQUIRED for Production
+## 2. Security Decision: Native Option A Packaging
 
-### The Reality of Shared Hosting (.htaccess Vulnerability)
-On Apache shared hosting environments (cPanel, DirectAdmin, Plesk), web servers frequently operate with `AllowOverride None` or ignore `.htaccess` rules for static file serving. 
-- In **Option B** (everything left inside `public_html`), static `.json` files reside directly in the web server's document root (`public_html/storage/data/`).
-- If `.htaccess` is ignored, Apache serves these files directly as **HTTP 200 OK** without invoking PHP.
-- This creates an immediate privacy breach because `lucky_draw_entries.json` and `contact_messages.json` store pilgrim Personally Identifiable Information (PII) including full names, mobile numbers, CNIC/passport numbers, and residential addresses.
-- In automated live testing on Apache with `AllowOverride None`, `/storage/data/lucky_draw_entries.json` returned **HTTP 200 OK** under Option B, but returned **HTTP 404 Not Found** under Option A.
+### Protection Against Shared Hosting Vulnerabilities
+On Apache shared hosting environments (cPanel, DirectAdmin, Plesk), web servers frequently run with `AllowOverride None` or ignore `.htaccess` rules when serving static files. 
+- If `storage/` resides inside the web document root (Option B), static JSON files containing customer PII (e.g., `lucky_draw_entries.json` and `contact_messages.json`) are served directly as **HTTP 200 OK** without executing PHP.
+- In **Native Option A**, the release archive is packaged so that `storage/`, `config/`, and `tools/` extract directly above the web root. `public_html/` contains only publicly accessible assets and entry points.
+- If a client attempts to browse to `/storage/data/lucky_draw_entries.json`, Apache returns **HTTP 404 Not Found** even if `.htaccess` is completely disabled by the hosting provider, because the file physically does not exist inside the web root.
 
-**Verdict:** **Option A is REQUIRED for all production deployments.** Option B is restricted to local offline testing only.
+> **Important Policy:**
+> - **Option A is REQUIRED for all production deployments.** The production release archive is structured as Option A by default.
+> - **Option B is restricted strictly to local offline development environments (`public_html/storage`). It is NEVER permitted in production.**
 
 ---
 
-## 3. Step-by-Step cPanel File Manager Deployment (Option A)
+## 3. Step-by-Step Production Deployment (cPanel File Manager)
 
-Follow these exact steps in cPanel File Manager to deploy the two-tier secure layout:
+Because the release archive is built in the Option A layout natively, deployment requires a single extraction step with zero manual directory moves:
 
 ### Step 1: Upload and Extract Archive
 1. Log into your cPanel account and open **File Manager**.
 2. Navigate to your user home root directory (e.g. `/home/username/`).
 3. Click **Upload** and upload `{zip_filename}`.
 4. Right-click the uploaded ZIP file and select **Extract**. Extract it directly into `/home/username/`.
-5. The extracted folder structure will contain:
-   - `/home/username/config/`
-   - `/home/username/tools/`
-   - `/home/username/public_html/`
+5. The extracted folder structure will immediately establish:
+   - `/home/username/config/` (contains `config.example.php` — isolated above web root)
+   - `/home/username/storage/` (contains `content/`, `data/`, `logs/`, `mail-outbox/`, `tmp/`, `versions/` — isolated above web root)
+   - `/home/username/tools/` (contains `create-admin.php` CLI utility — isolated above web root)
+   - `/home/username/public_html/` (web document root containing only public entry points and assets)
 
-### Step 2: Relocate the `storage/` Directory Above Web Root
-1. Open the extracted `/home/username/public_html/` folder.
-2. Select the `storage/` directory.
-3. Click **Move** in the top toolbar.
-4. Set the destination path to `/home/username/storage` (moving it completely out of `public_html`).
-5. Confirm that `/home/username/storage` exists with `content/`, `data/`, `mail-outbox/`, `tmp/`, `versions/`, and `logs/`.
-
-### Step 3: Configure Production Settings
+### Step 2: Configure Production Settings
 1. Navigate to `/home/username/config/`.
-2. Rename `config.example.php` to `config.php`.
-3. Edit `config.php`:
+2. Copy `config.example.php` to `config.php`:
    - Set `'environment' => 'production'`
    - Set `'site.base_url' => 'https://yourdomain.com'`
-   - Set your live SMTP credentials (`host`, `username`, `password`, `port`, `encryption`).
-4. Save the file. Ensure file permissions are set to `0600` or `0640`.
+   - Configure your live SMTP credentials (`host`, `username`, `password`, `port`, `encryption`).
+3. Set file permissions on `config/config.php` to `0600` or `0640` (`chmod 600 config.php`). Secrets must never be world-readable.
 
-### Step 4: Verify Deployment & Automated Protection
+### Step 3: Create Initial Production Admin Account
+1. Connect via SSH (or cPanel Terminal) and run:
+   ```bash
+   php /home/username/tools/create-admin.php
+   ```
+2. Follow the secure prompts to create your primary administrator account. Credentials will be securely hashed and stored in `/home/username/storage/data/admin_users.json`.
+
+### Step 4: Verification & Automated Protection Check
 1. MTS Core Bootstrap (`public_html/includes/bootstrap.php`) automatically checks:
    ```php
    if (is_dir(APP_ROOT . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'content')) {{
        define('STORAGE_ROOT', APP_ROOT . DIRECTORY_SEPARATOR . 'storage');
    }}
    ```
-   Because `storage/` is at `/home/username/storage`, it immediately attaches to the isolated directory above the web root.
+   Because `storage/` resides at `/home/username/storage`, it automatically attaches to the isolated directory above the web root.
 2. In your web browser, navigate to:
    `https://yourdomain.com/storage/data/lucky_draw_entries.json`
-3. Verify that the server returns **HTTP 404 Not Found** (or 403). The file is physically unreachable because it does not exist inside `public_html`.
+3. Verify that the server returns **HTTP 404 Not Found** (or 403 Forbidden). The sensitive data repository is physically unreachable via HTTP.
 
 ---
 
@@ -137,6 +138,7 @@ Every entry below was cross-checked against the archive manifest to guarantee ze
 - Total archive files: {len(all_files)}
 - Security exclusions verified: 0 `.git/`, 0 `docs/`, 0 `backups/`, 0 `*.py`, 0 credentials
 - Default `admin_users.json`: verified empty array (`[]`)
+- Option A isolation: 0 `storage/` directories or `.json` data files inside `public_html/`
 """
 
 out_path = os.path.join(root, 'docs', 'deploy-layout.md')
