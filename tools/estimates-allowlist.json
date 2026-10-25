@@ -1,18 +1,134 @@
-{
-  "SAR 300": "Statutory baseline Umrah Visa fee established by Saudi authorities (F-VISA-FEE-STATUTORY)",
-  "SR 235": "Historical pre-reduction insurance fee benchmark cited before 63% cost reduction (F-VISA-INSURANCE-CUT)",
-  "SR 87": "Reported post-reduction insurance fee benchmark (F-VISA-INSURANCE-CUT)",
-  "SR 235 to SR 87": "Reported historical insurance fee benchmark reduction (F-VISA-INSURANCE-CUT)",
-  "SAR 2,000": "Historical repeat-Umrah surcharge rumor explicitly refuted in fee guide",
-  "SAR 300 to SAR 500": "Immediate arrival cash reserve for airport transport/SIM in packing checklist, or worked example 2-passenger train total",
-  "SAR 600 to SAR 1,000": "Worked example total for 4 passengers on Haramain high-speed train in 10-days package",
-  "SAR 1,400 to SAR 2,000": "Worked example 10-day dining outlay for 4-person family group in 10-days package",
-  "SAR 1,200 to SAR 1,800": "Worked example 15-day dining outlay for 2 persons in 15-days package",
-  "SAR 1,260 to SAR 2,100": "Worked example 21-day dining outlay for 2 persons in 21-days package",
-  "SAR 400": "Worked example hotel room nightly base rate for room division math in cost guide",
-  "SAR 100": "Worked example per-person quad-sharing room rate division in cost guide",
-  "SAR 200": "Worked example per-person double-sharing room rate division in cost guide",
-  "SAR 400 to SAR 900": "Private chauffeur sedan / SUV intercity transfer quote in cost guide",
-  "SAR 600 to SAR 1,200": "Private family van charter intercity transfer quote in family package",
-  "SAR 100 to SAR 200": "Emergency clinic consultation co-pay contingency reserve in cost guide"
-}
+[
+  {
+    "page": "guides/umrah-visa-fee-pakistan.html",
+    "amount": "SAR 300",
+    "meaning": "Statutory baseline Umrah Visa government fee established by Saudi authorities",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SAR 300",
+    "meaning": "Statutory baseline Umrah Visa government fee established by Saudi authorities",
+    "tagged_verify": "no"
+  },
+  {
+    "page": "guides/umrah-visa-fee-pakistan.html",
+    "amount": "SAR 2,000",
+    "meaning": "Historical repeat-Umrah surcharge inquiry cited neutrally",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-visa-fee-pakistan.html",
+    "amount": "SR 235",
+    "meaning": "Historical pre-reduction insurance fee benchmark cited before 63% cost reduction",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SR 235",
+    "meaning": "Historical pre-reduction insurance fee benchmark cited before 63% cost reduction",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-visa-fee-pakistan.html",
+    "amount": "SR 87",
+    "meaning": "Reported post-reduction insurance fee benchmark under official CHI decrees",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SR 87",
+    "meaning": "Reported post-reduction insurance fee benchmark under official CHI decrees",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "services/visa-assistance.html",
+    "amount": "SR 87",
+    "meaning": "Reported post-reduction insurance fee benchmark under official CHI decrees",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-visa-fee-pakistan.html",
+    "amount": "SR 235 to SR 87",
+    "meaning": "Reported historical insurance fee benchmark reduction span",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-visa-from-pakistan.html",
+    "amount": "SR 235 to SR 87",
+    "meaning": "Reported historical insurance fee benchmark reduction span",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-packing-checklist.html",
+    "amount": "SAR 300 to SAR 500",
+    "meaning": "Immediate arrival cash reserve for airport transport and SIM upon landing",
+    "tagged_verify": "no"
+  },
+  {
+    "page": "services/15-days-umrah-package.html",
+    "amount": "SAR 300 to SAR 500",
+    "meaning": "Worked example 2-passenger bullet train ticket total fare calculation",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "services/10-days-umrah-package.html",
+    "amount": "SAR 600 to SAR 1,000",
+    "meaning": "Worked example total for 4 passengers on Haramain high-speed train",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "services/10-days-umrah-package.html",
+    "amount": "SAR 1,400 to SAR 2,000",
+    "meaning": "Worked example 10-day dining outlay for 4-person family group",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "services/15-days-umrah-package.html",
+    "amount": "SAR 1,200 to SAR 1,800",
+    "meaning": "Worked example 15-day dining outlay for 2 persons",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "services/21-days-umrah-package.html",
+    "amount": "SAR 1,260 to SAR 2,100",
+    "meaning": "Worked example 21-day dining outlay for 2 persons",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SAR 400",
+    "meaning": "Illustrative calculation example of hotel room nightly base rate",
+    "tagged_verify": "no"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SAR 100",
+    "meaning": "Illustrative calculation example of per-person quad-sharing room rate division",
+    "tagged_verify": "no"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SAR 200",
+    "meaning": "Illustrative calculation example of per-person double-sharing room rate division",
+    "tagged_verify": "no"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SAR 400 to SAR 900",
+    "meaning": "Private chauffeur sedan / SUV intercity transfer quote",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "services/family-umrah-packages.html",
+    "amount": "SAR 600 to SAR 1,200",
+    "meaning": "Private family van charter intercity transfer quote",
+    "tagged_verify": "yes"
+  },
+  {
+    "page": "guides/umrah-cost-from-pakistan.html",
+    "amount": "SAR 100 to SAR 200",
+    "meaning": "Illustrative calculation example of emergency outpatient clinic consultation contingency",
+    "tagged_verify": "no"
+  }
+]

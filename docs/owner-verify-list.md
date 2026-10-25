@@ -1,7 +1,7 @@
 # Marvelous Travel Services — Owner Pre-Launch Fact Verification Master List
 
 **Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  
-**Verification Scope:** 28 shared canonical facts (+ 30 page-specific confirmations) across 214 total tags (0 blanks) on 29 pages.  
+**Verification Scope:** 28 shared canonical facts (+ 30 page-specific confirmations) across 216 total tags (0 blanks) on 29 pages.  
 **Governing Rule:** Truth Rule & Anti-Deception Standard. No claim may be verified without confirming with vendor contracts or official government portals. Numbers alone never decide fact categories.
 
 > [!IMPORTANT]
@@ -28,10 +28,10 @@
 | **F-TRANS-POLICE-CORDON** | Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times | 3 | 2 | `Saudi Traffic Police & Makkah Transport Authority` |
 | **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | 8 | 5 | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` |
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | 6 | 6 | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` |
-| **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | 3 | 2 | `Owner's own supplier quote / contract (no public authority)` |
+| **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | 4 | 3 | `Owner's own supplier quote / contract (no public authority)` |
 | **F-VISA-BIOMETRICS-APP** | Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio) | 14 | 3 | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | 5 | 3 | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` |
-| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | 5 | 3 | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` |
+| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | 6 | 3 | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` |
 | **F-VISA-HOTEL-VOUCHER** | Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers) | 3 | 2 | `Saudi Ministry of Hajj & Umrah / Nusuk Platform` |
 | **F-VISA-INSURANCE-CUT** | Mandatory Health Insurance Premium & Coverage (Reported 63% Fee Reduction) | 9 | 4 | `Saudi Council of Health Insurance (CHI) / Nusuk (https://www.nusuk.sa)` |
 | **F-VISA-PHOTO-SPEC** | Mandatory Visa Photograph Criteria (White Background, 70%–80% Facial Coverage) | 2 | 2 | `Saudi MOFA / DGIP Pakistan` |
@@ -201,9 +201,10 @@
 
 ### F-TRANS-VEHICLE-TYPE: Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach)
 - **Authority / Portal:** `Owner's own supplier quote / contract (no public authority)`
-- **Total Tags in Content:** 3 across 2 pages
-- **Appears In Pages:** `5-star-vip-umrah-packages`, `family-umrah-packages`
+- **Total Tags in Content:** 4 across 3 pages
+- **Appears In Pages:** `5-star-vip-umrah-packages`, `family-umrah-packages`, `umrah-cost-from-pakistan`
 - **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Private Chauffeur Sedan / SUV: Families desiring privacy and doorstep hotel-to-hotel convenience frequently book private vehicles (Toyota Camry or GMC Yukon) for SAR 400 to SAR 900 per intercity trip [VERIFY]."
   - **[`5-star-vip-umrah-packages`]** "Private family vehicle or Haramain First Class [VERIFY]"
   - **[`family-umrah-packages`]** "Ask whether the transfer is a shared coach or private family vehicle [VERIFY]."
   - **[`family-umrah-packages`]** "Private Family Van Transfers: Private van transfers between Jeddah, Makkah, and Madinah vary by vehicle capacity and season (approx. SAR 600 to SAR 1,200 [VERIFY])."
@@ -241,12 +242,13 @@
 
 ### F-VISA-FEE-STATUTORY: Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee)
 - **Authority / Portal:** `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)`
-- **Total Tags in Content:** 5 across 3 pages
+- **Total Tags in Content:** 6 across 3 pages
 - **Appears In Pages:** `umrah-visa-fee-pakistan`, `umrah-visa-from-pakistan`, `visa-assistance`
 - **Distinct Claims / Full Sentences:**
   - **[`umrah-visa-fee-pakistan`]** "Baseline statutory fee: to be confirmed at booking [VERIFY]"
   - **[`umrah-visa-fee-pakistan`]** "Standard statutory entry tariff established by the Saudi Ministry of Foreign Affairs (MOFA). Verify current rate on official Nusuk portal [VERIFY]."
   - **[`umrah-visa-fee-pakistan`]** "The baseline statutory fee for an electronic Umrah visa is established by Saudi authorities at approximately SAR 300 (verify current schedule on the official Nusuk portal [VERIFY]). This fee grants single-entry permission to enter the Kingdom of Saudi Arabia, authorizes travel across all Saudi provinces, and allows a continuous stay of up to 90 days from the date of arrival. A multiple-entry 1-year Umrah visa option (365 days validity, cumulative 90 days stay) is also available through Nusuk package bookings [VERIFY]."
+  - **[`umrah-visa-fee-pakistan`]** "Repeat Umrah Tariff Inquiries: Reports have mentioned a historical repeat-Umrah surcharge of SAR 2,000; travelers should confirm current Ministry tariff regulations before departure [VERIFY]."
   - **[`umrah-visa-from-pakistan`]** "Base Ministry Visa Fee: Baseline official fee (subject to official tariff confirmation [VERIFY])."
   - **[`visa-assistance`]** "Statutory Government Visa Tariff: Baseline official fee (subject to official tariff confirmation [VERIFY])."
 

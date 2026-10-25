@@ -55,6 +55,7 @@ $settings = $data['settings'] ?? [];
 $errors = [];
 
 $warnings = [];
+$md = "";
 
 
 
@@ -743,202 +744,128 @@ for ($i = 0; $i < count($keys); $i++) {
 
 
 // 9. Estimate Consistency Audit Check (Canonical Ranges from docs/facts-registry.md §2 + estimates-allowlist.json)
-
 $allowlistFile = $root . '/tools/estimates-allowlist.json';
-
 $allowlist = file_exists($allowlistFile) ? json_decode(file_get_contents($allowlistFile), true) : [];
 
-
-
-$canonicalMap = [
-
-    '/^(?:between\s+)?SAR\s*35\s*(?:–|-|to|and)\s*(?:SAR\s*)?60$/i' => 'Economy Meals: SAR 35–60/day/person (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*70\s*(?:–|-|to|and)\s*(?:SAR\s*)?120$/i' => 'Standard Meals: SAR 70–120/day/person (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*150\s*(?:–|-|to|and)\s*(?:SAR\s*)?250$/i' => 'Haramain Train / Ziyarat Taxi / Dining: SAR 150–250 (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*15\s*(?:–|-|to|and)\s*(?:SAR\s*)?30$/i' => 'Laundry Single: SAR 15–30/bag (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*200\s*(?:–|-|to|and)\s*(?:SAR\s*)?350$/i' => 'Laundry Itinerary: SAR 200–350 (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*60\s*(?:–|-|to|and)\s*(?:SAR\s*)?100$/i' => 'Tourist SIM Card: SAR 60–100 (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*20\s*(?:–|-|to|and)\s*(?:SAR\s*)?40$/i' => 'Short Local Taxi: SAR 20–40/trip (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*150\s*(?:–|-|to|and)\s*(?:SAR\s*)?300$/i' => 'Occasional Taxi Budget: SAR 150–300 total (Registry §2)',
-
-    '/^(?:between\s+)?SAR\s*2,?000\s*(?:–|-|to|and)\s*(?:SAR\s*)?3,?000$/i' => 'Recommended Pocket Money: SAR 2,000–3,000 (Registry §2)',
-
-];
-
-
-
 $allBodyFiles = array_merge(
-
     glob($root . '/public_html/storage/content/bodies/services/*.html'),
-
     glob($root . '/public_html/storage/content/bodies/guides/*.html')
-
 );
 
-
-
 $rangePattern = '/\b(?:between\s+)?(?:SAR|SR)\s*[0-9,]+(?:\s*(?:–|-|to|and)\s*(?:SAR\s*|SR\s*)?[0-9,]+)?\b/i';
-
 $sarAuditRows = [];
 
-
-
 foreach ($allBodyFiles as $bf) {
-
     $bContent = file_get_contents($bf);
-
     $relFile = basename(dirname($bf)) . '/' . basename($bf);
-
-    $clean = strip_tags($bContent);
-
     
+    // Find all blocks (p, li, td) to have sentence context
+    $blocks = preg_split('/<\/?(?:p|li|td|h[1-6]|details|summary|tr|div)[^>]*>/i', $bContent);
+    foreach ($blocks as $block) {
+        $cleanBlock = trim(strip_tags($block));
+        if (empty($cleanBlock)) continue;
 
-    if (preg_match_all($rangePattern, $clean, $matches)) {
-
-        foreach ($matches[0] as $raw) {
-
-            $amt = trim(preg_replace('/\s+/', ' ', $raw));
-
-            $matchedSource = null;
-
-            
-
-            foreach ($canonicalMap as $pattern => $label) {
-
-                if (preg_match($pattern, $amt)) {
-
-                    $matchedSource = $label;
-
-                    break;
-
-                }
-
-            }
-
-            
-
-            if (!$matchedSource) {
-
+        if (preg_match_all($rangePattern, $cleanBlock, $matches)) {
+            foreach ($matches[0] as $raw) {
+                $amt = trim(preg_replace('/\s+/', ' ', $raw));
                 $normAmt = preg_replace('/^between\s+/i', '', $amt);
+                $cleanLower = strtolower($cleanBlock);
+                $matchedSource = null;
+                $hasVerify = (stripos($block, '[VERIFY]') !== false) ? 'yes' : 'no';
 
-                if (isset($allowlist[$normAmt])) {
-
-                    $matchedSource = 'Allowlist: ' . $allowlist[$normAmt];
-
-                } elseif (isset($allowlist[$amt])) {
-
-                    $matchedSource = 'Allowlist: ' . $allowlist[$amt];
-
+                // 1. Split SAR 150-250 based on subject word in sentence
+                if (preg_match('/^(?:between\s+)?SAR\s*150\s*(?:–|-|to|and)\s*(?:SAR\s*)?250$/i', $amt)) {
+                    if (preg_match('/\b(train|bullet|rail|hhr|haramain)\b/i', $cleanLower)) {
+                        $matchedSource = 'Train Fare: SAR 150–250/seat (Registry §2)';
+                    } elseif (preg_match('/\b(ziyarat|excursion|historic|quba|uhud)\b/i', $cleanLower)) {
+                        $matchedSource = 'Ziyarat Taxi: SAR 150–250/vehicle (Registry §2)';
+                    } elseif (preg_match('/\b(buffet|dining|food|breakfast|meal)\b/i', $cleanLower)) {
+                        $matchedSource = 'Hotel Buffet: SAR 150–250/person (Registry §2)';
+                    } elseif (preg_match('/\b(laundry|wash|pressing)\b/i', $cleanLower)) {
+                        $matchedSource = 'Laundry Budget: SAR 150–250/stay (Registry §2)';
+                    } else {
+                        $errors[] = "Estimate Inconsistency [{$relFile}]: Amount '{$amt}' lacks required subject word (train, ziyarat, buffet dining, or laundry)";
+                    }
+                }
+                // 2. Economy Meals: SAR 35-60
+                elseif (preg_match('/^(?:between\s+)?SAR\s*35\s*(?:–|-|to|and)\s*(?:SAR\s*)?60$/i', $amt)) {
+                    if (preg_match('/\b(meal|meals|dining|food|sustenance|breakfast|lunch|dinner|eatery|cafeteria|cafeterias)\b/i', $cleanLower)) {
+                        $matchedSource = 'Economy Meals: SAR 35–60/day/person (Registry §2)';
+                    } else {
+                        $errors[] = "Estimate Inconsistency [{$relFile}]: Amount '{$amt}' lacks required meal/dining subject word";
+                    }
+                }
+                // 3. Standard Meals: SAR 70-120
+                elseif (preg_match('/^(?:between\s+)?SAR\s*70\s*(?:–|-|to|and)\s*(?:SAR\s*)?120$/i', $amt)) {
+                    $matchedSource = 'Standard Meals: SAR 70–120/day/person (Registry §2)';
+                }
+                // 4. Laundry Single: SAR 15-30
+                elseif (preg_match('/^(?:between\s+)?SAR\s*15\s*(?:–|-|to|and)\s*(?:SAR\s*)?30$/i', $amt)) {
+                    $matchedSource = 'Laundry Single: SAR 15–30/bag (Registry §2)';
+                }
+                // 5. Laundry Itinerary: SAR 200-350
+                elseif (preg_match('/^(?:between\s+)?SAR\s*200\s*(?:–|-|to|and)\s*(?:SAR\s*)?350$/i', $amt)) {
+                    $matchedSource = 'Laundry Itinerary: SAR 200–350 (Registry §2)';
+                }
+                // 6. Tourist SIM: SAR 60-100
+                elseif (preg_match('/^(?:between\s+)?SAR\s*60\s*(?:–|-|to|and)\s*(?:SAR\s*)?100$/i', $amt)) {
+                    $matchedSource = 'Tourist SIM Card: SAR 60–100 (Registry §2)';
+                }
+                // 7. Short Local Taxi: SAR 20-40
+                elseif (preg_match('/^(?:between\s+)?SAR\s*20\s*(?:–|-|to|and)\s*(?:SAR\s*)?40$/i', $amt)) {
+                    $matchedSource = 'Short Local Taxi: SAR 20–40/trip (Registry §2)';
+                }
+                // 8. Occasional Taxi Budget: SAR 150-300
+                elseif (preg_match('/^(?:between\s+)?SAR\s*150\s*(?:–|-|to|and)\s*(?:SAR\s*)?300$/i', $amt)) {
+                    $matchedSource = 'Occasional Taxi Budget: SAR 150–300 total (Registry §2)';
+                }
+                // 9. Pocket Money: SAR 2,000-3,000
+                elseif (preg_match('/^(?:between\s+)?SAR\s*2,?000\s*(?:–|-|to|and)\s*(?:SAR\s*)?3,?000$/i', $amt)) {
+                    $matchedSource = 'Recommended Pocket Money: SAR 2,000–3,000 (Registry §2)';
+                }
+                // 10. Check Allowlist entries strictly by page and amount
+                else {
+                    foreach ($allowlist as $alEntry) {
+                        if ($alEntry['page'] === $relFile || $alEntry['page'] === ('public_html/storage/content/bodies/' . $relFile) || $alEntry['page'] === basename($relFile)) {
+                            if ($alEntry['amount'] === $amt || $alEntry['amount'] === $normAmt) {
+                                $matchedSource = 'Allowlist: ' . $alEntry['meaning'];
+                                $hasVerify = $alEntry['tagged_verify'];
+                                break;
+                            }
+                        }
+                    }
                 }
 
+                if ($matchedSource) {
+                    $sarAuditRows[] = [
+                        'page' => $relFile,
+                        'amount' => $amt,
+                        'matched' => $matchedSource,
+                        'tagged' => $hasVerify,
+                        'status' => 'MATCHED'
+                    ];
+                } else {
+                    $sarAuditRows[] = [
+                        'page' => $relFile,
+                        'amount' => $amt,
+                        'matched' => 'UNMATCHED',
+                        'tagged' => $hasVerify,
+                        'status' => 'UNMATCHED'
+                    ];
+                    $errors[] = "Estimate Inconsistency [{$relFile}]: Amount '{$amt}' is UNMATCHED in canonical registry §2 and estimates-allowlist.json";
+                }
             }
-
-            
-
-            if ($matchedSource) {
-
-                $sarAuditRows[] = [
-
-                    'page' => $relFile,
-
-                    'amount' => $amt,
-
-                    'matched' => $matchedSource,
-
-                    'status' => 'MATCHED'
-
-                ];
-
-            } else {
-
-                $sarAuditRows[] = [
-
-                    'page' => $relFile,
-
-                    'amount' => $amt,
-
-                    'matched' => 'UNMATCHED',
-
-                    'status' => 'UNMATCHED'
-
-                ];
-
-                $errors[] = "Estimate Inconsistency [{$relFile}]: Amount '{$amt}' is UNMATCHED in canonical registry §2 and estimates-allowlist.json";
-
-            }
-
         }
-
     }
-
 }
-
-
 
 echo "\n=== SAR / SR AUDIT TABLE ===\n";
-
-printf("%-40s | %-28s | %s\n", "Page", "Amount", "Matched Row / Allowlist");
-
-echo str_repeat("-", 110) . "\n";
-
-foreach ($sarAuditRows as $r) {
-
-    printf("%-40s | %-28s | %s\n", $r['page'], $r['amount'], $r['matched']);
-
+printf("%-35s | %-24s | %-8s | %s\n", "Page", "Amount", "Tagged", "Matched Row / Allowlist");
+echo str_repeat("-", 120) . "\n";
+foreach ($sarAuditRows as $row) {
+    printf("%-35s | %-24s | %-8s | %s\n", $row['page'], $row['amount'], $row['tagged'], $row['matched']);
 }
-
-echo str_repeat("-", 110) . "\n";
-
-
-
-// Generate Markdown Audit Report
-
-$md = "# Marvelous Travel Services — Comprehensive Content & SEO Audit Report\n\n";
-
-$md .= "**Audit Execution:** " . date('Y-m-d H:i:s') . " (PKT / UTC+05:00)\n";
-$md .= "**Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)\n";
-
-$md .= "**Total Services:** " . count($services) . " (15 Required)\n";
-
-$md .= "**Total Guides:** " . count($guides) . " (14 Required)\n\n";
-
-
-
-$md .= "## Services Word-Count & Structural Audit\n\n";
-
-$md .= "| Slug | Type | Primary Keyword | Words | Target Range | Status | Pillar Link | Guide Cross-Link | [VERIFY] |\n";
-
-$md .= "|---|---|---|---|---|---|---|---|---|\n";
-
-foreach ($serviceAudits as $slug => $s) {
-
-    $md .= "| `{$slug}` | {$s['type']} | {$s['keyword']} | {$s['words']} | {$s['target']} | {$s['status']} | {$s['has_pillar_link']} | {$s['has_guide_link']} | {$s['verify_count']} |\n";
-
-}
-
-
-
-$md .= "\n## Guides Word-Count & Structural Audit\n\n";
-
-$md .= "| Slug | Type | Primary Keyword | Words | Target Range | Status | Service Cross-Link | Sources Block | [VERIFY] | [SCHOLAR-REVIEW] |\n";
-
-$md .= "|---|---|---|---|---|---|---|---|---|---|\n";
-
-foreach ($guideAudits as $slug => $g) {
-
-    $md .= "| `{$slug}` | {$g['type']} | {$g['keyword']} | {$g['words']} | {$g['target']} | {$g['status']} | {$g['has_service_link']} | {$g['has_sources']} | {$g['verify_count']} | {$g['scholar_count']} |\n";
-
-}
-
-
-
+echo "\n";
 if (!empty($errors)) {
 
     $md .= "\n## Audit Errors (" . count($errors) . ")\n\n";

@@ -289,7 +289,7 @@ FACT_CATEGORIES = {
     'F-VISA-FEE-STATUTORY': {
         'name': 'Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee)',
         'portal': 'Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)',
-        'subject_nouns': ['visa fee', 'visa tariff', 'statutory entry tariff', 'government visa fee', 'ministry visa fee', 'statutory fee', 'statutory government visa tariff', 'base ministry visa fee'],
+        'subject_nouns': ['visa fee', 'visa tariff', 'tariff', 'surcharge', 'statutory entry tariff', 'government visa fee', 'ministry visa fee', 'statutory fee', 'statutory government visa tariff', 'base ministry visa fee'],
         'kws': ['sar 300', 'statutory entry tariff', 'baseline statutory fee', 'government visa fee', 'base ministry visa fee', 'statutory government visa tariff']
     },
     'F-VISA-HOTEL-VOUCHER': {

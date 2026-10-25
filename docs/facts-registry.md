@@ -2,7 +2,7 @@
 
 **Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  
 **Status:** Canonical Single Source of Truth  
-**Verification Scope:** 28 shared canonical facts (+ 30 page-specific confirmations) across 214 total tags (0 blanks) on 29 pages.  
+**Verification Scope:** 28 shared canonical facts (+ 30 page-specific confirmations) across 216 total tags (0 blanks) on 29 pages.  
 **Enforcement:** Every page, template, JSON data file, and documentation file must strictly agree with this registry.
 
 ---
@@ -41,7 +41,7 @@
 | **F-TRANS-POLICE-CORDON** | Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times | `Saudi Traffic Police & Makkah Transport Authority` | 3 | `verify` |
 | **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` | 8 | `verify` |
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` | 6 | `verify` |
-| **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | `Owner's own supplier quote / contract (no public authority)` | 3 | `verify` |
+| **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | `Owner's own supplier quote / contract (no public authority)` | 4 | `verify` |
 | **F-VACCINE-COVID** | COVID-19 Health Directives (Mandatory Certificate Requirement Lifted for Entry) | `Saudi Ministry of Health (https://www.moh.gov.sa)` | 1 | `verify` |
 | **F-VACCINE-ENTRY-REFUSAL** | Health Regulatory Compliance and Border Entry Enforcement (Entry Refusal for Non-Compliance) | `Saudi Ministry of Health / Saudi Border Authorities` | 1 | `verify` |
 | **F-VACCINE-HAJI-CAMPS** | Government Health Counters & Seasonal Haji Camp Vaccination Centers in Pakistan | `Ministry of Religious Affairs (Pakistan) / Provincial Health Directorates` | 1 | `verify` |
@@ -51,7 +51,7 @@
 | **F-VISA-DOCS-PASSPORT-VALIDITY** | Mandatory Travel Document Standards (Minimum 6 Months Passport Validity) | `Directorate General of Immigration & Passports (DGIP) / IATA` | 1 | `verify` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` | 5 | `verify` |
 | **F-VISA-FAMILY-VISIT** | Electronic Personal & Family Visit Visa Conversion for Umrah Pilgrimage | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` | 1 | `verify` |
-| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` | 5 | `verify` |
+| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` | 6 | `verify` |
 | **F-VISA-HOTEL-VOUCHER** | Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers) | `Saudi Ministry of Hajj & Umrah / Nusuk Platform` | 3 | `verify` |
 | **F-VISA-INSURANCE-CUT** | Mandatory Health Insurance Premium & Coverage (Reported 63% Fee Reduction) | `Saudi Council of Health Insurance (CHI) / Nusuk (https://www.nusuk.sa)` | 9 | `verify` |
 | **F-VISA-NATIONWIDE-TRAVEL** | Unrestricted Domestic Travel Rights Under Umrah Visas (Access to All Saudi Cities) | `Saudi Ministry of Interior / Ministry of Hajj & Umrah` | 1 | `verify` |
