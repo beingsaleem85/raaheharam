@@ -29,6 +29,7 @@
 
 
 $root = dirname(__DIR__);
+require_once __DIR__ . '/tool-bootstrap.php';
 
 $contentFile = $root . '/public_html/storage/content/site-content.json';
 
@@ -866,24 +867,43 @@ foreach ($sarAuditRows as $row) {
     printf("%-35s | %-24s | %-8s | %s\n", $row['page'], $row['amount'], $row['tagged'], $row['matched']);
 }
 echo "\n";
-if (!empty($errors)) {
 
-    $md .= "\n## Audit Errors (" . count($errors) . ")\n\n";
+$md = "# Marvelous Travel Services — Comprehensive Content & SEO Audit Report\n\n";
+$md .= "**Execution Timestamp:** " . date('Y-m-d H:i:s') . " (PKT / UTC+05:00)\n";
+$md .= "**Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)\n";
+$md .= "**Total Services:** " . count($services) . " (15 Required)\n";
+$md .= "**Total Guides:** " . count($guides) . " (14 Required)\n\n";
 
-    foreach ($errors as $e) $md .= "- ❌ {$e}\n";
-
+$md .= "## Services Word-Count & Structural Audit\n\n";
+$md .= "| Slug | Type | Primary Keyword | Words | Target Range | Status | Pillar Link | Guide Cross-Link | [VERIFY] |\n";
+$md .= "|---|---|---|---|---|---|---|---|---|\n";
+foreach ($serviceAudits as $slug => $s) {
+    $md .= "| `{$slug}` | {$s['type']} | {$s['keyword']} | {$s['words']} | {$s['target']} | {$s['status']} | {$s['has_pillar_link']} | {$s['has_guide_link']} | {$s['verify_count']} |\n";
 }
 
+$md .= "\n## Guides Word-Count & Structural Audit\n\n";
+$md .= "| Slug | Type | Primary Keyword | Words | Target Range | Status | Service Cross-Link | Sources Block | [VERIFY] | [SCHOLAR-REVIEW] |\n";
+$md .= "|---|---|---|---|---|---|---|---|---|---|\n";
+foreach ($guideAudits as $slug => $g) {
+    $md .= "| `{$slug}` | {$g['type']} | {$g['keyword']} | {$g['words']} | {$g['target']} | {$g['status']} | {$g['has_service_link']} | {$g['has_sources']} | {$g['verify_count']} | {$g['scholar_count']} |\n";
+}
 
+$md .= "\n## SAR / SR Estimate Consistency Audit\n\n";
+$md .= "| Page | Amount | Tagged [VERIFY] | Matched Canonical Row / Allowlist |\n";
+$md .= "|---|---|---|---|\n";
+foreach ($sarAuditRows as $row) {
+    $md .= "| `{$row['page']}` | `{$row['amount']}` | `{$row['tagged']}` | {$row['matched']} |\n";
+}
+
+if (!empty($errors)) {
+    $md .= "\n## Audit Errors (" . count($errors) . ")\n\n";
+    foreach ($errors as $e) $md .= "- ❌ {$e}\n";
+}
 
 if (!empty($warnings)) {
-
     $md .= "\n## Audit Warnings (" . count($warnings) . ")\n\n";
-
     foreach ($warnings as $w) $md .= "- ⚠️ {$w}\n";
-
 }
-
 
 
 file_put_contents($root . '/docs/content-audit.md', $md);

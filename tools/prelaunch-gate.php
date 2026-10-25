@@ -21,6 +21,7 @@
  */
 
 $root = dirname(__DIR__);
+require_once __DIR__ . '/tool-bootstrap.php';
 
 // Support custom fixture injection via CLI argument or environment variables
 $contentFile = getenv('MTS_CONTENT_FILE') ?: ($argv[1] ?? ($root . '/public_html/storage/content/site-content.json'));
