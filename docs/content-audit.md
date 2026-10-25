@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-25 21:43:45 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-26 02:02:31 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -99,7 +99,7 @@
 | `guides/umrah-cost-from-pakistan.html` | `SAR 100 to SAR 200` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative calculation example of emergency outpatient clinic consultation contingency |
 | `guides/umrah-cost-from-pakistan.html` | `SAR 2,000 to SAR 3,000` | `yes` | `no` | `none` | **PASS** | Recommended Pocket Money: SAR 2,000–3,000 (Registry §2) |
 | `guides/umrah-packing-checklist.html` | `SAR 300 to SAR 500` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative example arrival cash reserve for airport transport and SIM upon landing |
-| `guides/umrah-packing-checklist.html` | `SAR 60 – SAR 100` | `yes` | `no` | `illustrative` | **PASS** | Tourist SIM Card: SAR 60–100 (Registry §2) |
+| `guides/umrah-packing-checklist.html` | `SAR 60 – SAR 100` | `yes` | `no` | `none` | **PASS** | Tourist SIM Card: SAR 60–100 (Registry §2) |
 | `guides/umrah-visa-fee-pakistan.html` | `SAR 300` | `yes` | `no` | `none` | **PASS** | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
 | `guides/umrah-visa-fee-pakistan.html` | `SR 235` | `yes` | `no` | `none` | **PASS** | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
 | `guides/umrah-visa-fee-pakistan.html` | `SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |

@@ -853,9 +853,9 @@ foreach ($allBodyFiles as $bf) {
                         }
                     }
 
-                    // Check exact illustrative wording matched in the block
+                    // Check exact illustrative wording matched in the block (only relevant if marked illustrative)
                     $wordingMatched = 'none';
-                    if (preg_match('/\b(illustrative|suppose|for example)\b/i', $cleanBlock, $wMatch)) {
+                    if ($isIllustrative && preg_match('/\b(illustrative|suppose|for example)\b/i', $cleanBlock, $wMatch)) {
                         $wordingMatched = strtolower($wMatch[1]);
                     }
 
