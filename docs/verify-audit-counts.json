@@ -1,9 +1,9 @@
 {
-  "total_tags": 229,
-  "distinct_sentences": 210,
-  "distinct_facts": 60,
-  "shared_facts_count": 32,
-  "single_page_count": 28,
+  "total_tags": 246,
+  "distinct_sentences": 225,
+  "distinct_facts": 64,
+  "shared_facts_count": 31,
+  "single_page_count": 33,
   "blanks": 0,
   "pages_audited": 29
 }

@@ -170,6 +170,75 @@ def check_fact_subjects():
                 'reason': f"Single-page facts ({actual_single}) does not match JSON count ({canonical_counts.get('single_page_count')})"
             })
 
+    # Verification of docs/verify-review.csv actions
+    csv_file = os.path.join(root, 'docs/verify-review.csv')
+    if not os.path.exists(csv_file):
+        violations.append({
+            'file': 'docs/verify-review.csv',
+            'fact_id': 'SYSTEM',
+            'sentence': '',
+            'reason': "Missing docs/verify-review.csv review file"
+        })
+    else:
+        import csv
+        seen_fact_actions = {}
+        with open(csv_file, 'r', encoding='utf-8') as cf:
+            reader = csv.DictReader(cf)
+            for row_idx, row in enumerate(reader, 1):
+                fid = row.get('Assigned_Fact', '')
+                act = row.get('Owner_Confirmation_Action', '')
+                if not act:
+                    violations.append({
+                        'file': 'docs/verify-review.csv',
+                        'fact_id': fid,
+                        'sentence': row.get('Sentence', ''),
+                        'reason': f"Row {row_idx}: Empty action text for fact '{fid}'"
+                    })
+                    continue
+                words = act.split()
+                if len(words) < 8:
+                    violations.append({
+                        'file': 'docs/verify-review.csv',
+                        'fact_id': fid,
+                        'sentence': row.get('Sentence', ''),
+                        'reason': f"Row {row_idx}: Action text too short ({len(words)} words < 8): '{act}'"
+                    })
+                if '<' in act or '>' in act:
+                    violations.append({
+                        'file': 'docs/verify-review.csv',
+                        'fact_id': fid,
+                        'sentence': row.get('Sentence', ''),
+                        'reason': f"Row {row_idx}: Action text contains placeholder (<>): '{act}'"
+                    })
+                if "supplier contracts / vendor pricing / official portal directives" in act:
+                    violations.append({
+                        'file': 'docs/verify-review.csv',
+                        'fact_id': fid,
+                        'sentence': row.get('Sentence', ''),
+                        'reason': f"Row {row_idx}: Action text contains banned boilerplate: '{act}'"
+                    })
+                if fid in seen_fact_actions and seen_fact_actions[fid] != act:
+                    violations.append({
+                        'file': 'docs/verify-review.csv',
+                        'fact_id': fid,
+                        'sentence': row.get('Sentence', ''),
+                        'reason': f"Row {row_idx}: Inconsistent action for fact '{fid}'"
+                    })
+                seen_fact_actions[fid] = act
+
+        # Ensure no two fact_ids share the exact same action text
+        action_to_facts = defaultdict(list)
+        for fid, act in seen_fact_actions.items():
+            action_to_facts[act].append(fid)
+        for act, fids in action_to_facts.items():
+            if len(fids) > 1:
+                violations.append({
+                    'file': 'docs/verify-review.csv',
+                    'fact_id': ', '.join(fids),
+                    'sentence': '',
+                    'reason': f"Multiple facts share the exact same action text: {fids}"
+                })
+
     # Verification of doc freshness (owner-verify-list.md must NOT be older than any body file)
     verify_list_path = os.path.join(root, 'docs/owner-verify-list.md')
     if not os.path.exists(verify_list_path):
@@ -218,7 +287,26 @@ def check_fact_subjects():
     test_cases = [
         ("The visa application costs SAR 300.", "F-TRANS-TRAIN-FARE", False, "Missing train subject noun"),
         ("Bullet train ticket costs SAR 150.", "F-TRANS-TRAIN-FARE", True, "Valid train sentence"),
-        ("Bullet train taxi ride costs SAR 150.", "F-TRANS-TRAIN-FARE", False, "Forbidden term taxi")
+        ("Bullet train taxi ride costs SAR 150.", "F-TRANS-TRAIN-FARE", False, "Forbidden term taxi"),
+        # F-BOOKING-LEAD-TIME
+        ("Reserve flights 4 to 6 weeks in advance for optimal hotel availability.", "F-BOOKING-LEAD-TIME", True, "Valid booking lead time sentence"),
+        ("The government statutory tariff is SAR 300.", "F-BOOKING-LEAD-TIME", False, "Forbidden term statutory tariff"),
+        ("Hotel room is clean with quiet air conditioning.", "F-BOOKING-LEAD-TIME", False, "Missing booking lead time subject noun"),
+        # F-TRANS-PRIVATE-CHARTER
+        ("Private transfers by chauffeur sedan or family van cost SAR 600.", "F-TRANS-PRIVATE-CHARTER", True, "Valid private charter sentence"),
+        ("Bullet train ticket between Makkah and Madinah costs SAR 150.", "F-TRANS-PRIVATE-CHARTER", False, "Forbidden term bullet train"),
+        ("Local cafeteria serves lunch near courtyard.", "F-TRANS-PRIVATE-CHARTER", False, "Missing private charter subject noun"),
+        # F-TIMING-TAWAF-CROWD
+        ("Performing voluntary Tawaf during late night hours between 1:00 AM and 3:30 AM avoids crowds.", "F-TIMING-TAWAF-CROWD", True, "Valid tawaf crowd timing sentence"),
+        ("Weather forecast in Makkah shows temperatures reaching 42 celsius.", "F-TIMING-TAWAF-CROWD", False, "Forbidden term celsius"),
+        ("Luggage allowance is 30kg checked baggage.", "F-TIMING-TAWAF-CROWD", False, "Missing tawaf crowd subject noun"),
+        # F-TRANS-COACH-DURATION
+        ("Transit between Makkah and Madinah by coach requires 5 to 6 hours.", "F-TRANS-COACH-DURATION", True, "Valid coach duration sentence"),
+        ("Bullet train high-speed rail takes 2 hours 20 minutes.", "F-TRANS-COACH-DURATION", False, "Forbidden term bullet train"),
+        ("Passport must be valid for at least six months.", "F-TRANS-COACH-DURATION", False, "Missing coach duration subject noun"),
+        # F-EXPENSE-SIM-CARD
+        ("Local Saudi tourist SIM card with mobile data costs SAR 60 to SAR 100.", "F-EXPENSE-SIM-CARD", True, "Valid SIM card sentence"),
+        ("Bullet train ticket costs SAR 150 per seat.", "F-EXPENSE-SIM-CARD", False, "Missing SIM subject noun")
     ]
     self_test_passed = True
     for sent, fid, expected_valid, desc in test_cases:

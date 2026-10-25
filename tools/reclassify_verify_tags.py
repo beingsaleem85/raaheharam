@@ -3,7 +3,7 @@
 Marvelous Travel Services — Verify-Tag Reclassification & Single Source of Truth Generator
 Enforces word-boundary subject noun matching, strict authority accuracy,
 and generates docs/owner-verify-list.md, docs/facts-registry.md,
-docs/verify-review.csv, and docs/verify-audit-counts.json.
+docs/verify-review.csv, docs/verify-assignments.json, and docs/verify-audit-counts.json.
 """
 
 import glob
@@ -14,395 +14,8 @@ import json
 import csv
 from collections import defaultdict
 
-# Canonical Granular Fact Categories with truthful authorities and word-bounded subject nouns
-FACT_CATEGORIES = {
-    'F-AIRLINE-BAGGAGE-ALLOWANCE': {
-        'name': 'Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin)',
-        'portal': 'Operating Airlines (PIA, Saudia, Airblue, Serene)',
-        'subject_nouns': ['baggage', 'luggage', 'kg', 'weight allowance', 'checked bag', 'checked luggage', 'cabin bag', 'baggage allowance'],
-        'kws': ['baggage allowance', 'checked baggage', 'hand baggage', 'cabin baggage', '40kg', '30kg', '7kg of cabin']
-    },
-    'F-AIRLINE-CABIN-PROHIBITIONS': {
-        'name': 'Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited)',
-        'portal': 'Pakistan Civil Aviation Authority (CAA) / Operating Airlines',
-        'subject_nouns': ['sharp objects', 'scissors', 'nail clippers', 'razor', 'hand luggage', 'cabin baggage', 'security regulations', 'aviation security', 'prohibit scissors'],
-        'kws': ['scissors', 'nail clippers', 'sharp objects', 'razors', 'cabin bag restrictions', 'hand luggage for cutting hair']
-    },
-    'F-AIRLINE-INFANT-FARE': {
-        'name': 'Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat)',
-        'portal': 'IATA Passenger Tariff Standards / Operating Airlines',
-        'subject_nouns': ['infant', 'baby', 'toddler', 'under 2 years', 'child fare', 'lap child', 'infants under 2'],
-        'kws': ['infant fare', 'infants under 2', 'lap child', 'bassinet', 'discounted infant']
-    },
-    'F-AIRLINE-OPERATORS-PAK': {
-        'name': 'Operating Direct & Transit Carriers on Pakistan-Saudi Arabia Flight Corridors',
-        'portal': 'Pakistan Civil Aviation Authority (CAA) / Operating Airlines',
-        'subject_nouns': ['airline', 'airlines', 'flight', 'flights', 'pia', 'saudia', 'serene', 'airblue', 'flynas', 'carriers'],
-        'kws': ['pakistan international airlines', 'pia', 'saudia', 'airblue', 'serene air', 'flynas']
-    },
-    'F-AIRLINE-PNR-VERIFICATION': {
-        'name': 'Passenger Name Record (PNR) 6-Character Airline Booking Verification',
-        'portal': 'Global Airline Distribution Systems / Operating Airlines',
-        'subject_nouns': ['pnr', 'booking reference', 'e-ticket', 'eticket', 'airline ticket', 'passenger name record'],
-        'kws': ['pnr', 'passenger name record', '6-character', 'manage booking', 'airline portal']
-    },
-    'F-EXPENSE-LAUNDRY': {
-        'name': 'Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['laundry', 'wash', 'washing', 'pressing', 'dry clean', 'clothes', 'laundromats', 'laundry services'],
-        'kws': ['laundry', 'washing and pressing', 'laundromat', 'pressing of cotton clothes', 'neighborhood laundry']
-    },
-    'F-EXPENSE-POCKET-MONEY': {
-        'name': 'Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['pocket money', 'spending cash', 'incidentals', 'incidental spending', 'living expenses', 'cash reserves', 'outlay', 'incidental expenses'],
-        'kws': ['sar 2,000 to sar 3,000', 'sar 2,000 – sar 3,000', 'pocket money', 'contingency reserve', 'spending money', 'outlay']
-    },
-        'F-EXPENSE-SIM-CARD': {
-        'name': 'Incidentals: Saudi Tourist Mobile SIM Card & Data Package (~SAR 60–100 for 10GB–25GB)',
-        'portal': "Saudi Communications, Space & Technology Commission (CST) / Telecom Operators (STC, Mobily, Zain)",
-        'subject_nouns': ['sim card', 'sim cards', 'sim', 'mobile data', 'stc', 'mobily', 'zain', 'data package', 'local sim', 'telecom'],
-        'kws': ['sar 60 – sar 100', 'sar 60 to sar 100', 'sim card', 'mobile data', 'stc', 'mobily', 'zain']
-    },
-    'F-FLIGHT-DURATION-PAK-KSA': {
-        'name': 'Air Flight Durations (Direct ~4.5–5.5 Hours, Connecting ~8–14 Hours)',
-        'portal': 'Operating Airlines (PIA, Saudia, Airblue, Serene)',
-        'subject_nouns': ['flight duration', 'flying time', 'direct flight', 'connecting flight', 'hours non-stop', 'layover', 'hours'],
-        'kws': ['4.5 to 5.5 hours', '8 to 14 hours', 'direct flight time', 'layover duration', 'non-stop flying time']
-    },
-    'F-HOTEL-CHECKIN-TIME': {
-        'name': 'Standard Hotel Hospitality Operational Schedules (Check-in ~4:00 PM / Checkout ~12:00 PM)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['check-in', 'checkout', 'hotel timing', 'room access', 'reception', 'arrival time', 'hotel check-in'],
-        'kws': ['check-in time', 'standard check-in', '4:00 pm', '12:00 pm', '12:00 noon checkout']
-    },
-    'F-HOTEL-DIST-FRONTAGE': {
-        'name': 'Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m)',
-        'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list",
-        'subject_nouns': ['front courtyard', 'frontage', '0m', '100m', '300m', 'step-out', 'front-row', 'immediate courtyard', 'hotel distance', 'distance to haram', 'lobby'],
-        'kws': ['0m – 150m', '0m to 150m', 'direct step-out access', 'immediate courtyard perimeter', 'stepping directly from the lobby']
-    },
-    'F-HOTEL-DIST-SHUTTLE': {
-        'name': 'Economy / Shuttle Accommodations (800m–2,500m with Dedicated Transit Bus)',
-        'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list",
-        'subject_nouns': ['shuttle', 'bus transit', 'transit bus', '800m', '1,200m', '2,500m', 'shuttle service', 'hotel bus'],
-        'kws': ['800m – 1,800m', '1,200m – 2,500m', 'shuttle bus', 'bus transit', 'hotel shuttle service', 'complimentary shuttle']
-    },
-    'F-HOTEL-DIST-WALKING': {
-        'name': 'Standard Walking Category Accommodations (250m–900m / 4–14 Minute Walk)',
-        'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list",
-        'subject_nouns': ['walk', 'walking', 'walkway', 'walkways', 'meters', 'walking distance', '250m', '500m', '900m', 'minutes from haram', 'distance estimates'],
-        'kws': ['250m – 500m', '500m – 900m', 'min walk', 'minute walk', 'walking distance', 'distance estimates']
-    },
-    'F-HOTEL-HOTLINE-930': {
-        'name': 'Saudi Ministry of Tourism Hospitality Consumer Complaint Line (Toll-Free 930)',
-        'portal': 'Saudi Ministry of Tourism (https://mt.gov.sa)',
-        'subject_nouns': ['930', 'hotline', 'tourism ministry', 'consumer complaint', 'hospitality violation', 'tourist helpline'],
-        'kws': ['930', 'ministry hotline', 'hospitality violation', 'call 930']
-    },
-    'F-LEGAL-REGULATORY-PAK': {
-        'name': 'Statutory Pakistani Corporate Registrations (SECP, FBR NTN / ATL, Provincial DTS)',
-        'portal': 'Securities & Exchange Commission of Pakistan / FBR / Provincial DTS',
-        'subject_nouns': ['secp', 'fbr', 'dts', 'ntn', 'active taxpayer', 'tourist services', 'regulatory registration', 'corporate registrations'],
-        'kws': ['secp', 'fbr', 'dts', 'active taxpayer list', 'department of tourist services', 'national tax number', 'fia']
-    },
-    'F-MEAL-BUDGET-ECONOMY': {
-        'name': 'Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['meal', 'meals', 'dining', 'food', 'sustenance', 'breakfast', 'lunch', 'dinner', 'eatery', 'eateries'],
-        'kws': ['sar 35 – sar 60', 'sar 35 to sar 60', 'daily sustenance', 'local eateries', 'wholesome meals']
-    },
-    'F-MEAL-BUDGET-STANDARD': {
-        'name': 'Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['meal', 'meals', 'dining', 'food', 'restaurant', 'restaurants', 'sit-down', 'standard meals', 'lunch', 'dinner', 'breakfast', 'buffet', 'buffets', 'daily incidentals'],
-        'kws': ['sar 70 – sar 120', 'sar 70 to sar 120', 'sit-down restaurants', 'family dining establishments']
-    },
-    'F-MEAL-BUDGET-PREMIUM': {
-        'name': 'Daily Sustenance: Star-Rated Hotel Buffet Dining (~SAR 150–250 per Person per Day)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['buffet', 'buffets', 'hotel dining', 'premium dining', 'hotel breakfast buffet', 'fine dining'],
-        'kws': ['sar 150 – sar 250', 'sar 150 to sar 250', 'hotel buffet breakfast', 'hotel dining', 'international buffet']
-    },
-    'F-MOSQUE-JUMMAH-TIMING': {
-        'name': 'Friday Congregational Arrival Advisory (Arrive by 9:30 AM – 10:00 AM Before Shaded Courtyards Fill)',
-        'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
-        'subject_nouns': ['jummah', 'friday prayer', 'khutbah', 'adhan', 'congregation fills', 'courtyard filled', '9:30 am', '10:00 am'],
-        'kws': ['jummah', 'friday prayers', '9:30 am', '10:00 am', 'friday congregation']
-    },
-    'F-MOSQUE-STROLLER-POLICY': {
-        'name': 'Two Holy Mosques Stroller, Wheelchair, and Mataf Access Regulations',
-        'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
-        'subject_nouns': ['stroller', 'strollers', 'pram', 'wheelchair', 'mataf floor', 'ground floor mataf'],
-        'kws': ['stroller', 'baby stroller', 'wheelchair access', 'ground-floor mataf area', 'prams are restricted']
-    },
-    'F-MOSQUE-TAHAJJUD-TIMING': {
-        'name': 'Voluntary Night Prayer (Tahajjud) & Late-Night Tawaf Timing Parameters',
-        'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
-        'subject_nouns': ['tahajjud', 'qiyam', 'tarawih', 'night prayer', 'last ten nights', 'congregation', 'voluntary tawaf during late night'],
-        'kws': ['tahajjud', 'qiyam al-layl', 'tarawih', 'last ten nights of ramadan', 'night prayer schedules', 'between 1:00 am and 3:30 am']
-    },
-    'F-RAMADAN-BOOKING-WINDOW': {
-        'name': 'Ramadan Booking Lead Time Advisory (Finalize Arrangements 8 to 12 Weeks in Advance Due to Peak Demand)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['booking in advance', 'months in advance', 'reservation window', 'ramadan booking', 'peak season booking', '8 to 12 weeks', 'weeks before the start of the month'],
-        'kws': ['8 to 12 weeks', 'reserve in advance', 'booking in advance']
-    },
-    'F-RAMADAN-ITIKAF-NUSUK': {
-        'name': 'Two Holy Mosques Ramadan I\'tikaf Registration Requirements via Nusuk Platform',
-        'portal': 'General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)',
-        'subject_nouns': ['i\'tikaf', 'itikaf', 'seclusion', 'nusuk registration', 'itikaf permit'],
-        'kws': ['i\'tikaf', 'itikaf', 'nusuk itikaf', 'formal registration on the nusuk portal']
-    },
-    'F-RAWDAH-PERMIT-NUSUK': {
-        'name': 'Rawdah ash-Sharifah Visitation Permit Quotas (One Booking per 365 Days via Nusuk)',
-        'portal': 'General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)',
-        'subject_nouns': ['rawdah', 'riyazul jannah', 'visitation permit', 'nusuk permit', 'appointment slot', 'rawdah permit', 'quota rules'],
-        'kws': ['rawdah', 'riyazul jannah', 'once every 365 days', 'nusuk permit', 'appointment slot']
-    },
-    'F-RAWDAH-WOMEN-TIMINGS': {
-        'name': 'Rawdah ash-Sharifah Designated Female Visitation Hours (Morning & Evening Intervals)',
-        'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
-        'subject_nouns': ['women', 'female', 'visiting intervals', 'morning session', 'evening session', 'rawdah timings'],
-        'kws': ['female visiting intervals', 'morning and late evening windows', 'women\'s rawdah timings', 'female pilgrims enter']
-    },
-    'F-SAUDI-ELECTRIC-GRID': {
-        'name': 'Saudi Electrical Standard Specifications (220V, 60Hz, British Type-G Three-Pin Sockets)',
-        'portal': 'Saudi Standards, Metrology and Quality Organization (SASO)',
-        'subject_nouns': ['voltage', '220v', '60hz', 'socket', 'plug', 'type g', 'three-pin', 'adapter', 'electric'],
-        'kws': ['220v', '60hz', 'type g', 'three-pin rectangular', 'british standard plug']
-    },
-    'F-SEASON-LUNAR-CYCLE': {
-        'name': 'Islamic Lunar Calendar Seasonal Variation (~11 Days Earlier Each Solar Year)',
-        'portal': 'Saudi Ministry of Hajj & Umrah / Umm al-Qura Calendar (https://www.ummulqura.org.sa)',
-        'subject_nouns': ['lunar calendar', 'solar year', 'saudi calendar', 'lunar window', '11 days earlier', 'shifts earlier', 'islamic calendar', 'lunar year', 'shifts approximately 11 days', 'lunar month'],
-        'kws': ['11 days earlier', 'shifts approximately 11 days', 'lunar calendar', 'saudi calendar', 'solar year', 'lunar window']
-    },
-    'F-SEASON-HAJJ-PAUSE': {
-        'name': 'Pre-Hajj Umrah Operational Pause & Border Closure Directives (Shawwal/Dhul Qadah Cutoff)',
-        'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)',
-        'subject_nouns': ['hajj pause', 'umrah pause', 'season closure', 'border closure', 'hajj season', 'closed for several weeks', 'visa pause', 'hajj cutoff', 'paused', 'pause', 'blackout during hajj season'],
-        'kws': ['pre-hajj closure', 'umrah visa issuance closes', 'closed for several weeks', 'annual hajj cutoff', 'dhul qadah', 'blackout during hajj season']
-    },
-    'F-TOUR-DOMESTIC-SEASON': {
-        'name': 'Pakistan Domestic Tourism Seasonal Windows (Northern Areas May–October, Snow Tours Winter)',
-        'portal': 'Pakistan Tourism Development Corporation (PTDC)',
-        'subject_nouns': ['northern areas', 'skardu', 'hunza', 'swat', 'monsoon', 'seasonal window', 'domestic tour', 'expeditions', 'summer season', 'winter tourism', 'autumn', 'may through october', 'mountain passes'],
-        'kws': ['may to october', 'northern areas', 'skardu', 'hunza', 'swat valley', 'winter snowfall', 'seasonal weather windows']
-    },
-    'F-TRANS-LOCAL-TAXI': {
-        'name': 'Short Urban Taxi Fares (~SAR 20–40 per Trip within Central Holy City Districts)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['taxi', 'taxi fare', 'metered taxi', 'cab', 'short taxi', 'careem', 'uber', 'taxi rides'],
-        'kws': ['sar 20 – sar 40', 'sar 20 to sar 40', 'metered taxi', 'short taxi ride', 'local taxi']
-    },
-    'F-TRANS-LOCAL-TAXI-BUDGET': {
-        'name': 'Incidentals: Occasional Local Taxi Spending Budget (~SAR 150–300 for Itinerary)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['taxi budget', 'occasional local taxi', 'local taxi rides', 'neighborhood transport', 'local transport budget'],
-        'kws': ['sar 150 to sar 300', 'sar 150 – sar 300', 'occasional local taxi rides', 'local neighborhood transport']
-    },
-    'F-TRANS-POLICE-CORDON': {
-        'name': 'Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times',
-        'portal': 'Saudi Traffic Police & Makkah Transport Authority',
-        'subject_nouns': ['police cordon', 'cordon', 'traffic barrier', 'ring road', 'vehicle exclusion', 'traffic diversion', 'traffic police', 'restrict vehicular movement', 'vehicular movement', 'vehicular roads', 'closed to standard traffic'],
-        'kws': ['police cordon', 'traffic diversion', 'central zone closure', 'vehicles are barred', 'restrict vehicular movement', 'closed to standard traffic']
-    },
-    'F-TRANS-TRAIN-FARE': {
-        'name': 'Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two)',
-        'portal': 'Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)',
-        'subject_nouns': ['bullet train', 'train ticket', 'train tickets', 'rail upgrade', 'train fare', 'seat', 'intercity train', 'high-speed rail upgrade', 'high-speed rail option'],
-        'forbidden': ['taxi', 'cab', 'uber'],
-        'kws': ['bullet train tickets', 'train tickets between makkah and madinah', 'rail upgrade', 'sar 150 to sar 250 per seat', 'sar 300 to sar 500 total for two passengers', 'sar 300 to sar 500 for the pair', 'sar 600 to sar 1,000 total for 4 passengers', 'high-speed rail option']
-    },
-    'F-TRANS-TRAIN-HARAMAIN': {
-        'name': 'Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h)',
-        'portal': 'Saudi Railway Company (SAR) (https://sar.hhr.sa)',
-        'subject_nouns': ['high-speed rail', 'bullet train', 'railway', 'travel time', '300 km/h', '2 hours 20 minutes', 'intercity rail'],
-        'kws': ['2 hours 20 minutes', '300 km/h', 'haramain high-speed rail', 'intercity high-speed railway']
-    },
-    'F-TRANS-VEHICLE-TYPE': {
-        'name': 'Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['vehicle', 'hiace', 'coaster', 'gmc', 'sedan', 'bus', 'van', 'fleet', 'ground transport', 'private transport', 'van transfers'],
-        'kws': ['private gmc', 'toyota hiace', 'coaster bus', 'air-conditioned sedan', 'family van', 'private family van transfers']
-    },
-    'F-TRANS-ZIYARAT-TAXI': {
-        'name': 'Private Ziyarat Holy Site Excursion Taxi (~SAR 150–250 per Vehicle)',
-        'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['ziyarat', 'excursion', 'historic sites', 'quba', 'uhud', 'cave of hira', 'mount thawr', 'ziyarat taxi'],
-        'kws': ['sar 150 – sar 250 per vehicle', 'sar 150 to sar 250 per vehicle', 'ziyarat taxi', 'ziyarat excursion']
-    },
-    'F-VACCINE-COVID': {
-        'name': 'COVID-19 Health Directives (Mandatory Certificate Requirement Lifted for Entry)',
-        'portal': 'Saudi Ministry of Health (https://www.moh.gov.sa)',
-        'subject_nouns': ['covid', 'covid-19', 'coronavirus'],
-        'kws': ['covid', 'covid-19', 'coronavirus']
-    },
-    'F-VACCINE-ENTRY-REFUSAL': {
-        'name': 'Health Regulatory Compliance and Border Entry Enforcement (Entry Refusal for Non-Compliance)',
-        'portal': 'Saudi Ministry of Health / Saudi Border Authorities',
-        'subject_nouns': ['refused', 'delayed or refused', 'entry refused', 'boarding denied', 'quarantine', 'entry requirement'],
-        'kws': ['delayed or refused', 'entry may be delayed', 'refused if this requirement']
-    },
-    'F-VACCINE-HAJI-CAMPS': {
-        'name': 'Government Health Counters & Seasonal Haji Camp Vaccination Centers in Pakistan',
-        'portal': 'Ministry of Religious Affairs (Pakistan) / Provincial Health Directorates',
-        'subject_nouns': ['haji camp', 'haji camps', 'seasonal haji', 'health centers', 'vaccination centers'],
-        'kws': ['haji camp', 'haji camps', 'seasonal haji', 'health centers']
-    },
-    'F-VACCINE-MENINGOCOCCAL': {
-        'name': 'Meningococcal ACYW Vaccination (10 Days Prior, 3yr Polysaccharide / 5yr Conjugate)',
-        'portal': 'Saudi Ministry of Health (https://www.moh.gov.sa)',
-        'subject_nouns': ['meningococcal', 'acyw', 'conjugate', 'polysaccharide', 'quadrivalent', 'meningitis'],
-        'kws': ['meningococcal', 'acyw', 'conjugate', 'polysaccharide', 'quadrivalent', 'meningitis']
-    },
-    'F-VACCINE-POLIO': {
-        'name': 'Polio Vaccination Requirement for Travelers from Pakistan (bOPV/IPV & NADRA QR)',
-        'portal': 'Saudi Ministry of Health (https://www.moh.gov.sa) / NADRA NIMS',
-        'subject_nouns': ['polio', 'bopv', 'ipv', 'oral polio', 'nadra polio', 'nims'],
-        'kws': ['polio', 'bopv', 'ipv', 'oral polio', 'nadra polio']
-    },
-    'F-VISA-BILATERAL-ROUTES': {
-        'name': 'Alternative Entry Pathways (GCC Resident Visas, US/UK/Schengen e-Visa Waivers)',
-        'portal': 'Saudi MOFA (https://visa.mofa.gov.sa)',
-        'subject_nouns': ['bilateral', 'gcc resident', 'schengen', 'us visa', 'uk visa', 'visa waiver', 'alternative pathways', 'bilateral requirements'],
-        'kws': ['bilateral', 'diplomatic and bilateral', 'gcc residency', 'us/uk/schengen']
-    },
-    'F-VISA-BIOMETRICS-APP': {
-        'name': 'Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio)',
-        'portal': 'Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)',
-        'subject_nouns': ['biometric', 'biometrics', 'bio app', 'saudi visa bio', 'facial scan', 'fingerprints', 'fingerprint', 'camera sensor', 'app prompts'],
-        'kws': ['saudi visa bio', 'biometric enrollment', 'biometrics app', 'facial biometric', 'fingerprint scans']
-    },
-    'F-VISA-DOCS-PASSPORT-VALIDITY': {
-        'name': 'Mandatory Travel Document Standards (Minimum 6 Months Passport Validity)',
-        'portal': 'Directorate General of Immigration & Passports (DGIP) / IATA',
-        'subject_nouns': ['passport', 'passport validity', 'passport must be valid', '6 months validity', 'validity period', 'blank pages', 'passport is valid', 'passports remain the legal property', 'travel document', 'dgip'],
-        'kws': ['6 months validity', 'six months validity', 'minimum 6 months', 'valid for at least six months', 'dgip parameters']
-    },
-    'F-VISA-ELIGIBILITY-ROUTES': {
-        'name': 'Nusuk Application Channels & Approved Umrah Company Submissions',
-        'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)',
-        'subject_nouns': ['eligibility', 'approved umrah company', 'nusuk package', 'authorized operator', 'facilitator', 'licensed operator', 'travel package', 'nusuk digital platform', 'where eligible'],
-        'kws': ['eligibility', 'nusuk package', 'direct application', 'authorized umrah company', 'qualified tier', 'where eligible']
-    },
-    'F-VISA-FAMILY-VISIT': {
-        'name': 'Electronic Personal & Family Visit Visa Conversion for Umrah Pilgrimage',
-        'portal': 'Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)',
-        'subject_nouns': ['family visit', 'personal visit', 'relative visa', 'host', 'resident invitation', 'family members'],
-        'kws': ['personal visit visa', 'family visit visa', 'saudi host', 'resident invitation', 'family members legally residing']
-    },
-    'F-VISA-FEE-STATUTORY': {
-        'name': 'Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee)',
-        'portal': 'Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)',
-        'subject_nouns': ['visa fee', 'visa tariff', 'tariff', 'surcharge', 'statutory entry tariff', 'government visa fee', 'ministry visa fee', 'statutory fee', 'statutory government visa tariff', 'base ministry visa fee'],
-        'kws': ['sar 300', 'statutory entry tariff', 'baseline statutory fee', 'government visa fee', 'base ministry visa fee', 'statutory government visa tariff']
-    },
-    'F-VISA-HOTEL-VOUCHER': {
-        'name': 'Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers)',
-        'portal': 'Saudi Ministry of Hajj & Umrah / Nusuk Platform',
-        'subject_nouns': ['hotel voucher', 'hotel vouchers', 'hotel booking voucher', 'accommodation voucher', 'brn', 'confirmed lodging', 'travel reservations', 'package bookings', 'confirmed travel reservations'],
-        'kws': ['confirmed hotel booking vouchers', 'hotel reservation voucher', 'brn', 'lodging confirmation voucher', 'confirmed travel reservations']
-    },
-    'F-VISA-INSURANCE-CUT': {
-        'name': 'Mandatory Health Insurance Premium & Coverage (Reported 63% Fee Reduction)',
-        'portal': 'Saudi Council of Health Insurance (CHI) / Nusuk (https://www.nusuk.sa)',
-        'subject_nouns': ['insurance', 'medical policy', 'health insurance', 'chi', 'medical coverage'],
-        'kws': ['insurance', 'sar 87', 'sr 87', '63%', 'medical policy', 'compulsory medical insurance']
-    },
-    'F-VISA-NATIONWIDE-TRAVEL': {
-        'name': 'Unrestricted Domestic Travel Rights Under Umrah Visas (Access to All Saudi Cities)',
-        'portal': 'Saudi Ministry of Interior / Ministry of Hajj & Umrah',
-        'subject_nouns': ['nationwide', 'domestic travel', 'travel across all saudi provinces', 'any city', 'all provinces'],
-        'kws': ['domestic travel across all provinces', 'travel nationwide', 'visit any saudi city']
-    },
-    'F-VISA-PHOTO-SPEC': {
-        'name': 'Mandatory Visa Photograph Criteria (White Background, 70%–80% Facial Coverage)',
-        'portal': 'Saudi MOFA / DGIP Pakistan',
-        'subject_nouns': ['photograph', 'photo', 'facial exposure', 'white background', 'passport photograph', 'photographs'],
-        'kws': ['solid white background', '70% to 80% facial exposure', 'passport photographs', 'facial coverage']
-    },
-    'F-VISA-PORTAL-FEE': {
-        'name': 'Electronic Visa Platform & Enjaz Processing Charges',
-        'portal': 'Saudi MOFA / Enjaz Portal',
-        'subject_nouns': ['portal fee', 'portal charge', 'enjaz', 'platform processing', 'digital processing fee', 'service charges', 'administrative fees', 'platform charges'],
-        'kws': ['portal charge', 'platform charges', 'enjaz', 'portal fee', 'digital archive', 'platform processing charges']
-    },
-    'F-VISA-PROCESSING-TIME': {
-        'name': 'Visa Application Turnaround & Seasonal Operational Timelines',
-        'portal': 'Nusuk Portal (https://www.nusuk.sa) / Authorized Umrah Companies',
-        'subject_nouns': ['processing time', 'turnaround', 'working days', 'issuance timeline', 'monitoring the application', 'visa grant notification', 'submitting your documentation at least 2 to 3 weeks before travel', 'lead time', 'lead times', 'processing timeline', 'processing timelines'],
-        'kws': ['processing time', 'turnaround', 'working days', 'processing timeline', 'issuance timeline', '2 to 3 weeks before travel']
-    },
-    'F-VISA-SINGLE-WINDOW': {
-        'name': 'Single-Entry Umrah Visa Entry Window (30 Days from Issuance Date)',
-        'portal': 'Nusuk Portal (https://www.nusuk.sa) / Saudi MOFA',
-        'subject_nouns': ['entry window', 'single-entry', '30 days from issuance', '30-day window', 'issuance date'],
-        'kws': ['30 days from issuance', '30-day window', '30 days from date of issuance', 'entry window']
-    },
-    'F-VISA-STAY-DURATION': {
-        'name': 'Umrah Visa Permitted Stay Duration (Up to 90 Days Continuous)',
-        'portal': 'Nusuk Portal (https://www.nusuk.sa) / Saudi Ministry of Hajj & Umrah',
-        'subject_nouns': ['stay duration', 'length of stay', '90 days stay', 'continuous stay', 'up to 90 days'],
-        'kws': ['90 days stay', 'stay of up to 90 days', 'continuous stay of up to 90 days', 'up to 90 days']
-    },
-    'F-VISA-STOPOVER-TRANSIT': {
-        'name': 'Complimentary 96-Hour Stopover/Transit Visa via National Carriers (Saudia / Flynas)',
-        'portal': 'Saudia Airlines (https://www.saudia.com) / Saudi MOFA',
-        'subject_nouns': ['stopover', 'transit visa', '96 hours', '96-hour', 'transit passengers', 'stopover transit'],
-        'kws': ['stopover visa', 'transit visa', '96 hours', '96-hour', 'transit passengers']
-    },
-    'F-VISA-TOURIST-RULES': {
-        'name': '1-Year Multiple-Entry Tourist/Umrah Visa Parameters (365 Days Validity)',
-        'portal': 'Saudi Tourism Authority / MOFA (https://visa.mofa.gov.sa)',
-        'subject_nouns': ['tourist visa', 'tourist visas', 'multiple-entry', '1-year multiple', '365 days', 'tourist e-visa', 'tourist e-visas'],
-        'kws': ['multiple-entry', '1-year multiple-entry', '365 days validity', 'tourist e-visa']
-    },
-    'F-VISA-TRANSPORT-VOUCHER': {
-        'name': 'Intercity Ground Transportation Voucher Requirements for Land Transfers',
-        'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)',
-        'subject_nouns': ['transport voucher', 'transportation vouchers', 'transfer confirmation', 'bus voucher'],
-        'kws': ['transportation vouchers', 'bus transfer confirmation', 'intercity transport confirmations']
-    },
-    'F-VISA-WOMEN-MAHRAM-RULE': {
-        'name': 'Female Pilgrims Legal Mahram Exemptions (Women of All Ages Permitted)',
-        'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)',
-        'subject_nouns': ['women', 'female', 'mahram', 'without a mahram', 'independent female'],
-        'kws': ['without a mahram', 'women of all ages', 'female pilgrims traveling', 'mahram requirement']
-    },
-    'F-WEATHER-TEMPERATURES': {
-        'name': 'Holy Cities Climatic Ranges & Seasonal Ambient Temperatures (Makkah & Madinah NCM Records)',
-        'portal': 'Saudi National Center for Meteorology (NCM) (https://ncm.gov.sa)',
-        'subject_nouns': ['temperature', 'temperatures', 'weather', 'celsius', '°c', 'degrees', 'climate', 'heat'],
-        'kws': ['42°c', '22°c', '28°c', '30°c', '36°c', '34°c', '40°c', 'temperatures in makkah']
-    },
-    'F-ZAMZAM-ALLOWANCE': {
-        'name': 'Mandatory Zamzam Water Export Regulations (5-Liter Factory Sealed Bottle per Pilgrim)',
-        'portal': 'Saudi General Authority of Civil Aviation (GACA) / Operating Airlines',
-        'subject_nouns': ['zamzam', '5-liter', '5l', 'zamzam policy', 'holy water'],
-        'kws': ['zamzam', '5-liter bottle', '5l bottle of zamzam', 'sealed zamzam']
-    },
-    # Page-Specific Confirmations
-    'P-LEGAL-PASSPORT-WITHHOLDING': {
-        'name': 'Passport Custody & Unlawful Withholding Advisory (FIA & Local Law Enforcement Reporting)',
-        'portal': 'Government of Pakistan / Federal Investigation Agency (FIA)',
-        'subject_nouns': ['passport', 'passports', 'withholding', 'fia', 'law enforcement', 'unlawful'],
-        'kws': ['withholding a pilgrim\'s passport', 'fia', 'law enforcement']
-    },
-    'P-RAMADAN-TARAWEEH': {
-        'name': 'Ramadan Congregational Taraweeh & Tahajjud Operational Timing Announcements',
-        'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
-        'subject_nouns': ['taraweeh', 'tahajjud', 'announcement', 'format and timings', 'haramain authorities', 'prayer schedules'],
-        'kws': ['taraweeh format and timings', 'haramain authorities', 'general authority']
-    },
-    'P-VACCINE-POLIO-INTERVAL': {
-        'name': 'Polio Vaccination Regulatory Interval & Airline Boarding Compliance Verification',
-        'portal': 'Saudi Ministry of Health / Operating Airlines Boarding Directives',
-        'subject_nouns': ['polio', 'regulatory interval', 'boarding check', 'airline boarding', 'proof of vaccination upon entry'],
-        'kws': ['regulatory interval', 'airline boarding check', 'proof of vaccination upon entry']
-    }
-}
+# Canonical Granular Fact Categories with truthful authorities, subject nouns, and specific actions
+FACT_CATEGORIES = {'F-AIRLINE-BAGGAGE-ALLOWANCE': {'name': 'Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin)', 'portal': 'Operating Airlines (PIA, Saudia, Airblue, Serene)', 'subject_nouns': ['baggage', 'luggage', 'kg', 'weight allowance', 'checked bag', 'checked luggage', 'cabin bag', 'baggage allowance'], 'kws': ['baggage allowance', 'checked baggage', 'hand baggage', 'cabin baggage', '40kg', '30kg', '7kg of cabin'], 'action': 'Ask operating airline ticketing desk to confirm the current checked and cabin baggage allowance for this booking class.'}, 'F-AIRLINE-CABIN-PROHIBITIONS': {'name': 'Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited)', 'portal': 'Pakistan Civil Aviation Authority (CAA) / Operating Airlines', 'subject_nouns': ['sharp objects', 'scissors', 'nail clippers', 'razor', 'hand luggage', 'cabin baggage', 'security regulations', 'aviation security', 'prohibit scissors'], 'kws': ['scissors', 'nail clippers', 'sharp objects', 'razors', 'cabin bag restrictions', 'hand luggage for cutting hair'], 'action': 'Check Civil Aviation Authority security circulars to confirm prohibited items in cabin hand luggage before passenger packing.'}, 'F-AIRLINE-INFANT-FARE': {'name': 'Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat)', 'portal': 'IATA Passenger Tariff Standards / Operating Airlines', 'subject_nouns': ['infant', 'baby', 'toddler', 'under 2 years', 'child fare', 'lap child', 'infants under 2'], 'kws': ['infant fare', 'infants under 2', 'lap child', 'bassinet', 'discounted infant'], 'action': 'Ask airline reservation department to confirm the exact infant ticket tariff and lap-seating policy for this route.'}, 'F-AIRLINE-OPERATORS-PAK': {'name': 'Operating Direct & Transit Carriers on Pakistan-Saudi Arabia Flight Corridors', 'portal': 'Pakistan Civil Aviation Authority (CAA) / Operating Airlines', 'subject_nouns': ['airline', 'airlines', 'flight', 'flights', 'pia', 'saudia', 'serene', 'airblue', 'flynas', 'carriers'], 'kws': ['pakistan international airlines', 'pia', 'saudia', 'airblue', 'serene air', 'flynas'], 'action': 'Consult Pakistan CAA flight schedules to verify operating direct and transit flight corridors between Pakistan and Saudi airports.'}, 'F-AIRLINE-PNR-VERIFICATION': {'name': 'Passenger Name Record (PNR) 6-Character Airline Booking Verification', 'portal': 'Global Airline Distribution Systems / Operating Airlines', 'subject_nouns': ['pnr', 'booking reference', 'e-ticket', 'eticket', 'airline ticket', 'passenger name record'], 'kws': ['pnr', 'passenger name record', '6-character', 'manage booking', 'airline portal'], 'action': 'Ask the issuing consolidator to provide a verifiable six-character PNR retrievable on the airline official portal.'}, 'F-EXPENSE-LAUNDRY': {'name': 'Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['laundry', 'wash', 'washing', 'pressing', 'dry clean', 'clothes', 'laundromats', 'laundry services'], 'kws': ['laundry', 'washing and pressing', 'laundromat', 'pressing of cotton clothes', 'neighborhood laundry'], 'action': 'Ask neighborhood laundry contractors or hotel front desks to confirm current wash and pressing tariffs per bag.'}, 'F-EXPENSE-POCKET-MONEY': {'name': 'Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['pocket money', 'spending cash', 'incidentals', 'incidental spending', 'living expenses', 'cash reserves', 'outlay', 'incidental expenses'], 'kws': ['sar 2,000 to sar 3,000', 'sar 2,000 – sar 3,000', 'pocket money', 'contingency reserve', 'spending money', 'outlay'], 'action': 'Consult ground handling coordinators to confirm recommended out-of-pocket spending cash benchmarks for food and miscellaneous expenses.'}, 'F-EXPENSE-SIM-CARD': {'name': 'Incidentals: Saudi Tourist Mobile SIM Card & Data Package (~SAR 60–100 for 10GB–25GB)', 'portal': 'Saudi Communications, Space & Technology Commission (CST) / Telecom Operators (STC, Mobily, Zain)', 'subject_nouns': ['sim card', 'sim cards', 'sim', 'mobile data', 'stc', 'mobily', 'zain', 'data package', 'local sim', 'telecom'], 'kws': ['sar 60 – sar 100', 'sar 60 to sar 100', 'sim card', 'mobile data', 'stc', 'mobily', 'zain'], 'action': 'Check Saudi CST telecommunication operator schedules to confirm package prices for 10GB to 25GB tourist data SIMs.'}, 'F-FLIGHT-DURATION-PAK-KSA': {'name': 'Air Flight Durations (Direct ~4.5–5.5 Hours, Connecting ~8–14 Hours)', 'portal': 'Operating Airlines (PIA, Saudia, Airblue, Serene)', 'subject_nouns': ['flight duration', 'flying time', 'direct flight', 'connecting flight', 'hours non-stop', 'layover', 'hours'], 'kws': ['4.5 to 5.5 hours', '8 to 14 hours', 'direct flight time', 'layover duration', 'non-stop flying time'], 'action': 'Check published airline timetable listings to confirm scheduled non-stop and connecting flying times between Pakistan and Saudi Arabia.'}, 'F-HOTEL-CHECKIN-TIME': {'name': 'Standard Hotel Hospitality Operational Schedules (Check-in ~4:00 PM / Checkout ~12:00 PM)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['check-in', 'checkout', 'hotel timing', 'room access', 'reception', 'arrival time', 'hotel check-in'], 'kws': ['check-in time', 'standard check-in', '4:00 pm', '12:00 pm', '12:00 noon checkout'], 'action': 'Ask the contracted hotel hospitality manager to confirm standard check-in and checkout times for arriving Pakistani groups.'}, 'F-HOTEL-DIST-FRONTAGE': {'name': 'Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m)', 'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list", 'subject_nouns': ['front courtyard', 'frontage', '0m', '100m', '300m', 'step-out', 'front-row', 'immediate courtyard', 'hotel distance', 'distance to haram', 'lobby'], 'kws': ['0m – 150m', '0m to 150m', 'direct step-out access', 'immediate courtyard perimeter', 'stepping directly from the lobby'], 'action': 'Verify Google Maps walking measurements and hotel contract exhibits to confirm courtyard frontage walking distance to the Haram.'}, 'F-HOTEL-DIST-SHUTTLE': {'name': 'Economy / Shuttle Accommodations (800m–2,500m with Dedicated Transit Bus)', 'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list", 'subject_nouns': ['shuttle', 'bus transit', 'transit bus', '800m', '1,200m', '2,500m', 'shuttle service', 'hotel bus'], 'kws': ['800m – 1,800m', '1,200m – 2,500m', 'shuttle bus', 'bus transit', 'hotel shuttle service', 'complimentary shuttle'], 'action': 'Ask the shuttle fleet operator to confirm round-the-clock bus timetable frequencies between the hotel and outer transit terminal.'}, 'F-HOTEL-DIST-WALKING': {'name': 'Standard Walking Category Accommodations (250m–900m / 4–14 Minute Walk)', 'portal': "Measure per actual hotel on Google Maps; owner's contracted hotel list", 'subject_nouns': ['walk', 'walking', 'walkway', 'walkways', 'meters', 'walking distance', '250m', '500m', '900m', 'minutes from haram', 'distance estimates'], 'kws': ['250m – 500m', '500m – 900m', 'min walk', 'minute walk', 'walking distance', 'distance estimates'], 'action': 'Ask the Makkah hotel supplier for the current walking distance and pedestrian pathway duration to the Haram perimeter.'}, 'F-HOTEL-HOTLINE-930': {'name': 'Saudi Ministry of Tourism Hospitality Consumer Complaint Line (Toll-Free 930)', 'portal': 'Saudi Ministry of Tourism (https://mt.gov.sa)', 'subject_nouns': ['930', 'hotline', 'tourism ministry', 'consumer complaint', 'hospitality violation', 'tourist helpline'], 'kws': ['930', 'ministry hotline', 'hospitality violation', 'call 930'], 'action': 'Check Saudi Ministry of Tourism regulatory publications to confirm the active toll-free consumer complaint hotline number.'}, 'F-LEGAL-REGULATORY-PAK': {'name': 'Statutory Pakistani Corporate Registrations (SECP, FBR NTN / ATL, Provincial DTS)', 'portal': 'Securities & Exchange Commission of Pakistan / FBR / Provincial DTS', 'subject_nouns': ['secp', 'fbr', 'dts', 'ntn', 'active taxpayer', 'tourist services', 'regulatory registration', 'corporate registrations'], 'kws': ['secp', 'fbr', 'dts', 'active taxpayer list', 'department of tourist services', 'national tax number', 'fia'], 'action': 'Verify corporate registration records with SECP, FBR Active Taxpayer List, and provincial Department of Tourist Services directorates.'}, 'F-MEAL-BUDGET-ECONOMY': {'name': 'Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['meal', 'meals', 'dining', 'food', 'sustenance', 'breakfast', 'lunch', 'dinner', 'eatery', 'eateries'], 'kws': ['sar 35 – sar 60', 'sar 35 to sar 60', 'daily sustenance', 'local eateries', 'wholesome meals'], 'action': 'Ask catering service suppliers or local cafeteria vendors to confirm typical daily meal expenditure benchmarks for budget pilgrims.'}, 'F-MEAL-BUDGET-STANDARD': {'name': 'Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['meal', 'meals', 'dining', 'food', 'restaurant', 'restaurants', 'sit-down', 'standard meals', 'lunch', 'dinner', 'breakfast', 'buffet', 'buffets', 'daily incidentals'], 'kws': ['sar 70 – sar 120', 'sar 70 to sar 120', 'sit-down restaurants', 'family dining establishments'], 'action': 'Ask family restaurant vendors in Makkah and Madinah to confirm average per-person daily dining allowances.'}, 'F-MEAL-BUDGET-PREMIUM': {'name': 'Daily Sustenance: Star-Rated Hotel Buffet Dining (~SAR 150–250 per Person per Day)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['buffet', 'buffets', 'hotel dining', 'premium dining', 'hotel breakfast buffet', 'fine dining'], 'kws': ['sar 150 – sar 250', 'sar 150 to sar 250', 'hotel buffet breakfast', 'hotel dining', 'international buffet'], 'action': 'Ask star-rated hotel dining management to confirm published rates for daily international breakfast and dinner buffets.'}, 'F-MOSQUE-JUMMAH-TIMING': {'name': 'Friday Congregational Arrival Advisory (Arrive by 9:30 AM – 10:00 AM Before Shaded Courtyards Fill)', 'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)', 'subject_nouns': ['jummah', 'friday prayer', 'khutbah', 'adhan', 'congregation fills', 'courtyard filled', '9:30 am', '10:00 am'], 'kws': ['jummah', 'friday prayers', '9:30 am', '10:00 am', 'friday congregation'], 'action': 'Check General Authority for the Two Holy Mosques advisories to confirm recommended Friday prayer courtyard arrival times.'}, 'F-MOSQUE-STROLLER-POLICY': {'name': 'Two Holy Mosques Stroller, Wheelchair, and Mataf Access Regulations', 'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)', 'subject_nouns': ['stroller', 'strollers', 'pram', 'wheelchair', 'mataf floor', 'ground floor mataf'], 'kws': ['stroller', 'baby stroller', 'wheelchair access', 'ground-floor mataf area', 'prams are restricted'], 'action': 'Consult Haramain mosque security directives to confirm current stroller and wheelchair access rules on the central Mataf floor.'}, 'F-MOSQUE-TAHAJJUD-TIMING': {'name': 'Voluntary Night Prayer (Tahajjud) & Late-Night Tawaf Timing Parameters', 'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)', 'subject_nouns': ['tahajjud', 'qiyam', 'tarawih', 'night prayer', 'last ten nights', 'congregation', 'voluntary tawaf during late night'], 'kws': ['tahajjud', 'qiyam al-layl', 'tarawih', 'last ten nights of ramadan', 'night prayer schedules', 'between 1:00 am and 3:30 am'], 'action': 'Consult Two Holy Mosques operational schedules to confirm Tahajjud night prayer congregation timings and gate access.'}, 'F-RAMADAN-BOOKING-WINDOW': {'name': 'Ramadan Booking Lead Time Advisory (Finalize Arrangements 8 to 12 Weeks in Advance Due to Peak Demand)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['booking in advance', 'months in advance', 'reservation window', 'ramadan booking', 'peak season booking', '8 to 12 weeks', 'weeks before the start of the month'], 'kws': ['8 to 12 weeks', 'reserve in advance', 'booking in advance'], 'action': 'Ask Saudi accommodation aggregators to confirm reservation cutoff windows and advance booking deadlines for Ramadan season.'}, 'F-RAMADAN-ITIKAF-NUSUK': {'name': "Two Holy Mosques Ramadan I'tikaf Registration Requirements via Nusuk Platform", 'portal': 'General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)', 'subject_nouns': ["i'tikaf", 'itikaf', 'seclusion', 'nusuk registration', 'itikaf permit'], 'kws': ["i'tikaf", 'itikaf', 'nusuk itikaf', 'formal registration on the nusuk portal'], 'action': 'Check the Nusuk digital portal to confirm official registration opening dates and permit quotas for Ramadan Itikaf.'}, 'F-RAWDAH-PERMIT-NUSUK': {'name': 'Rawdah ash-Sharifah Visitation Permit Quotas (One Booking per 365 Days via Nusuk)', 'portal': 'General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)', 'subject_nouns': ['rawdah', 'riyazul jannah', 'visitation permit', 'nusuk permit', 'appointment slot', 'rawdah permit', 'quota rules'], 'kws': ['rawdah', 'riyazul jannah', 'once every 365 days', 'nusuk permit', 'appointment slot'], 'action': 'Check official Nusuk application guidelines to confirm Rawdah ash-Sharifah appointment slots and annual visitation permit rules.'}, 'F-RAWDAH-WOMEN-TIMINGS': {'name': 'Rawdah ash-Sharifah Designated Female Visitation Hours (Morning & Evening Intervals)', 'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)', 'subject_nouns': ['women', 'female', 'visiting intervals', 'morning session', 'evening session', 'rawdah timings'], 'kws': ['female visiting intervals', 'morning and late evening windows', "women's rawdah timings", 'female pilgrims enter'], 'action': 'Consult Two Holy Mosques announcements to verify designated morning and evening visitation hours for female pilgrims.'}, 'F-SAUDI-ELECTRIC-GRID': {'name': 'Saudi Electrical Standard Specifications (220V, 60Hz, British Type-G Three-Pin Sockets)', 'portal': 'Saudi Standards, Metrology and Quality Organization (SASO)', 'subject_nouns': ['voltage', '220v', '60hz', 'socket', 'plug', 'type g', 'three-pin', 'adapter', 'electric'], 'kws': ['220v', '60hz', 'type g', 'three-pin rectangular', 'british standard plug'], 'action': 'Check SASO technical specifications to confirm Saudi national electrical voltage standards and British Type-G plug configurations.'}, 'F-SEASON-LUNAR-CYCLE': {'name': 'Islamic Lunar Calendar Seasonal Variation (~11 Days Earlier Each Solar Year)', 'portal': 'Saudi Ministry of Hajj & Umrah / Umm al-Qura Calendar (https://www.ummulqura.org.sa)', 'subject_nouns': ['lunar calendar', 'solar year', 'saudi calendar', 'lunar window', '11 days earlier', 'shifts earlier', 'islamic calendar', 'lunar year', 'shifts approximately 11 days', 'lunar month'], 'kws': ['11 days earlier', 'shifts approximately 11 days', 'lunar calendar', 'saudi calendar', 'solar year', 'lunar window'], 'action': 'Consult Umm al-Qura calendar authorities to verify annual lunar date shifts and seasonal Islamic month alignments.'}, 'F-SEASON-HAJJ-PAUSE': {'name': 'Pre-Hajj Umrah Operational Pause & Border Closure Directives (Shawwal/Dhul Qadah Cutoff)', 'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)', 'subject_nouns': ['hajj pause', 'umrah pause', 'season closure', 'border closure', 'hajj season', 'closed for several weeks', 'visa pause', 'hajj cutoff', 'paused', 'pause', 'blackout during hajj season'], 'kws': ['pre-hajj closure', 'umrah visa issuance closes', 'closed for several weeks', 'annual hajj cutoff', 'dhul qadah', 'blackout during hajj season'], 'action': 'Check Saudi Ministry of Hajj circulars to confirm the seasonal Umrah visa suspension and border closure dates.'}, 'F-TOUR-DOMESTIC-SEASON': {'name': 'Pakistan Domestic Tourism Seasonal Windows (Northern Areas May–October, Snow Tours Winter)', 'portal': 'Pakistan Tourism Development Corporation (PTDC)', 'subject_nouns': ['northern areas', 'skardu', 'hunza', 'swat', 'monsoon', 'seasonal window', 'domestic tour', 'expeditions', 'summer season', 'winter tourism', 'autumn', 'may through october', 'mountain passes'], 'kws': ['may to october', 'northern areas', 'skardu', 'hunza', 'swat valley', 'winter snowfall', 'seasonal weather windows'], 'action': 'Check PTDC regional tourism directives to confirm seasonal road accessibility windows for northern Pakistan travel itineraries.'}, 'F-TRANS-LOCAL-TAXI': {'name': 'Short Urban Taxi Fares (~SAR 20–40 per Trip within Central Holy City Districts)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['taxi', 'taxi fare', 'metered taxi', 'cab', 'short taxi', 'careem', 'uber', 'taxi rides'], 'kws': ['sar 20 – sar 40', 'sar 20 to sar 40', 'metered taxi', 'short taxi ride', 'local taxi'], 'action': 'Ask local transportation dispatchers in Makkah to confirm standard short-distance metered taxi rates between neighborhoods.'}, 'F-TRANS-LOCAL-TAXI-BUDGET': {'name': 'Incidentals: Occasional Local Taxi Spending Budget (~SAR 150–300 for Itinerary)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['taxi budget', 'occasional local taxi', 'local taxi rides', 'neighborhood transport', 'local transport budget'], 'kws': ['sar 150 to sar 300', 'sar 150 – sar 300', 'occasional local taxi rides', 'local neighborhood transport'], 'action': 'Consult ground transport coordinators to confirm recommended total taxi budget allocations for incidental city transit.'}, 'F-TRANS-POLICE-CORDON': {'name': 'Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times', 'portal': 'Saudi Traffic Police & Makkah Transport Authority', 'subject_nouns': ['police cordon', 'cordon', 'traffic barrier', 'ring road', 'vehicle exclusion', 'traffic diversion', 'traffic police', 'restrict vehicular movement', 'vehicular movement', 'vehicular roads', 'closed to standard traffic'], 'kws': ['police cordon', 'traffic diversion', 'central zone closure', 'vehicles are barred', 'restrict vehicular movement', 'closed to standard traffic'], 'action': 'Check Makkah traffic police bulletins to confirm vehicle exclusion cordon timings and street closures during prayer intervals.'}, 'F-TRANS-TRAIN-FARE': {'name': 'Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two)', 'portal': 'Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)', 'subject_nouns': ['bullet train', 'train ticket', 'train tickets', 'rail upgrade', 'train fare', 'seat', 'intercity train', 'high-speed rail upgrade', 'high-speed rail option'], 'forbidden': ['taxi', 'cab', 'uber'], 'kws': ['bullet train tickets', 'train tickets between makkah and madinah', 'rail upgrade', 'sar 150 to sar 250 per seat', 'sar 300 to sar 500 total for two passengers', 'sar 300 to sar 500 for the pair', 'sar 600 to sar 1,000 total for 4 passengers', 'high-speed rail option'], 'action': 'Check the official Haramain High-Speed Railway booking portal to confirm current one-way and round-trip seat tariffs.'}, 'F-TRANS-TRAIN-HARAMAIN': {'name': 'Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h)', 'portal': 'Saudi Railway Company (SAR) (https://sar.hhr.sa)', 'subject_nouns': ['high-speed rail', 'bullet train', 'railway', 'travel time', '300 km/h', '2 hours 20 minutes', 'intercity rail'], 'kws': ['2 hours 20 minutes', '300 km/h', 'haramain high-speed rail', 'intercity high-speed railway'], 'action': 'Verify Saudi Railway Company operational bulletins to confirm train traveling times and commercial speed limits.'}, 'F-TRANS-VEHICLE-TYPE': {'name': 'Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['vehicle', 'hiace', 'coaster', 'gmc', 'sedan', 'bus', 'van', 'fleet', 'ground transport', 'private transport', 'van transfers'], 'kws': ['private gmc', 'toyota hiace', 'coaster bus', 'air-conditioned sedan', 'family van', 'private family van transfers'], 'action': 'Ask ground fleet management to confirm vehicle specifications and seating capacities for sedans, vans, and coaches.'}, 'F-TRANS-ZIYARAT-TAXI': {'name': 'Private Ziyarat Holy Site Excursion Taxi (~SAR 150–250 per Vehicle)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['ziyarat', 'excursion', 'historic sites', 'quba', 'uhud', 'cave of hira', 'mount thawr', 'ziyarat taxi'], 'kws': ['sar 150 – sar 250 per vehicle', 'sar 150 to sar 250 per vehicle', 'ziyarat taxi', 'ziyarat excursion'], 'action': 'Ask excursion transport operators to confirm typical private vehicle rates for holy site Ziyarat tours.'}, 'F-VACCINE-COVID': {'name': 'COVID-19 Health Directives (Mandatory Certificate Requirement Lifted for Entry)', 'portal': 'Saudi Ministry of Health (https://www.moh.gov.sa)', 'subject_nouns': ['covid', 'covid-19', 'coronavirus'], 'kws': ['covid', 'covid-19', 'coronavirus'], 'action': 'Check Saudi Ministry of Health entry regulations to confirm current COVID-19 immunization and testing mandates.'}, 'F-VACCINE-ENTRY-REFUSAL': {'name': 'Health Regulatory Compliance and Border Entry Enforcement (Entry Refusal for Non-Compliance)', 'portal': 'Saudi Ministry of Health / Saudi Border Authorities', 'subject_nouns': ['refused', 'delayed or refused', 'entry refused', 'boarding denied', 'quarantine', 'entry requirement'], 'kws': ['delayed or refused', 'entry may be delayed', 'refused if this requirement'], 'action': 'Check Saudi border health inspection circulars to confirm vaccination verification procedures and entry denial policies.'}, 'F-VACCINE-HAJI-CAMPS': {'name': 'Government Health Counters & Seasonal Haji Camp Vaccination Centers in Pakistan', 'portal': 'Ministry of Religious Affairs (Pakistan) / Provincial Health Directorates', 'subject_nouns': ['haji camp', 'haji camps', 'seasonal haji', 'health centers', 'vaccination centers'], 'kws': ['haji camp', 'haji camps', 'seasonal haji', 'health centers'], 'action': 'Consult Ministry of Religious Affairs notices to confirm seasonal government Haji camp vaccination center operating schedules.'}, 'F-VACCINE-MENINGOCOCCAL': {'name': 'Meningococcal ACYW Vaccination (10 Days Prior, 3yr Polysaccharide / 5yr Conjugate)', 'portal': 'Saudi Ministry of Health (https://www.moh.gov.sa)', 'subject_nouns': ['meningococcal', 'acyw', 'conjugate', 'polysaccharide', 'quadrivalent', 'meningitis'], 'kws': ['meningococcal', 'acyw', 'conjugate', 'polysaccharide', 'quadrivalent', 'meningitis'], 'action': 'Check Saudi Ministry of Health directives to verify valid Meningococcal ACYW vaccine certificate timing and duration rules.'}, 'F-VACCINE-POLIO': {'name': 'Polio Vaccination Requirement for Travelers from Pakistan (bOPV/IPV & NADRA QR)', 'portal': 'Saudi Ministry of Health (https://www.moh.gov.sa) / NADRA NIMS', 'subject_nouns': ['polio', 'bopv', 'ipv', 'oral polio', 'nadra polio', 'nims'], 'kws': ['polio', 'bopv', 'ipv', 'oral polio', 'nadra polio'], 'action': 'Check official health ministry bulletins to confirm mandatory oral polio vaccination requirements for travelers departing Pakistan.'}, 'F-VISA-BILATERAL-ROUTES': {'name': 'Alternative Entry Pathways (GCC Resident Visas, US/UK/Schengen e-Visa Waivers)', 'portal': 'Saudi MOFA (https://visa.mofa.gov.sa)', 'subject_nouns': ['bilateral', 'gcc resident', 'schengen', 'us visa', 'uk visa', 'visa waiver', 'alternative pathways', 'bilateral requirements'], 'kws': ['bilateral', 'diplomatic and bilateral', 'gcc residency', 'us/uk/schengen'], 'action': 'Check Saudi MOFA visa regulations to confirm entry requirements and eligibility for GCC residents and Western visa holders.'}, 'F-VISA-BIOMETRICS-APP': {'name': 'Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio)', 'portal': 'Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)', 'subject_nouns': ['biometric', 'biometrics', 'bio app', 'saudi visa bio', 'facial scan', 'fingerprints', 'fingerprint', 'camera sensor', 'app prompts'], 'kws': ['saudi visa bio', 'biometric enrollment', 'biometrics app', 'facial biometric', 'fingerprint scans'], 'action': 'Check Saudi MOFA technical guides to confirm smartphone biometric enrollment requirements via the Saudi Visa Bio app.'}, 'F-VISA-DOCS-PASSPORT-VALIDITY': {'name': 'Mandatory Travel Document Standards (Minimum 6 Months Passport Validity)', 'portal': 'Directorate General of Immigration & Passports (DGIP) / IATA', 'subject_nouns': ['passport', 'passport validity', 'passport must be valid', '6 months validity', 'validity period', 'blank pages', 'passport is valid', 'passports remain the legal property', 'travel document', 'dgip'], 'kws': ['6 months validity', 'six months validity', 'minimum 6 months', 'valid for at least six months', 'dgip parameters'], 'action': 'Check Directorate General of Immigration & Passports rules to confirm minimum six months passport validity requirements.'}, 'F-VISA-ELIGIBILITY-ROUTES': {'name': 'Nusuk Application Channels & Approved Umrah Company Submissions', 'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)', 'subject_nouns': ['eligibility', 'approved umrah company', 'nusuk package', 'authorized operator', 'facilitator', 'licensed operator', 'travel package', 'nusuk digital platform', 'where eligible'], 'kws': ['eligibility', 'nusuk package', 'direct application', 'authorized umrah company', 'qualified tier', 'where eligible'], 'action': 'Check Nusuk platform documentation to verify eligible application channels and authorized pilgrimage visa processing routes.'}, 'F-VISA-FAMILY-VISIT': {'name': 'Electronic Personal & Family Visit Visa Conversion for Umrah Pilgrimage', 'portal': 'Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)', 'subject_nouns': ['family visit', 'personal visit', 'relative visa', 'host', 'resident invitation', 'family members'], 'kws': ['personal visit visa', 'family visit visa', 'saudi host', 'resident invitation', 'family members legally residing'], 'action': 'Check Saudi Ministry of Foreign Affairs portals to confirm procedures for performing Umrah on personal and family visit visas.'}, 'F-VISA-FEE-STATUTORY': {'name': 'Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee)', 'portal': 'Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)', 'subject_nouns': ['visa fee', 'visa tariff', 'tariff', 'surcharge', 'statutory entry tariff', 'government visa fee', 'ministry visa fee', 'statutory fee', 'statutory government visa tariff', 'base ministry visa fee'], 'kws': ['sar 300', 'statutory entry tariff', 'baseline statutory fee', 'government visa fee', 'base ministry visa fee', 'statutory government visa tariff'], 'action': 'Check official Saudi government gazettes to confirm baseline statutory ministry visa fees and mandatory service surcharges.'}, 'F-VISA-HOTEL-VOUCHER': {'name': 'Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers)', 'portal': 'Saudi Ministry of Hajj & Umrah / Nusuk Platform', 'subject_nouns': ['hotel voucher', 'hotel vouchers', 'hotel booking voucher', 'accommodation voucher', 'brn', 'confirmed lodging', 'travel reservations', 'package bookings', 'confirmed travel reservations'], 'kws': ['confirmed hotel booking vouchers', 'hotel reservation voucher', 'brn', 'lodging confirmation voucher', 'confirmed travel reservations'], 'action': 'Ask Saudi accommodation suppliers to confirm generated BRN codes and confirmed lodging vouchers for visa issuance.'}, 'F-VISA-INSURANCE-CUT': {'name': 'Mandatory Health Insurance Premium & Coverage (Reported 63% Fee Reduction)', 'portal': 'Saudi Council of Health Insurance (CHI) / Nusuk (https://www.nusuk.sa)', 'subject_nouns': ['insurance', 'medical policy', 'health insurance', 'chi', 'medical coverage'], 'kws': ['insurance', 'sar 87', 'sr 87', '63%', 'medical policy', 'compulsory medical insurance'], 'action': 'Check Council of Health Insurance announcements to verify compulsory health insurance policy premium rates and coverage.'}, 'F-VISA-NATIONWIDE-TRAVEL': {'name': 'Unrestricted Domestic Travel Rights Under Umrah Visas (Access to All Saudi Cities)', 'portal': 'Saudi Ministry of Interior / Ministry of Hajj & Umrah', 'subject_nouns': ['nationwide', 'domestic travel', 'travel across all saudi provinces', 'any city', 'all provinces'], 'kws': ['domestic travel across all provinces', 'travel nationwide', 'visit any saudi city'], 'action': 'Check Saudi Ministry of Interior directives to confirm domestic travel permissions for Umrah visa holders across all provinces.'}, 'F-VISA-PHOTO-SPEC': {'name': 'Mandatory Visa Photograph Criteria (White Background, 70%–80% Facial Coverage)', 'portal': 'Saudi MOFA / DGIP Pakistan', 'subject_nouns': ['photograph', 'photo', 'facial exposure', 'white background', 'passport photograph', 'photographs'], 'kws': ['solid white background', '70% to 80% facial exposure', 'passport photographs', 'facial coverage'], 'action': 'Check MOFA visa photo standards to confirm white background and facial biometric composition criteria.'}, 'F-VISA-PORTAL-FEE': {'name': 'Electronic Visa Platform & Enjaz Processing Charges', 'portal': 'Saudi MOFA / Enjaz Portal', 'subject_nouns': ['portal fee', 'portal charge', 'enjaz', 'platform processing', 'digital processing fee', 'service charges', 'administrative fees', 'platform charges'], 'kws': ['portal charge', 'platform charges', 'enjaz', 'portal fee', 'digital archive', 'platform processing charges'], 'action': 'Check Enjaz electronic payment schedules to verify electronic visa platform application and processing charges.'}, 'F-VISA-PROCESSING-TIME': {'name': 'Visa Application Turnaround & Seasonal Operational Timelines', 'portal': 'Nusuk Portal (https://www.nusuk.sa) / Authorized Umrah Companies', 'subject_nouns': ['processing time', 'turnaround', 'working days', 'issuance timeline', 'monitoring the application', 'visa grant notification', 'submitting your documentation at least 2 to 3 weeks before travel', 'lead time', 'lead times', 'processing timeline', 'processing timelines'], 'kws': ['processing time', 'turnaround', 'working days', 'processing timeline', 'issuance timeline', '2 to 3 weeks before travel'], 'action': 'Consult authorized Umrah visa aggregators to confirm standard visa issuance turnaround times during current operational season.'}, 'F-VISA-SINGLE-WINDOW': {'name': 'Single-Entry Umrah Visa Entry Window (30 Days from Issuance Date)', 'portal': 'Nusuk Portal (https://www.nusuk.sa) / Saudi MOFA', 'subject_nouns': ['entry window', 'single-entry', '30 days from issuance', '30-day window', 'issuance date'], 'kws': ['30 days from issuance', '30-day window', '30 days from date of issuance', 'entry window'], 'action': 'Check Nusuk portal terms to verify single-entry Umrah visa validity periods and permitted entry windows from issuance.'}, 'F-VISA-STAY-DURATION': {'name': 'Umrah Visa Permitted Stay Duration (Up to 90 Days Continuous)', 'portal': 'Nusuk Portal (https://www.nusuk.sa) / Saudi Ministry of Hajj & Umrah', 'subject_nouns': ['stay duration', 'length of stay', '90 days stay', 'continuous stay', 'up to 90 days'], 'kws': ['90 days stay', 'stay of up to 90 days', 'continuous stay of up to 90 days', 'up to 90 days'], 'action': 'Check Saudi Ministry of Hajj regulations to confirm maximum permitted duration of stay for standard Umrah visas.'}, 'F-VISA-STOPOVER-TRANSIT': {'name': 'Complimentary 96-Hour Stopover/Transit Visa via National Carriers (Saudia / Flynas)', 'portal': 'Saudia Airlines (https://www.saudia.com) / Saudi MOFA', 'subject_nouns': ['stopover', 'transit visa', '96 hours', '96-hour', 'transit passengers', 'stopover transit'], 'kws': ['stopover visa', 'transit visa', '96 hours', '96-hour', 'transit passengers'], 'action': 'Check Saudia and Flynas reservation policies to confirm 96-hour complimentary transit visa booking terms and hotel perks.'}, 'F-VISA-TOURIST-RULES': {'name': '1-Year Multiple-Entry Tourist/Umrah Visa Parameters (365 Days Validity)', 'portal': 'Saudi Tourism Authority / MOFA (https://visa.mofa.gov.sa)', 'subject_nouns': ['tourist visa', 'tourist visas', 'multiple-entry', '1-year multiple', '365 days', 'tourist e-visa', 'tourist e-visas'], 'kws': ['multiple-entry', '1-year multiple-entry', '365 days validity', 'tourist e-visa'], 'action': 'Check Saudi Tourism Authority guidelines to confirm multi-entry tourist e-visa validity and Umrah performance eligibility.'}, 'F-VISA-TRANSPORT-VOUCHER': {'name': 'Intercity Ground Transportation Voucher Requirements for Land Transfers', 'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)', 'subject_nouns': ['transport voucher', 'transportation vouchers', 'transfer confirmation', 'bus voucher'], 'kws': ['transportation vouchers', 'bus transfer confirmation', 'intercity transport confirmations'], 'action': 'Ask licensed transport vendors to confirm required ground transportation confirmation vouchers for border entry.'}, 'F-VISA-WOMEN-MAHRAM-RULE': {'name': 'Female Pilgrims Legal Mahram Exemptions (Women of All Ages Permitted)', 'portal': 'Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)', 'subject_nouns': ['women', 'female', 'mahram', 'without a mahram', 'independent female'], 'kws': ['without a mahram', 'women of all ages', 'female pilgrims traveling', 'mahram requirement'], 'action': 'Check Saudi Ministry of Hajj policy updates to confirm regulations permitting women to perform Umrah without a Mahram.'}, 'F-WEATHER-TEMPERATURES': {'name': 'Holy Cities Climatic Ranges & Seasonal Ambient Temperatures (Makkah & Madinah NCM Records)', 'portal': 'Saudi National Center for Meteorology (NCM) (https://ncm.gov.sa)', 'subject_nouns': ['temperature', 'temperatures', 'weather', 'celsius', '°c', 'degrees', 'climate', 'heat'], 'kws': ['42°c', '22°c', '28°c', '30°c', '36°c', '34°c', '40°c', 'temperatures in makkah'], 'action': 'Check Saudi National Center for Meteorology climate archives to verify seasonal ambient temperature ranges for Makkah and Madinah.'}, 'F-ZAMZAM-ALLOWANCE': {'name': 'Mandatory Zamzam Water Export Regulations (5-Liter Factory Sealed Bottle per Pilgrim)', 'portal': 'Saudi General Authority of Civil Aviation (GACA) / Operating Airlines', 'subject_nouns': ['zamzam', '5-liter', '5l', 'zamzam policy', 'holy water'], 'kws': ['zamzam', '5-liter bottle', '5l bottle of zamzam', 'sealed zamzam'], 'action': 'Check GACA civil aviation circulars to confirm packaged Zamzam water export quotas and airport handling regulations.'}, 'P-LEGAL-PASSPORT-WITHHOLDING': {'name': 'Passport Custody & Unlawful Withholding Advisory (FIA & Local Law Enforcement Reporting)', 'portal': 'Government of Pakistan / Federal Investigation Agency (FIA)', 'subject_nouns': ['passport', 'passports', 'withholding', 'fia', 'law enforcement', 'unlawful'], 'kws': ["withholding a pilgrim's passport", 'fia', 'law enforcement'], 'action': 'Consult FIA immigration guidance to confirm legal prohibitions against unauthorized third-party retention of pilgrim passports.'}, 'P-RAMADAN-TARAWEEH': {'name': 'Ramadan Congregational Taraweeh & Tahajjud Operational Timing Announcements', 'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)', 'subject_nouns': ['taraweeh', 'tahajjud', 'announcement', 'format and timings', 'haramain authorities', 'prayer schedules'], 'kws': ['taraweeh format and timings', 'haramain authorities', 'general authority'], 'action': 'Check General Authority mosque schedules to confirm official announcements regarding Ramadan Taraweeh and Tahajjud prayer setups.'}, 'P-VACCINE-POLIO-INTERVAL': {'name': 'Polio Vaccination Regulatory Interval & Airline Boarding Compliance Verification', 'portal': 'Saudi Ministry of Health / Operating Airlines Boarding Directives', 'subject_nouns': ['polio', 'regulatory interval', 'boarding check', 'airline boarding', 'proof of vaccination upon entry'], 'kws': ['regulatory interval', 'airline boarding check', 'proof of vaccination upon entry'], 'action': 'Check airline health boarding guidelines to confirm required inoculation intervals for polio vaccination before flight departure.'}, 'F-BOOKING-LEAD-TIME': {'name': 'Standard Umrah Booking Lead Time (Reserve 4 to 6 Weeks in Advance for Optimal Inventory)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['booking', 'reserve', 'advance', 'lead time', '4 to 6 weeks', 'weeks in advance'], 'forbidden': ['visa fee', 'statutory tariff'], 'kws': ['booking 4 to 6 weeks', '4 to 6 weeks in advance', 'reserve in advance'], 'action': 'Consult wholesale hotel inventory suppliers to confirm the recommended booking lead time for securing standard room allocations.'}, 'F-TRANS-PRIVATE-CHARTER': {'name': 'Private Intercity Vehicle Charter Fares (Sedan/SUV ~SAR 400–900, Family Van ~SAR 600–1,200)', 'portal': "Owner's own supplier quote / contract (no public authority)", 'subject_nouns': ['private transfer', 'private transfers', 'chauffeur', 'sedan', 'suv', 'family van', 'private vehicle', 'van transfers', 'private van transfers', 'private family van'], 'forbidden': ['bullet train', 'railway', 'train fare', 'hhr'], 'kws': ['sar 400 to sar 900', 'sar 600 to sar 1,200', 'private chauffeur sedan', 'private family van transfers'], 'action': 'Ask contracted fleet transport providers to confirm intercity private chauffeur sedan, SUV, and family van charter rates.'}, 'F-TIMING-TAWAF-CROWD': {'name': 'Mataf Crowd Density & Off-Peak Tawaf Timing Advisory (Late Night 1:00 AM – 3:30 AM)', 'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)', 'subject_nouns': ['tawaf', 'mataf', 'crowd', 'crowds', 'late night', '1:00 am', '3:30 am', 'off-peak', 'crowd densities', 'voluntary tawaf during late night'], 'forbidden': ['weather forecast', 'ncm', 'celsius'], 'kws': ['between 1:00 am and 3:30 am', 'off-peak mataf', 'crowd densities on the mataf floor'], 'action': 'Check Two Holy Mosques crowd monitoring updates to confirm low-density Mataf hours for comfortable circumambulation.'}, 'F-TRANS-COACH-DURATION': {'name': 'Intercity Highway Coach Transit Duration (~5 to 6 Hours Makkah-Madinah with Rest Stop)', 'portal': 'Saudi Public Transport Authority / Operating Bus Carriers', 'subject_nouns': ['coach', 'tourist bus', 'transit between makkah and madinah', '5 to 6 hours', 'bus transit', 'rest stop', 'coach requires'], 'forbidden': ['bullet train', 'railway', '2 hours 20 minutes', 'hhr'], 'kws': ['5 to 6 hours', 'transit between makkah and madinah by coach', 'coach requires 5 to 6 hours'], 'action': 'Ask licensed intercity bus companies to confirm highway coach transit duration between Makkah and Madinah.'}}
 
 def clean_sentence_typography(s):
     s = re.sub(r'<[^>]+>', ' ', s)
@@ -424,6 +37,7 @@ def main():
 
     fact_assignments = defaultdict(list)
     tags_by_file = defaultdict(list)
+    all_assignments = []
     total_tags = 0
     blank_tags = 0
 
@@ -433,7 +47,6 @@ def main():
         with open(filepath, 'r', encoding='utf-8') as f:
             content = f.read()
 
-        # Split into blocks to extract sentences
         blocks = re.split(r'</?(?:p|li|td|h[1-6]|details|summary|tr|div)[^>]*>', content)
         for block in blocks:
             if '<span class="verify"' not in block and "<span class='verify'" not in block:
@@ -446,22 +59,37 @@ def main():
                 if not fid:
                     blank_tags += 1
 
-                # Clean sentence around tag
                 clean_s = clean_sentence_typography(block)
-                fact_assignments[fid].append({
+                words = clean_s.split()
+                anchor = ' '.join(words[:6]) if len(words) >= 6 else clean_s
+                action = FACT_CATEGORIES.get(fid, {}).get('action', f"Confirm claim with relevant official authority or supplier for {page_name}")
+
+                item_info = {
                     'page': page_name,
-                    'rel_path': rel_path,
-                    'sentence': clean_s
-                })
-                tags_by_file[page_name].append({
+                    'file': rel_path,
+                    'anchor': anchor,
                     'fact_id': fid,
+                    'kind': 'verify',
+                    'action': action,
                     'sentence': clean_s
+                }
+                fact_assignments[fid].append(item_info)
+                tags_by_file[page_name].append(item_info)
+                all_assignments.append({
+                    'tag_index': total_tags,
+                    **item_info
                 })
 
     # Separate Shared Facts (appear in >= 2 pages) vs Single-Page Confirmations (appear in 1 page)
     pages_per_fact = {fid: sorted(list(set(item['page'] for item in items))) for fid, items in fact_assignments.items()}
     shared_facts = sorted([fid for fid, pages in pages_per_fact.items() if len(pages) >= 2 and fid != ''])
     single_page_facts = sorted([fid for fid, pages in pages_per_fact.items() if len(pages) == 1 and fid != ''])
+
+    # Write docs/verify-assignments.json
+    assignments_path = os.path.join(root, 'docs/verify-assignments.json')
+    with open(assignments_path, 'w', encoding='utf-8') as out:
+        json.dump(all_assignments, out, indent=2)
+    print(f"Written {assignments_path} with {len(all_assignments)} assignments.")
 
     # Write verify-audit-counts.json
     distinct_sentences_count = len(set(clean_sentence_typography(item['sentence']) for items in fact_assignments.values() for item in items))
@@ -492,13 +120,14 @@ def main():
             cat = 'services' if '/services/' in rel_path else 'guides'
             for item in tags_by_file[page_name]:
                 fid = item['fact_id']
+                action = FACT_CATEGORIES.get(fid, {}).get('action', item['action'])
                 writer.writerow([
                     idx,
                     cat,
                     page_name,
                     fid,
                     item['sentence'],
-                    f"Confirm claim against supplier contracts / vendor pricing / official portal directives for {page_name}"
+                    action
                 ])
                 idx += 1
     print(f"Generated {csv_path} with {idx - 1} rows.")
@@ -507,7 +136,7 @@ def main():
     verify_list_path = os.path.join(root, 'docs/owner-verify-list.md')
     with open(verify_list_path, 'w', encoding='utf-8') as out:
         out.write("# Marvelous Travel Services — Owner Pre-Launch Fact Verification Master List\n\n")
-        out.write("**Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  \n")
+        out.write("**Date Created / Updated:** 2026-10-25 (FIX ROUND 10 Single Source of Truth Alignment)  \n")
         out.write(f"**Verification Scope:** {len(shared_facts)} shared canonical facts (+ {len(single_page_facts)} page-specific confirmations) across {total_tags} total tags ({blank_tags} blanks) on {len(content_files)} pages.  \n")
         out.write("**Governing Rule:** Truth Rule & Anti-Deception Standard. No claim may be verified without confirming with vendor contracts or official government portals. Numbers alone never decide fact categories.\n\n")
         out.write("> [!IMPORTANT]\n")
@@ -516,21 +145,22 @@ def main():
         out.write("> Before public production launch, the business owner must confirm each fact category against vendor contracts or official portals. Once confirmed, the corresponding `data-fact` tags can be resolved.\n\n")
         out.write("---\n\n")
         out.write("## 1. Master Matrix: Shared Canonical Facts (2+ Pages)\n\n")
-        out.write("| Fact ID | Category Name | Total Tags | Unique Pages | Official Verification Portal / Authority |\n")
-        out.write("| :--- | :--- | :---: | :---: | :--- |\n")
+        out.write("| Fact ID | Category Name | Total Tags | Unique Pages | Official Verification Portal / Authority | Required Owner Action |\n")
+        out.write("| :--- | :--- | :---: | :---: | :--- | :--- |\n")
         for fid in shared_facts:
-            d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal"})
+            d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal", 'action': 'Confirm with vendor'})
             tags_cnt = len(fact_assignments[fid])
             pages_cnt = len(pages_per_fact[fid])
-            out.write(f"| **{fid}** | {d['name']} | {tags_cnt} | {pages_cnt} | `{d['portal']}` |\n")
+            out.write(f"| **{fid}** | {d['name']} | {tags_cnt} | {pages_cnt} | `{d['portal']}` | {d['action']} |\n")
 
         out.write("\n---\n\n")
         out.write("## 2. Itemized Shared Canonical Facts & Full Verified Sentences\n\n")
         for fid in shared_facts:
-            d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal"})
+            d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal", 'action': 'Confirm with vendor'})
             pages_list = pages_per_fact[fid]
             out.write(f"### {fid}: {d['name']}\n")
             out.write(f"- **Authority / Portal:** `{d['portal']}`\n")
+            out.write(f"- **Required Owner Confirmation Action:** {d['action']}\n")
             out.write(f"- **Total Tags in Content:** {len(fact_assignments[fid])} across {len(pages_list)} pages\n")
             out.write(f"- **Appears In Pages:** {', '.join(f'`{p}`' for p in pages_list)}\n")
             out.write("- **Distinct Claims / Full Sentences:**\n")
@@ -546,7 +176,6 @@ def main():
         out.write("## 3. Page-Specific Confirmations (Single-Page Claims)\n\n")
         out.write("The following items appear on only one page and represent page-specific operational details or local advisories:\n\n")
         
-        # Group single page facts by page
         single_by_page = defaultdict(list)
         for fid in single_page_facts:
             page = pages_per_fact[fid][0]
@@ -555,9 +184,10 @@ def main():
         for page in sorted(single_by_page.keys()):
             out.write(f"### Page: `{page}`\n")
             for fid in single_by_page[page]:
-                d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal"})
+                d = FACT_CATEGORIES.get(fid, {'name': fid, 'portal': "Vendor Quote / Official Portal", 'action': 'Confirm with vendor'})
                 out.write(f"- **{fid}**: {d['name']}\n")
                 out.write(f"  - **Authority:** `{d['portal']}`\n")
+                out.write(f"  - **Owner Action:** {d['action']}\n")
                 for item in fact_assignments[fid]:
                     out.write(f"  - **Claim:** \"{item['sentence']}\"\n")
             out.write("\n")
@@ -568,7 +198,7 @@ def main():
     registry_path = os.path.join(root, 'docs/facts-registry.md')
     with open(registry_path, 'w', encoding='utf-8') as out:
         out.write("# Marvelous Travel Services — Official Facts & Regulatory Registry\n\n")
-        out.write("**Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  \n")
+        out.write("**Date Created / Updated:** 2026-10-25 (FIX ROUND 10 Single Source of Truth Alignment)  \n")
         out.write("**Status:** Canonical Single Source of Truth  \n")
         out.write(f"**Verification Scope:** {len(shared_facts)} shared canonical facts (+ {len(single_page_facts)} page-specific confirmations) across {total_tags} total tags ({blank_tags} blanks) on {len(content_files)} pages.  \n")
         out.write("**Enforcement:** Every page, template, JSON data file, and documentation file must strictly agree with this registry.\n\n")
@@ -590,12 +220,14 @@ def main():
         out.write("- **Premium / Hotel Buffets:** `SAR 150 – SAR 250` per day per person (star-rated hotel buffets).\n")
         out.write("- **Laundry Cleaning (Single Wash):** `SAR 15 – SAR 30` per bag / wash (local laundromats or hotel services).\n")
         out.write("- **Laundry Budget (Itinerary):** `SAR 150 – SAR 250` (14-day stay) or `SAR 200 – SAR 350` (21-day stay) across total duration.\n")
-        out.write("- **Saudi Tourist SIM Card & Data:** `SAR 60 – SAR 100` (10GB–20GB packages from STC, Mobily, Zain).\n")
+        out.write("- **Saudi Tourist SIM Card & Data:** `SAR 60 – SAR 100` (10GB–25GB packages from STC, Mobily, Zain).\n")
         out.write("- **Short Local Taxi Fares:** `SAR 20 – SAR 40` per trip (within Makkah or Madinah central districts).\n")
         out.write("- **Occasional Local Taxi Budget:** `SAR 150 – SAR 300` total per itinerary for incidental local trips (grocery/clinic).\n")
         out.write("- **Private Ziyarat Excursion Taxi:** `SAR 150 – SAR 250` per vehicle (historic holy sites in Makkah / Madinah).\n")
+        out.write("- **Private Intercity Vehicle Charter:** `SAR 400 – SAR 900` (Sedan / SUV) or `SAR 600 – SAR 1,200` (Family Van) per intercity sector.\n")
         out.write("- **Haramain High-Speed Rail Ticket Fare:** `SAR 150 – SAR 250` per economy seat (`SAR 300 – SAR 500` total for two passengers; `SAR 600 – SAR 1,000` total for four passengers).\n")
         out.write("- **Haramain High-Speed Rail Travel Time:** `~2 hours 20 minutes` travel time between Makkah and Madinah (train speeds up to 300 km/h).\n")
+        out.write("- **Intercity Highway Coach Transit Time:** `5 to 6 hours` highway transit between Makkah and Madinah including rest stop.\n")
         out.write("- **Pocket Money / Incidental Spending:** `SAR 2,000 – SAR 3,000` for a standard 10 to 15-day itinerary (covers food, local SIM, incidental local transit, and basic gifts; owner estimate pending vendor confirmation).\n")
 
     print(f"Updated {registry_path} successfully.")
