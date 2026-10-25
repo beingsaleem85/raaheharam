@@ -32,9 +32,13 @@ if ($zip->open($zipFile) !== true) {
 
 // Security Audit on the ZIP before running
 echo "Auditing zip contents for credentials and hash leaks...\n";
-$adminContent = $zip->getFromName('public_html/storage/data/admin_users.json');
+$adminContent = $zip->getFromName('storage/data/admin_users.json');
 if ($adminContent === false) {
-    echo "ERROR: public_html/storage/data/admin_users.json missing from zip!\n";
+    // Check legacy fallback path if testing an old archive
+    $adminContent = $zip->getFromName('public_html/storage/data/admin_users.json');
+}
+if ($adminContent === false) {
+    echo "ERROR: storage/data/admin_users.json missing from zip!\n";
     exit(1);
 }
 
@@ -48,7 +52,7 @@ for ($i = 0; $i < $zip->numFiles; $i++) {
     $entryName = $stat['name'];
     $content = $zip->getFromIndex($i);
     if (preg_match('/(\$2y\$|\$argon2)/', $content)) {
-        if ($entryName !== 'public_html/storage/data/admin_users.json') {
+        if ($entryName !== 'storage/data/admin_users.json' && $entryName !== 'public_html/storage/data/admin_users.json') {
             $hashHits[] = "Unauthorized entry contains password hash: {$entryName}";
         } elseif ($isDefaultEmpty) {
             $hashHits[] = "Default build admin_users.json contains unauthorized password hash!";
