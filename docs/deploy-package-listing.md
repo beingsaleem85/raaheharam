@@ -1,9 +1,9 @@
 # Marvelous Travel Services — Deployment Package File Listing
 
-**Archive File:** `mts-deploy-20261025_141133.zip`  
+**Archive File:** `mts-deploy-20261025_202107.zip`  
 **Total Files:** 103  
-**Archive Size:** 359,530 bytes (351.10 KB)  
-**Audit Timestamp:** 20261025_141133  
+**Archive Size:** 359,761 bytes (351.33 KB)  
+**Audit Timestamp:** 20261025_202107  
 
 ---
 
@@ -78,30 +78,30 @@
 | 65 | `storage/content/bodies/guides/hajj-vs-umrah.html` | 4,238 B | 10,854 B | `D96564F1` |
 | 66 | `storage/content/bodies/guides/how-to-perform-umrah.html` | 8,233 B | 21,732 B | `5C691AA5` |
 | 67 | `storage/content/bodies/guides/ihram-rules.html` | 4,583 B | 11,736 B | `27CD4891` |
-| 68 | `storage/content/bodies/guides/umrah-cost-from-pakistan.html` | 7,782 B | 21,495 B | `CD404986` |
+| 68 | `storage/content/bodies/guides/umrah-cost-from-pakistan.html` | 7,821 B | 21,877 B | `72CE2BCB` |
 | 69 | `storage/content/bodies/guides/umrah-for-women.html` | 4,905 B | 12,248 B | `8A4D89EB` |
 | 70 | `storage/content/bodies/guides/umrah-ka-tareeqa.html` | 4,688 B | 11,690 B | `129F4D3A` |
-| 71 | `storage/content/bodies/guides/umrah-packing-checklist.html` | 5,580 B | 13,775 B | `303BBE7C` |
+| 71 | `storage/content/bodies/guides/umrah-packing-checklist.html` | 5,604 B | 13,825 B | `3E5509C5` |
 | 72 | `storage/content/bodies/guides/umrah-vaccination-requirements.html` | 4,318 B | 11,571 B | `5E46BBA2` |
 | 73 | `storage/content/bodies/guides/umrah-visa-documents-required.html` | 4,382 B | 11,783 B | `54D445AC` |
-| 74 | `storage/content/bodies/guides/umrah-visa-fee-pakistan.html` | 4,128 B | 12,443 B | `DDAD77B4` |
+| 74 | `storage/content/bodies/guides/umrah-visa-fee-pakistan.html` | 4,036 B | 12,160 B | `BFDCFCD9` |
 | 75 | `storage/content/bodies/guides/umrah-visa-from-pakistan.html` | 8,368 B | 25,074 B | `4D6D5E04` |
-| 76 | `storage/content/bodies/guides/what-is-included-in-umrah-package.html` | 4,446 B | 11,402 B | `CDFEAC71` |
+| 76 | `storage/content/bodies/guides/what-is-included-in-umrah-package.html` | 4,486 B | 11,569 B | `814292D5` |
 | 77 | `storage/content/bodies/services/.gitkeep` | 0 B | 0 B | `00000000` |
 | 78 | `storage/content/bodies/services/10-days-umrah-package.html` | 3,331 B | 9,233 B | `E4C2F1AF` |
 | 79 | `storage/content/bodies/services/15-days-umrah-package.html` | 3,344 B | 8,716 B | `11AA482F` |
 | 80 | `storage/content/bodies/services/21-days-umrah-package.html` | 3,461 B | 8,820 B | `12149AE7` |
-| 81 | `storage/content/bodies/services/3-star-umrah-packages.html` | 3,605 B | 9,301 B | `6509B504` |
+| 81 | `storage/content/bodies/services/3-star-umrah-packages.html` | 3,632 B | 9,375 B | `F47FC843` |
 | 82 | `storage/content/bodies/services/4-star-umrah-packages.html` | 3,272 B | 8,648 B | `72453FCA` |
 | 83 | `storage/content/bodies/services/5-star-vip-umrah-packages.html` | 3,344 B | 8,565 B | `9A743C77` |
-| 84 | `storage/content/bodies/services/7-days-umrah-package.html` | 3,495 B | 9,152 B | `28414DB4` |
+| 84 | `storage/content/bodies/services/7-days-umrah-package.html` | 3,597 B | 9,349 B | `E5A54478` |
 | 85 | `storage/content/bodies/services/air-ticketing.html` | 3,347 B | 8,516 B | `F241042D` |
-| 86 | `storage/content/bodies/services/economy-umrah-packages.html` | 4,141 B | 10,476 B | `4315B30B` |
+| 86 | `storage/content/bodies/services/economy-umrah-packages.html` | 4,186 B | 10,619 B | `9ABF7281` |
 | 87 | `storage/content/bodies/services/family-umrah-packages.html` | 3,159 B | 8,165 B | `31329DB2` |
 | 88 | `storage/content/bodies/services/hotel-booking.html` | 3,275 B | 8,709 B | `F32574EE` |
-| 89 | `storage/content/bodies/services/ramadan-umrah-packages.html` | 3,308 B | 8,525 B | `3C0416DE` |
+| 89 | `storage/content/bodies/services/ramadan-umrah-packages.html` | 3,337 B | 8,588 B | `C32F3B89` |
 | 90 | `storage/content/bodies/services/tour-packages.html` | 3,239 B | 8,392 B | `E6700839` |
-| 91 | `storage/content/bodies/services/umrah-packages.html` | 7,761 B | 21,093 B | `EBD3711B` |
+| 91 | `storage/content/bodies/services/umrah-packages.html` | 7,771 B | 21,124 B | `B9C70955` |
 | 92 | `storage/content/bodies/services/visa-assistance.html` | 3,308 B | 8,813 B | `D79725A4` |
 | 93 | `storage/content/redirects.json` | 81 B | 110 B | `C04DA0AA` |
 | 94 | `storage/content/site-content.json` | 14,678 B | 87,555 B | `CB4CA307` |
@@ -113,4 +113,4 @@
 | 100 | `storage/mail-outbox/.gitkeep` | 0 B | 0 B | `00000000` |
 | 101 | `storage/tmp/.gitkeep` | 0 B | 0 B | `00000000` |
 | 102 | `storage/versions/.gitkeep` | 0 B | 0 B | `00000000` |
-| 103 | `tools/create-admin.php` | 1,054 B | 2,561 B | `D029E139` |
+| 103 | `tools/create-admin.php` | 1,061 B | 2,607 B | `760F1819` |

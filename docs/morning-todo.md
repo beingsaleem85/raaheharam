@@ -48,25 +48,25 @@ Review and replace the following items in `public_html/storage/content/site-cont
 
 | Field | Current Placeholder in Store | Action Required |
 | :--- | :--- | :--- |
-| **Physical Address** | _[empty]_ | Enter registered commercial office address or leave empty if operating purely online. |
-| **Customer Support Phone** | _[empty]_ | Provide primary customer support phone number for call inquiries. |
-| **WhatsApp Number** | _[empty]_ | Provide dedicated business WhatsApp number with country code (e.g. 923001234567). |
-| **Official Business Email** | _[empty]_ | Provide active domain mailbox (e.g. info@marveloustravelservices.com). |
-| **Operating Working Hours** | _[empty]_ | Define official inquiry consultation hours (e.g. Mon–Sat 9:00 AM – 7:00 PM PKT). |
-| **Lucky Draw Bank Name** | _[empty]_ | Set authorized collection bank (e.g. Meezan Bank, Faysal Bank). |
-| **Lucky Draw Account Title** | _[empty]_ | Set official bank account title matching commercial entity. |
-| **Lucky Draw Account Number** | _[empty]_ | Set official collection account number. |
-| **Lucky Draw IBAN** | _[empty]_ | Set official 24-character commercial IBAN for digital interbank transfers. |
-| **Lucky Draw QR Code Image** | _[empty]_ | Upload verified Raast / bank QR code payment graphic to assets/img/. |
-| **Lucky Draw Scheme Details** | _[empty]_ | Provide complete promotional terms, draw frequency, and regulatory disclosure. |
-| **Header Logo** | _[empty]_ | Upload official vector SVG or high-res PNG agency logo. |
-| **Footer Logo** | _[empty]_ | Upload official footer logo graphic. |
-| **Hero / OG Social Image** | _[empty]_ | Provide high-quality photographic hero banner (1200x630 px) for social sharing. |
+| **Physical Address** | `[Office Address, Pakistan]` | Enter registered commercial office address or leave empty if operating purely online. |
+| **Customer Support Phone** | `03XX-XXXXXXX` | Provide primary customer support phone number for call inquiries. |
+| **WhatsApp Number** | `03XXXXXXXXX` | Provide dedicated business WhatsApp number with country code (e.g. 923001234567). |
+| **Official Business Email** | `info@example.com` | Provide active domain mailbox (e.g. info@marveloustravelservices.com). |
+| **Operating Working Hours** | `[Working Hours]` | Define official inquiry consultation hours (e.g. Mon–Sat 9:00 AM – 7:00 PM PKT). |
+| **Lucky Draw Bank Name** | `[Bank Name]` | Set authorized collection bank (e.g. Meezan Bank, Faysal Bank). |
+| **Lucky Draw Account Title** | `[Account Title / MTS]` | Set official bank account title matching commercial entity. |
+| **Lucky Draw Account Number** | `00000000000000` | Set official collection account number. |
+| **Lucky Draw IBAN** | `PK00XXXX0000000000000000` | Set official 24-character commercial IBAN for digital interbank transfers. |
+| **Lucky Draw QR Code Image** | `/assets/img/account-qr-placeholder.svg` | Upload verified Raast / bank QR code payment graphic to assets/img/. |
+| **Lucky Draw Scheme Details** | `Scheme details yahan add ki jayen gi.` | Provide complete promotional terms, draw frequency, and regulatory disclosure. |
+| **Header Logo** | `/assets/img/logo.svg` | Upload official vector SVG or high-res PNG agency logo. |
+| **Footer Logo** | `/assets/img/logo-footer.svg` | Upload official footer logo graphic. |
+| **Hero / OG Social Image** | `/assets/img/hero-placeholder.svg` | Provide high-quality photographic hero banner (1200x630 px) for social sharing. |
 | **GA4 Measurement ID** | `empty` | Configure Google Analytics 4 stream ID (G-XXXXXXXXXX) in site settings. |
 | **GSC Verification Token** | `empty` | Configure Google Search Console HTML tag verification token in site settings. |
 | **Social Media Links** | `Unconfigured (Facebook, Instagram, YouTube, LinkedIn, Twitter empty)` | Add official verified social media profile URLs. |
 | **Package Pricing Placeholders** | `Rs. ___ (34 instances across service bodies)` | Replace pricing placeholders with current calculated package rates. |
-| **Religious Scholar Review** | `7 Unsigned Religious Pages` | Obtain review and recorded approval from qualified scholar for ritual guides. |
+| **Religious Scholar Review** | `8 Unsigned Religious Pages` | Obtain review and recorded approval from qualified scholar for ritual guides. |
 
 ---
 
@@ -131,7 +131,7 @@ return [
 
 ## 4. Religious Rulings & Scholarly Review
 
-There are **7 sections** containing fiqhi rulings tagged for scholarly alignment (`[SCHOLAR-REVIEW]`). An authorized religious advisor or mufti must inspect and approve these pages:
+There are **8 sections** containing fiqhi rulings tagged for scholarly alignment (`[SCHOLAR-REVIEW]`). An authorized religious advisor or mufti must inspect and approve these pages:
 
 1. `public_html/storage/content/bodies/guides/ihram-rules.html` (Rulings follow the Hanafi school; general guidance on penalties).
 2. `public_html/storage/content/bodies/guides/umrah-for-women.html` (Hanafi 3-day travel requirement vs. Shafi'i/Maliki allowances; ritual medical delay guidance).
@@ -140,3 +140,4 @@ There are **7 sections** containing fiqhi rulings tagged for scholarly alignment
 5. `public_html/storage/content/bodies/guides/hajj-vs-umrah.html` (Fundamental structural and ritual distinctions).
 6. `public_html/storage/content/bodies/services/ramadan-umrah-packages.html` (Taraweeh in Haramain; voluntary ritual observations).
 7. `public_html/storage/content/bodies/services/15-days-umrah-package.html` (Performing repeat Umrah from Taneem / Ji'ranah).
+8. `public_html/storage/content/bodies/services/7-days-umrah-package.html` (Miqat intention timing for direct flights landing at Jeddah).

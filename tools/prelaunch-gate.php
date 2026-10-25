@@ -313,7 +313,7 @@ if (empty($blockers)) {
     }
     echo "\nNext Steps for Owner & Admin:\n";
     echo "  - Follow instructions in docs/morning-todo.md & docs/owner-verify-list.md\n";
-    echo "  - Obtain religious scholar sign-off for the 7 marked pages\n";
+    echo "  - Obtain religious scholar sign-off for the 8 marked pages\n";
     echo "  - Confirm vendor rates and resolve data-fact tags\n";
     echo "  - Provide live business contacts & banking in /admin-editor or site-content.json\n\n";
     exit(1);
