@@ -48,7 +48,7 @@ $expectedBlockers = [
     'Header logo is still an unverified placeholder' => 'Header logo placeholder blocker',
     'Footer logo is still an unverified placeholder' => 'Footer logo placeholder blocker',
     'Hero / Default OG social image is still a placeholder' => 'Hero/OG image placeholder blocker',
-    'Site base URL is unconfigured' => 'Base URL localhost blocker'
+    'Site base URL' => 'Base URL / email logo blocker'
 ];
 
 $missingExpected = [];

@@ -7,7 +7,7 @@
 ## 1. Approach & Research Boundaries
 - **Pakistan-level (country-wide) SEO:** All target keywords focus broadly on Pakistan (e.g., "umrah packages from Pakistan"). **No city-based or local-specific keywords** (e.g., "umrah packages Lahore", "near me"), no city landing pages, no Google Business Profile optimization, and no local schema.
 - **Hajj operator status:** The agency is strictly an Umrah and travel services operator and is **NOT a licensed Hajj operator**. Therefore, no Hajj packages, booking services, or commercial Hajj keywords are targeted. Only one informational cluster guide comparing Hajj and Umrah (`/guides/hajj-vs-umrah`) is included for search intent capture.
-- **Dynamic Year Variable:** Year is represented via the `{{seo_year}}` setting (default `2027`). Years must never be hardcoded into page titles, slugs, or URLs, enabling automatic yearly roll-overs.
+- **Dynamic Year Variable:** Year is represented via the {{seo_year}} setting (value comes from the seo_year setting, currently 2026). Years must never be hardcoded into page titles, slugs, or URLs, enabling automatic yearly roll-overs.
 
 ---
 

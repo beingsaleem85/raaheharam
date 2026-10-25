@@ -1,12 +1,37 @@
 # Marvelous Travel Services — Data Models & Schemas
 
-> This document defines all data structures, entity schemas, and storage conventions used across the website, API, and Supabase backend.
+> This document defines all data structures, entity schemas, file stores, and storage conventions used across the website, API, and administrative system.
 
 ---
 
-## 1. Lucky Draw Entries (`lucky_draw_entries`)
+## 1. Storage Overview & Filesystem Layout
 
-Stores verified Lucky Draw participants.
+Marvelous Travel Services uses a hybrid data architecture: primary operational stores run on atomic local JSON files and HTML content bodies (`public_html/storage/`), with optional REST integration for Supabase backend synchronization.
+
+```
+public_html/storage/
+├── content/
+│   ├── bodies/
+│   │   ├── guides/       (14 rich HTML guide bodies)
+│   │   └── services/     (15 rich HTML service bodies)
+│   ├── redirects.json    (URL 301 redirection mappings)
+│   └── site-content.json (Settings, pages, services, guides metadata, review_signoff)
+├── data/
+│   ├── admin_users.json  (Administrator credentials; default distribution is strictly [])
+│   ├── contact_messages.json (Inquiries from /contact form)
+│   ├── counters.json     (Submission autoincrement sequence counters)
+│   └── lucky_draw_entries.json (Entries from lucky draw scheme)
+├── logs/                 (Operational and error logs)
+├── mail-outbox/          (Offline / fallback email spool)
+├── tmp/                  (Temporary uploads and brute-force rate-limit tracking)
+└── versions/             (Historical rollback snapshots: v_{timestamp}_{user}.json)
+```
+
+---
+
+## 2. Lucky Draw Entries (`lucky_draw_entries`)
+
+Stores verified Lucky Draw participants. In local filesystem storage, entries are stored in `public_html/storage/data/lucky_draw_entries.json`.
 
 | Field | Type | Nullable | Description / Rules |
 |---|---|---|---|
@@ -29,9 +54,9 @@ Stores verified Lucky Draw participants.
 
 ---
 
-## 2. Contact Messages (`contact_messages`)
+## 3. Contact Messages (`contact_messages`)
 
-Inquiries received via the `/contact` form.
+Inquiries received via the `/contact` form. In local storage: `public_html/storage/data/contact_messages.json`.
 
 | Field | Type | Nullable | Description |
 |---|---|---|---|
@@ -48,22 +73,62 @@ Inquiries received via the `/contact` form.
 
 ---
 
-## 3. Site Content & Versioning (`site_content`)
+## 4. Sequence Counters (`counters.json`)
 
-Stores site sections and structured content.
+Stores autoincrementing integer sequences used for generating sequential submission IDs without database collisions. In local storage: `public_html/storage/data/counters.json`.
 
-| Field | Type | Nullable | Description |
+| Counter Key | Type | Description | Initial Value |
 |---|---|---|---|
-| `id` | VARCHAR(64) | No | Section / Entity Identifier (e.g., `global_content`) |
-| `version` | INT | No | Incremental version number |
-| `status` | VARCHAR(20) | No | `draft` or `published` |
-| `content_json` | JSONB | No | Full JSON payload of pages, sections, and metadata |
-| `updated_at` | TIMESTAMPTZ | No | Timestamp of modification |
-| `updated_by` | VARCHAR(64) | Yes | Admin username or user ID |
+| `lucky_draw` | INT | Sequential counter for lucky draw entry codes | `0` |
+| `contact` | INT | Sequential counter for inquiry tickets | `0` |
 
 ---
 
-## 4. Services Entity (`services`)
+## 5. Site Content & Versioning (`site-content.json` & `versions/`)
+
+Stores site configuration, structured metadata, and audit records in `public_html/storage/content/site-content.json`.
+
+### Top-Level Keys
+
+| Key | Type | Description |
+|---|---|---|
+| `settings` | OBJECT | Global site configuration (brand, contact, SEO, feature flags) |
+| `pages` | OBJECT | Static core pages metadata (home, about, contact, faqs, etc.) |
+| `services` | OBJECT | Metadata, FAQs, features, and SEO for 15 service offerings |
+| `guides` | OBJECT | Metadata, author, FAQs, and SEO for 14 informational guides |
+| `review_signoff` | OBJECT | Scholarly approval records for 8 religious guides & ritual services |
+
+### Historical Snapshots (`storage/versions/`)
+Before any administrative publish or content update, `ContentRepository` creates an immutable historical copy:
+`storage/versions/v_{timestamp}_{username}.json`
+When reverting a version, the pre-revert state is safely backed up to:
+`storage/versions/v_{timestamp}_before_revert_{username}.json`
+
+---
+
+## 6. Content HTML Bodies (`storage/content/bodies/`)
+
+To keep `site-content.json` lightweight and clean, rich-text HTML bodies for all services and guides are stored as standalone HTML files in:
+- `public_html/storage/content/bodies/guides/*.html` (14 guide body files)
+- `public_html/storage/content/bodies/services/*.html` (15 service body files)
+
+Each body file is referenced in `site-content.json` via the `body_file` property (e.g., `bodies/guides/how-to-perform-umrah.html`).
+
+---
+
+## 7. Religious Scholarly Review Sign-Off (`review_signoff`)
+
+Stores formal Islamic scholarly review and verification records for ritual guides and service pages containing religious guidance. Stored under `review_signoff` in `site-content.json`.
+
+| Key / Property | Type | Description |
+|---|---|---|
+| Page Slug Key | STRING | E.g. `how-to-perform-umrah`, `umrah-ka-tareeqa`, `ihram-rules`, `umrah-for-women`, `hajj-vs-umrah`, `ramadan-umrah-packages`, `15-days-umrah-package`, `7-days-umrah-package` |
+| `name` | STRING | Full name and credentials of the reviewing Islamic scholar |
+| `date` | STRING | ISO date of review and sign-off |
+
+---
+
+## 8. Services Entity (`services`)
 
 | Field | Type | Nullable | Description |
 |---|---|---|---|
@@ -71,6 +136,7 @@ Stores site sections and structured content.
 | `title` | VARCHAR(150) | No | Service Title |
 | `short_description`| TEXT | No | Card overview text |
 | `full_description` | TEXT | No | Full rich-text / markdown body |
+| `body_file` | VARCHAR(120) | Yes | Relative path to HTML body file |
 | `type` | VARCHAR(20) | No | `pillar`, `cluster`, or `standard` |
 | `parent` | VARCHAR(64) | Yes | Parent slug if cluster (e.g. `umrah-packages`) |
 | `hero_image` | VARCHAR(255) | Yes | Path to hero image |
@@ -85,7 +151,7 @@ Stores site sections and structured content.
 
 ---
 
-## 5. Guides Entity (`guides`)
+## 9. Guides Entity (`guides`)
 
 | Field | Type | Nullable | Description |
 |---|---|---|---|
@@ -95,6 +161,7 @@ Stores site sections and structured content.
 | `parent` | VARCHAR(64) | Yes | Parent pillar slug |
 | `excerpt` | TEXT | No | Summary excerpt |
 | `body` | TEXT | No | Rich HTML / Markdown content |
+| `body_file` | VARCHAR(120) | Yes | Relative path to HTML body file |
 | `hero_image` | VARCHAR(255) | Yes | Hero graphic path |
 | `author` | VARCHAR(80) | No | Author / editorial reference |
 | `related` | JSONB | Yes | Array of linked guides and services |
@@ -105,7 +172,7 @@ Stores site sections and structured content.
 
 ---
 
-## 6. FAQs Entity (`faqs`)
+## 10. FAQs Entity (`faqs`)
 
 | Field | Type | Nullable | Description |
 |---|---|---|---|
@@ -118,9 +185,9 @@ Stores site sections and structured content.
 
 ---
 
-## 7. Global Settings (`settings`)
+## 11. Global Settings (`settings`)
 
-Stored in `site-content.json` (and eventually mapped to Supabase settings key-value or row):
+Stored in `site-content.json`:
 
 ```json
 {
@@ -170,25 +237,27 @@ Stored in `site-content.json` (and eventually mapped to Supabase settings key-va
 
 ---
 
-## 8. Admin Users (`admin_users`)
+## 12. Admin Users (`admin_users.json`)
+
+Stored in `public_html/storage/data/admin_users.json`. Default production package provides strictly `[]`.
 
 | Field | Type | Nullable | Description |
 |---|---|---|---|
-| `id` | UUID / BIGSERIAL | No | Primary Key |
+| `id` | VARCHAR(32) | No | Generated user identifier (e.g. `usr_...`) |
 | `username` | VARCHAR(64) | No | Unique login username |
-| `password_hash` | VARCHAR(255) | No | Secure hash via `password_hash(..., PASSWORD_DEFAULT)` |
-| `email` | VARCHAR(120) | No | Admin recovery email |
-| `role` | VARCHAR(20) | No | `super_admin`, `editor` |
-| `failed_attempts` | INT | No | Failed login counter for brute-force protection |
-| `locked_until` | TIMESTAMPTZ | Yes | Lockout timestamp |
-| `last_login` | TIMESTAMPTZ | Yes | Previous successful login |
-| `created_at` | TIMESTAMPTZ | No | Account creation date |
+| `email` | VARCHAR(120) | No | Administrator email address |
+| `password_hash` | VARCHAR(255) | No | Secure hash generated via `password_hash($password, PASSWORD_DEFAULT)` |
+| `role` | VARCHAR(20) | No | Access role (`super_admin` or `editor`) |
+| `created_at` | TIMESTAMPTZ | No | Account creation timestamp |
+| `updated_at` | TIMESTAMPTZ | Yes | Account modification timestamp |
+
+> **Brute-Force Lockout Tracking:** Failed attempts and temporary IP locks are tracked separately in ephemeral lock files inside `public_html/storage/tmp/admin_lock_{hash}.json` (up to 5 attempts, 15-minute lockout).
 
 ---
 
-## 9. URL Redirects (`redirects`)
+## 13. URL Redirects (`redirects.json`)
 
-Stored in `storage/content/redirects.json`:
+Stored in `public_html/storage/content/redirects.json`:
 
 ```json
 {

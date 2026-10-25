@@ -210,7 +210,7 @@ if (stripos($defaultOgImage, 'placeholder') !== false || empty($defaultOgImage))
     $blockers[] = "Hero / Default OG social image is still a placeholder: '{$defaultOgImage}'. Replace with production photograph.";
 }
 
-// 8. Base URL Configuration
+// 8. Base URL & Email Logo Configuration
 $configFile = getenv('MTS_CONFIG_FILE') ?: ($root . '/config/config.php');
 $baseUrl = '';
 $isLocalEnv = true;
@@ -224,8 +224,12 @@ if (file_exists($configFile)) {
     $baseUrl = $settings['base_url'] ?? '';
 }
 
-if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
-    $blockers[] = "Site base URL is unconfigured or pointing to localhost: '{$baseUrl}' (Must be set to production domain).";
+$logoEmail = $settings['logo_email'] ?? '';
+$hasEmailLogoLocalhost = str_contains($logoEmail, 'localhost') || str_contains($logoEmail, '127.0.0.1');
+
+if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1') || $hasEmailLogoLocalhost) {
+    $detail = $hasEmailLogoLocalhost ? " (email logo: '{$logoEmail}')" : "";
+    $blockers[] = "Site base URL or email logo URL is unconfigured or pointing to localhost: '{$baseUrl}'{$detail} (Must be set to production domain).";
 }
 
 // 8b. Home Trust Bar Placeholder Verification (if enabled)

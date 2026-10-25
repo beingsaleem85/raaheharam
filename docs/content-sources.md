@@ -1,7 +1,7 @@
 # Marvelous Travel Services — Verified Content Sources & Regulatory References
 
 > **Audit & Fact Verification Record**  
-> **Verification Date:** 2026-10-24 (FIX ROUND 5 Reconciliation Pass)  
+> **Verification Date:** 2026-10-26T02:15:00+05:00 (FIX ROUND 11 Reconciliation Pass)  
 > **Verification Method:** Hybrid Review — Official health rules confirmed by reviewer's verified analysis; secondary news and commercial reports ground-checked via search; no direct PDF or article GET fetching was logged in this session.
 
 ---
@@ -33,7 +33,9 @@ The following regulatory updates were reported across secondary news agencies, i
   - *8 September 2026 (Wego Travel Blog — commercial blog update):* Stated that entry validity from issuance is 30 days, while stay within Saudi Arabia is up to 90 days.
 - **Current Operational Reality:** Conflicting / Evolving across circulars. Pages must state: *"Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry `[VERIFY]` — check the dates printed on your visa."* Never assert flat "90 days from issuance" as an absolute fact. Status: `verify`.
 
-### 2.2 Visa Health Insurance Fee Reduction
+### 2.2 Visa Health Insurance Fee Reduction & Tagged SAR Estimates
+All secondary SAR estimates (e.g. visa fee component estimates, transport estimates) are tagged with <span class="verify">[VERIFY]</span> in accordance with Registry Section 2.
+
 - **Source:** *Gulf News (20 June 2024 — reporting Ministry of Hajj and Umrah announcements):* Reported that mandatory health insurance for foreign Umrah pilgrims was reduced by **63%** (reported from SR 235 down to SR 87).
 - **Status:** `verify` (Reported secondary figure; not official gazette text).
 - **Page Implementation:** Historical fixed totals ("SAR 80–110" and "SAR 390–425") are removed. Component names are preserved and tagged with `<span class="verify">[VERIFY]</span>` with amounts indicated as `Rs. ___` or `SAR ___`.
@@ -62,11 +64,18 @@ The following operational, seasonal, and commercial facts are flagged with `<spa
 
 ## 4. Deeni (Religious) Guidance Review Protocol
 
-The following **5 religious guides** contain step-by-step rituals and fiqh rulings:
-1. `/guides/how-to-perform-umrah`
-2. `/guides/umrah-ka-tareeqa`
-3. `/guides/umrah-for-women`
-4. `/guides/ihram-rules`
-5. `/guides/hajj-vs-umrah`
+There are **8 pages** (5 guides and 3 service ritual sections) containing step-by-step rituals and fiqh rulings tagged for scholarly alignment (`[SCHOLAR-REVIEW]`):
 
-> **Notice:** These guides carry `[SCHOLAR-REVIEW]` markers and require formal sign-off by a qualified Islamic scholar before live commercial launch.
+### Religious Guides (5 Pages)
+1. `/guides/ihram-rules` — Rulings follow the Hanafi school; general guidance on penalties.
+2. `/guides/umrah-for-women` — Hanafi 3-day travel requirement vs. Shafi'i/Maliki allowances; ritual medical delay guidance.
+3. `/guides/how-to-perform-umrah` — Wudu during Sa'i, shaving vs trimming hair.
+4. `/guides/umrah-ka-tareeqa` — Urdu step-by-step rituals.
+5. `/guides/hajj-vs-umrah` — Fundamental structural and ritual distinctions.
+
+### Service Ritual Sections (3 Pages)
+6. `/services/ramadan-umrah-packages` — Taraweeh in Haramain; voluntary ritual observations.
+7. `/services/15-days-umrah-package` — Performing repeat Umrah from Taneem / Ji'ranah.
+8. `/services/7-days-umrah-package` — Miqat intention timing for direct flights landing at Jeddah.
+
+> **Notice:** These 8 pages carry `[SCHOLAR-REVIEW]` markers and require formal sign-off by a qualified Islamic scholar recorded in `review_signoff` before live commercial launch.

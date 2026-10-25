@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-26 02:02:31 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-26 02:17:21 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -42,7 +42,7 @@
 | `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1307 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
 | `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1208 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
 | `umrah-packing-checklist` | cluster | umrah packing checklist | 1495 | 800–1800 | PASS | Yes | Yes | 8 | 0 |
-| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2077 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
+| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2076 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
 
 ## SAR / Currency Estimate Consistency Audit
 
@@ -80,8 +80,6 @@
 | `services/economy-umrah-packages.html` | `between SAR 20 and SAR 40` | `yes` | `no` | `none` | **PASS** | Short Local Taxi: SAR 20–40/trip (Registry §2) |
 | `services/family-umrah-packages.html` | `SAR 600 to SAR 1,200` | `yes` | `no` | `none` | **PASS** | Allowlist: Private family van charter intercity transfer quote |
 | `services/visa-assistance.html` | `SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
-| `guides/avoid-fake-umrah-agents-pakistan.html` | `Rs. 280,000` | `no` | `yes` | `for example` | **PASS** | Allowlist: Illustrative comparative scenario of baseline market economy package cost vs fraudulent trap |
-| `guides/avoid-fake-umrah-agents-pakistan.html` | `Rs. 160,000` | `no` | `yes` | `for example` | **PASS** | Allowlist: Illustrative comparative scenario of impossible fraudulent discount price trap |
 | `guides/umrah-cost-from-pakistan.html` | `SAR 300` | `yes` | `no` | `none` | **PASS** | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
 | `guides/umrah-cost-from-pakistan.html` | `SR 235` | `yes` | `no` | `none` | **PASS** | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
 | `guides/umrah-cost-from-pakistan.html` | `SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
