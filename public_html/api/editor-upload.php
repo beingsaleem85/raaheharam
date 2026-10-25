@@ -138,7 +138,7 @@ if ($action === 'upload_logo') {
     $useSingle = !empty($_POST['use_single']);
     $relUrl = "/assets/img/{$finalName}";
 
-    $versionsLogoDir = dirname(__DIR__) . '/storage/versions/logos';
+    $versionsLogoDir = STORAGE_ROOT . '/versions/logos';
     if (!is_dir($versionsLogoDir)) @mkdir($versionsLogoDir, 0755, true);
 
     $settings = ContentRepository::getSetting('settings', []);

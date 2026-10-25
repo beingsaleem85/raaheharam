@@ -189,7 +189,13 @@ $securityViolations = [];
 for ($i = 0; $i < $verifyZip->numFiles; $i++) {
     $stat = $verifyZip->statIndex($i);
     $entryName = $stat['name'];
+    $entrySize = $stat['size'];
     $fileList[] = $entryName;
+
+    // Zip Integrity Check: Fail if any file is 0 bytes unless it is a .gitkeep placeholder
+    if ($entrySize === 0 && !str_ends_with($entryName, '.gitkeep')) {
+        $securityViolations[] = "ZERO-BYTE FILE ERROR: '{$entryName}' is 0 bytes (only .gitkeep allowed to be empty)!";
+    }
 
     // Security check: ensure no forbidden file exists in package
     if (str_starts_with($entryName, '.git') ||

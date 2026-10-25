@@ -1,9 +1,9 @@
 # Marvelous Travel Services — Deployment Package File Listing
 
-**Archive File:** `mts-deploy-20261025_085808.zip`  
+**Archive File:** `mts-deploy-20261025_140842.zip`  
 **Total Files:** 103  
-**Archive Size:** 342,989 bytes (334.95 KB)  
-**Audit Timestamp:** 20261025_085808  
+**Archive Size:** 360,538 bytes (352.09 KB)  
+**Audit Timestamp:** 20261025_140842  
 
 ---
 
@@ -13,13 +13,13 @@
 |---|---|---|---|---|
 | 1 | `config/config.example.php` | 1,342 B | 2,967 B | `977AE935` |
 | 2 | `public_html/.htaccess` | 605 B | 1,082 B | `1CAC1270` |
-| 3 | `public_html/admin-editor/dashboard.php` | 0 B | 0 B | `00000000` |
+| 3 | `public_html/admin-editor/dashboard.php` | 15,302 B | 85,748 B | `310AD7F0` |
 | 4 | `public_html/admin-editor/index.php` | 1,162 B | 2,798 B | `BDE7832F` |
 | 5 | `public_html/api/contact-submit.php` | 1,674 B | 3,852 B | `2491892C` |
 | 6 | `public_html/api/editor-login.php` | 538 B | 1,106 B | `3B660EA6` |
 | 7 | `public_html/api/editor-publish.php` | 712 B | 1,721 B | `B8FB208C` |
 | 8 | `public_html/api/editor-save.php` | 1,059 B | 3,519 B | `268FB40F` |
-| 9 | `public_html/api/editor-upload.php` | 0 B | 0 B | `00000000` |
+| 9 | `public_html/api/editor-upload.php` | 2,060 B | 6,412 B | `79DCEF64` |
 | 10 | `public_html/api/lucky-draw-submit.php` | 2,629 B | 6,458 B | `C7CF6E53` |
 | 11 | `public_html/assets/css/main.css` | 7,743 B | 47,185 B | `2E406EF2` |
 | 12 | `public_html/assets/css/variables.css` | 1,197 B | 3,623 B | `5CC93AFE` |
@@ -51,38 +51,38 @@
 | 38 | `public_html/offline.html` | 1,006 B | 2,285 B | `6415C8E2` |
 | 39 | `public_html/storage/.htaccess` | 126 B | 189 B | `3E6F1048` |
 | 40 | `public_html/storage/content/bodies/guides/.gitkeep` | 0 B | 0 B | `00000000` |
-| 41 | `public_html/storage/content/bodies/guides/avoid-fake-umrah-agents-pakistan.html` | 6,881 B | 18,516 B | `8271626C` |
+| 41 | `public_html/storage/content/bodies/guides/avoid-fake-umrah-agents-pakistan.html` | 6,907 B | 18,521 B | `6C340095` |
 | 42 | `public_html/storage/content/bodies/guides/best-time-to-perform-umrah.html` | 4,595 B | 12,588 B | `0111E089` |
 | 43 | `public_html/storage/content/bodies/guides/hajj-vs-umrah.html` | 4,238 B | 10,854 B | `D96564F1` |
 | 44 | `public_html/storage/content/bodies/guides/how-to-perform-umrah.html` | 8,233 B | 21,732 B | `5C691AA5` |
 | 45 | `public_html/storage/content/bodies/guides/ihram-rules.html` | 4,583 B | 11,736 B | `27CD4891` |
-| 46 | `public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html` | 7,729 B | 21,324 B | `5527392D` |
+| 46 | `public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html` | 7,782 B | 21,495 B | `CD404986` |
 | 47 | `public_html/storage/content/bodies/guides/umrah-for-women.html` | 4,905 B | 12,248 B | `8A4D89EB` |
 | 48 | `public_html/storage/content/bodies/guides/umrah-ka-tareeqa.html` | 4,688 B | 11,690 B | `129F4D3A` |
 | 49 | `public_html/storage/content/bodies/guides/umrah-packing-checklist.html` | 5,580 B | 13,775 B | `303BBE7C` |
-| 50 | `public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html` | 4,324 B | 11,568 B | `D6807965` |
+| 50 | `public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html` | 4,318 B | 11,571 B | `5E46BBA2` |
 | 51 | `public_html/storage/content/bodies/guides/umrah-visa-documents-required.html` | 4,382 B | 11,783 B | `54D445AC` |
-| 52 | `public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html` | 4,152 B | 12,428 B | `1AC43EF9` |
-| 53 | `public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html` | 8,371 B | 25,075 B | `2B8B7331` |
+| 52 | `public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html` | 4,128 B | 12,443 B | `DDAD77B4` |
+| 53 | `public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html` | 8,368 B | 25,074 B | `4D6D5E04` |
 | 54 | `public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html` | 4,446 B | 11,402 B | `CDFEAC71` |
 | 55 | `public_html/storage/content/bodies/services/.gitkeep` | 0 B | 0 B | `00000000` |
 | 56 | `public_html/storage/content/bodies/services/10-days-umrah-package.html` | 3,331 B | 9,233 B | `E4C2F1AF` |
 | 57 | `public_html/storage/content/bodies/services/15-days-umrah-package.html` | 3,344 B | 8,716 B | `11AA482F` |
 | 58 | `public_html/storage/content/bodies/services/21-days-umrah-package.html` | 3,461 B | 8,820 B | `12149AE7` |
-| 59 | `public_html/storage/content/bodies/services/3-star-umrah-packages.html` | 3,619 B | 9,354 B | `B0E088BE` |
-| 60 | `public_html/storage/content/bodies/services/4-star-umrah-packages.html` | 3,273 B | 8,704 B | `B77F9978` |
+| 59 | `public_html/storage/content/bodies/services/3-star-umrah-packages.html` | 3,605 B | 9,301 B | `6509B504` |
+| 60 | `public_html/storage/content/bodies/services/4-star-umrah-packages.html` | 3,272 B | 8,648 B | `72453FCA` |
 | 61 | `public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html` | 3,344 B | 8,565 B | `9A743C77` |
-| 62 | `public_html/storage/content/bodies/services/7-days-umrah-package.html` | 3,474 B | 9,151 B | `C595ABE7` |
+| 62 | `public_html/storage/content/bodies/services/7-days-umrah-package.html` | 3,495 B | 9,152 B | `28414DB4` |
 | 63 | `public_html/storage/content/bodies/services/air-ticketing.html` | 3,347 B | 8,516 B | `F241042D` |
-| 64 | `public_html/storage/content/bodies/services/economy-umrah-packages.html` | 4,140 B | 10,538 B | `F05EA515` |
+| 64 | `public_html/storage/content/bodies/services/economy-umrah-packages.html` | 4,141 B | 10,476 B | `4315B30B` |
 | 65 | `public_html/storage/content/bodies/services/family-umrah-packages.html` | 3,159 B | 8,165 B | `31329DB2` |
 | 66 | `public_html/storage/content/bodies/services/hotel-booking.html` | 3,275 B | 8,709 B | `F32574EE` |
-| 67 | `public_html/storage/content/bodies/services/ramadan-umrah-packages.html` | 3,306 B | 8,529 B | `F87F77A8` |
+| 67 | `public_html/storage/content/bodies/services/ramadan-umrah-packages.html` | 3,308 B | 8,525 B | `3C0416DE` |
 | 68 | `public_html/storage/content/bodies/services/tour-packages.html` | 3,239 B | 8,392 B | `E6700839` |
 | 69 | `public_html/storage/content/bodies/services/umrah-packages.html` | 7,761 B | 21,093 B | `EBD3711B` |
 | 70 | `public_html/storage/content/bodies/services/visa-assistance.html` | 3,308 B | 8,813 B | `D79725A4` |
 | 71 | `public_html/storage/content/redirects.json` | 81 B | 110 B | `C04DA0AA` |
-| 72 | `public_html/storage/content/site-content.json` | 14,664 B | 87,522 B | `B773AA46` |
+| 72 | `public_html/storage/content/site-content.json` | 14,678 B | 87,555 B | `CB4CA307` |
 | 73 | `public_html/storage/data/admin_users.json` | 3 B | 3 B | `7068D244` |
 | 74 | `public_html/storage/data/contact_messages.json` | 3 B | 3 B | `7068D244` |
 | 75 | `public_html/storage/data/counters.json` | 36 B | 42 B | `B6BEEAF0` |
@@ -99,7 +99,7 @@
 | 86 | `public_html/templates/pages/faqs.php` | 669 B | 1,479 B | `BEB21D60` |
 | 87 | `public_html/templates/pages/guide-detail.php` | 1,494 B | 4,516 B | `68920156` |
 | 88 | `public_html/templates/pages/guides.php` | 1,377 B | 3,805 B | `C62C908D` |
-| 89 | `public_html/templates/pages/home.php` | 3,941 B | 19,358 B | `21CBE0E0` |
+| 89 | `public_html/templates/pages/home.php` | 4,059 B | 19,651 B | `A292AA33` |
 | 90 | `public_html/templates/pages/lucky-draw.php` | 2,488 B | 9,428 B | `C89FFB6A` |
 | 91 | `public_html/templates/pages/privacy.php` | 1,074 B | 2,393 B | `ADEC35B1` |
 | 92 | `public_html/templates/pages/service-detail.php` | 1,553 B | 4,828 B | `90EBA1D8` |

@@ -25,7 +25,7 @@ $signoffs = $content['review_signoff'] ?? [];
 $redirects = ContentRepository::getRedirects();
 
 // Lucky Draw entries & settings
-$ldFile = dirname(__DIR__) . '/storage/data/lucky_draw_entries.json';
+$ldFile = STORAGE_ROOT . '/data/lucky_draw_entries.json';
 $ldEntries = file_exists($ldFile) ? (json_decode(file_get_contents($ldFile), true) ?: []) : [];
 $ldSettings = $settings['lucky_draw'] ?? [];
 
