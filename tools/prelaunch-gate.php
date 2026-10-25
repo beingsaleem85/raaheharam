@@ -13,6 +13,7 @@
  *  - Placeholder header and footer logos still in use
  *  - Placeholder hero / default OG image still in use
  *  - site.base_url empty or containing localhost
+ *  - Home trust bar enabled with placeholder / em-dash ('—') values
  *  - Template leftovers ({{ or }}) in rendered public pages
  *  - Warnings: missing config.php, empty GA4/GSC, empty social links
  * 
@@ -229,6 +230,26 @@ if (file_exists($configFile)) {
 
 if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
     $blockers[] = "Site base URL is unconfigured or pointing to localhost: '{$baseUrl}' (Must be set to production domain).";
+}
+
+// 8b. Home Trust Bar Placeholder Verification (if enabled)
+if (!empty($settings['show_trust_bar'])) {
+    $trustStats = $pages['home']['trust_stats'] ?? [];
+    $hasPlaceholder = false;
+    if (empty($trustStats)) {
+        $hasPlaceholder = true;
+    } else {
+        foreach ($trustStats as $ts) {
+            $val = trim($ts['value'] ?? '');
+            if ($val === '' || $val === '—' || $val === '&mdash;' || $val === '-' || $val === '---') {
+                $hasPlaceholder = true;
+                break;
+            }
+        }
+    }
+    if ($hasPlaceholder) {
+        $blockers[] = "Home trust bar is enabled ('show_trust_bar': true) but contains placeholder / em-dash ('—') values. Provide verified metrics or set 'show_trust_bar': false.";
+    }
 }
 
 // 9. Template Leftovers in Rendered Public Pages

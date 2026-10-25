@@ -93,7 +93,8 @@
         "background_color": "#FFFFFF",
         "default_og_image": "/assets/img/hero-placeholder.svg",
         "gsc_verification": "",
-        "ga4_id": ""
+        "ga4_id": "",
+        "show_trust_bar": false
     },
     "pages": {
         "home": {

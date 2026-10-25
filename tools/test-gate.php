@@ -200,6 +200,65 @@ if ($codeB !== 0) {
 }
 
 echo "✓ TEST B PASSED: The pre-launch gate exited with code 0 on a fully verified production fixture!\n\n";
+
+// ---------------------------------------------------------------------
+// TEST C: Trust Bar Blocker Verification (Must Block when enabled with '—')
+// ---------------------------------------------------------------------
+echo ">>> RUNNING TEST C: Trust Bar Blocker Verification...\n";
+
+$tempDirC = sys_get_temp_dir() . '/mts_gate_test_c_' . uniqid();
+mkdir($tempDirC, 0777, true);
+mkdir($tempDirC . '/bodies/services', 0777, true);
+mkdir($tempDirC . '/bodies/guides', 0777, true);
+
+// Copy stripped bodies
+foreach (glob($root . '/public_html/storage/content/bodies/services/*.html') as $bf) {
+    $bc = file_get_contents($bf);
+    $bc = preg_replace('/<span class=["\']verify["\'][^>]*>\[VERIFY\]<\/span>/', '', $bc);
+    $bc = str_replace('Rs. ___', 'Rs. 450,000', $bc);
+    file_put_contents($tempDirC . '/bodies/services/' . basename($bf), $bc);
+}
+foreach (glob($root . '/public_html/storage/content/bodies/guides/*.html') as $bf) {
+    $bc = file_get_contents($bf);
+    $bc = preg_replace('/<span class=["\']verify["\'][^>]*>\[VERIFY\]<\/span>/', '', $bc);
+    $bc = str_replace('Rs. ___', 'Rs. 450,000', $bc);
+    file_put_contents($tempDirC . '/bodies/guides/' . basename($bf), $bc);
+}
+
+// Enable show_trust_bar with placeholder '—'
+$contentC = $prodContent;
+$contentC['settings']['show_trust_bar'] = true;
+// Pages home trust_stats already has '—' in baseContent
+
+$fixtureContentFileC = $tempDirC . '/site-content-trustbar-placeholder.json';
+file_put_contents($fixtureContentFileC, json_encode($contentC, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+$fixtureConfigFileC = $tempDirC . '/config.php';
+file_put_contents($fixtureConfigFileC, $mockConfig);
+
+$cmdC = escapeshellcmd($phpCli) . ' ' . escapeshellarg($root . '/tools/prelaunch-gate.php');
+$envC = array_merge($_ENV, [
+    'MTS_CONTENT_FILE' => $fixtureContentFileC,
+    'MTS_BODIES_DIR' => $tempDirC . '/bodies',
+    'MTS_CONFIG_FILE' => $fixtureConfigFileC
+]);
+
+$procC = proc_open($cmdC, $descriptors, $pipesC, $root, $envC);
+$outputC = stream_get_contents($pipesC[1]);
+fclose($pipesC[0]);
+fclose($pipesC[1]);
+fclose($pipesC[2]);
+$codeC = proc_close($procC);
+
+rmrf($tempDirC);
+
+if ($codeC !== 1 || stripos($outputC, 'Home trust bar is enabled') === false) {
+    echo "❌ TEST C FAILED: Expected exit code 1 with trust bar blocker, got code {$codeC}\n";
+    echo $outputC . "\n";
+    exit(1);
+}
+
+echo "✓ TEST C PASSED: Trust bar blocker correctly blocked deployment when show_trust_bar was enabled with placeholder values!\n\n";
 echo "======================================================================\n";
 echo "  SUMMARY: Pre-Launch Gate Test Harness Verified\n";
 echo "======================================================================\n";

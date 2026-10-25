@@ -299,31 +299,43 @@ require TEMPLATES_ROOT . '/partials/header.php';
     </div>
   </section>
 
-  <!-- Trust Metrics Bar (Placeholder Structure - No Fake Numbers) -->
+  <!-- Trust Metrics Bar (Hidden until real verified metrics are available) -->
+  <?php if (!empty($settings['show_trust_bar'])): ?>
   <section class="container section-sm">
     <div class="trust-bar">
-      <div class="trust-item">
-        <div class="trust-value">&mdash;</div>
-        <div class="trust-label">Pilgrims Coordinated</div>
-        <div class="trust-note">Inquiry-based quotations</div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-value">&mdash;</div>
-        <div class="trust-label">Hotels &amp; Transport</div>
-        <div class="trust-note">Transparent hotel options</div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-value">&mdash;</div>
-        <div class="trust-label">Post-Trip Reviews</div>
-        <div class="trust-note">Post-trip feedback repository</div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-value">&mdash;</div>
-        <div class="trust-label">Consultation Support</div>
-        <div class="trust-note">Dedicated guidance</div>
-      </div>
+      <?php if (!empty($pageData['trust_stats'])): ?>
+        <?php foreach ($pageData['trust_stats'] as $stat): ?>
+          <div class="trust-item">
+            <div class="trust-value"><?= htmlspecialchars($stat['value'] ?? '&mdash;', ENT_QUOTES, 'UTF-8') ?></div>
+            <div class="trust-label"><?= htmlspecialchars($stat['label'] ?? '', ENT_QUOTES, 'UTF-8') ?></div>
+            <div class="trust-note"><?= htmlspecialchars($stat['note'] ?? '', ENT_QUOTES, 'UTF-8') ?></div>
+          </div>
+        <?php endforeach; ?>
+      <?php else: ?>
+        <div class="trust-item">
+          <div class="trust-value">&mdash;</div>
+          <div class="trust-label">Pilgrims Coordinated</div>
+          <div class="trust-note">Inquiry-based quotations</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-value">&mdash;</div>
+          <div class="trust-label">Hotels &amp; Transport</div>
+          <div class="trust-note">Transparent hotel options</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-value">&mdash;</div>
+          <div class="trust-label">Post-Trip Reviews</div>
+          <div class="trust-note">Post-trip feedback repository</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-value">&mdash;</div>
+          <div class="trust-label">Consultation Support</div>
+          <div class="trust-note">Dedicated guidance</div>
+        </div>
+      <?php endif; ?>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- Lucky Draw Promo Banner (UI.jpg Newsletter Box Style) -->
   <?php if (!empty($pageData['promo_banner']['enabled'])): ?>
