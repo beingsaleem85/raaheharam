@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-25 20:13:35 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-25 20:56:49 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -38,72 +38,72 @@
 | `umrah-for-women` | cluster | umrah for women | 1343 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
 | `ihram-rules` | cluster | ihram rules for umrah | 1277 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1186 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
-| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2247 | 2000–3500 | PASS | Yes | Yes | 5 | 0 |
+| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2200 | 2000–3500 | PASS | Yes | Yes | 14 | 0 |
 | `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1307 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
-| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1212 | 800–1800 | PASS | Yes | Yes | 4 | 0 |
-| `umrah-packing-checklist` | cluster | umrah packing checklist | 1494 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
-| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2071 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
+| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1200 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
+| `umrah-packing-checklist` | cluster | umrah packing checklist | 1495 | 800–1800 | PASS | Yes | Yes | 8 | 0 |
+| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2077 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
 
-## SAR / SR Estimate Consistency Audit
+## SAR / Currency Estimate Consistency Audit
 
-| Page | Amount | Tagged [VERIFY] | Matched Canonical Row / Allowlist |
-|---|---|---|---|
-| `services/10-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/10-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/10-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/10-days-umrah-package.html` | `SAR 600 to SAR 1,000` | `yes` | Allowlist: Worked example total for 4 passengers on Haramain high-speed train |
-| `services/10-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/10-days-umrah-package.html` | `SAR 1,400 to SAR 2,000` | `yes` | Allowlist: Worked example 10-day dining outlay for 4-person family group |
-| `services/10-days-umrah-package.html` | `SAR 2,000 to SAR 3,000` | `yes` | Recommended Pocket Money: SAR 2,000–3,000 (Registry §2) |
-| `services/15-days-umrah-package.html` | `SAR 35 to SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/15-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/15-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/15-days-umrah-package.html` | `SAR 1,200 to SAR 1,800` | `yes` | Allowlist: Worked example 15-day dining outlay for 2 persons |
-| `services/15-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/15-days-umrah-package.html` | `SAR 300 to SAR 500` | `yes` | Allowlist: Worked example 2-passenger bullet train ticket total fare calculation |
-| `services/15-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Laundry Budget: SAR 150–250/stay (Registry §2) |
-| `services/21-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/21-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/21-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/21-days-umrah-package.html` | `SAR 1,260 to SAR 2,100` | `yes` | Allowlist: Worked example 21-day dining outlay for 2 persons |
-| `services/21-days-umrah-package.html` | `SAR 200 to SAR 350` | `yes` | Laundry Itinerary: SAR 200–350 (Registry §2) |
-| `services/21-days-umrah-package.html` | `SAR 150 to SAR 300` | `yes` | Occasional Taxi Budget: SAR 150–300 total (Registry §2) |
-| `services/21-days-umrah-package.html` | `SAR 20 to SAR 40` | `yes` | Short Local Taxi: SAR 20–40/trip (Registry §2) |
-| `services/3-star-umrah-packages.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/3-star-umrah-packages.html` | `between SAR 150 and SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/4-star-umrah-packages.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/4-star-umrah-packages.html` | `SAR 70 – SAR 120` | `yes` | Standard Meals: SAR 70–120/day/person (Registry §2) |
-| `services/7-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `services/7-days-umrah-package.html` | `SAR 35 to SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/economy-umrah-packages.html` | `between SAR 35 and SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/economy-umrah-packages.html` | `SAR 35 – SAR 60` | `yes` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `services/economy-umrah-packages.html` | `between SAR 20 and SAR 40` | `yes` | Short Local Taxi: SAR 20–40/trip (Registry §2) |
-| `services/family-umrah-packages.html` | `SAR 600 to SAR 1,200` | `yes` | Allowlist: Private family van charter intercity transfer quote |
-| `services/visa-assistance.html` | `SR 87` | `yes` | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 300` | `yes` | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
-| `guides/umrah-cost-from-pakistan.html` | `SR 235` | `yes` | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
-| `guides/umrah-cost-from-pakistan.html` | `SR 87` | `yes` | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 400` | `no` | Allowlist: Illustrative calculation example of hotel room nightly base rate |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 100` | `no` | Allowlist: Illustrative calculation example of per-person quad-sharing room rate division |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 200` | `no` | Allowlist: Illustrative calculation example of per-person double-sharing room rate division |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 150 – SAR 250` | `no` | Train Fare: SAR 150–250/seat (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 400 to SAR 900` | `yes` | Allowlist: Private chauffeur sedan / SUV intercity transfer quote |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 35 – SAR 60` | `no` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 35 – SAR 60` | `no` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 35 – SAR 60` | `no` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 70 – SAR 120` | `no` | Standard Meals: SAR 70–120/day/person (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 70 to SAR 120` | `no` | Standard Meals: SAR 70–120/day/person (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 60 – SAR 100` | `no` | Tourist SIM Card: SAR 60–100 (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 15 – SAR 30` | `no` | Laundry Single: SAR 15–30/bag (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 150 – SAR 250` | `no` | Ziyarat Taxi: SAR 150–250/vehicle (Registry §2) |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 100 to SAR 200` | `no` | Allowlist: Illustrative calculation example of emergency outpatient clinic consultation contingency |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 2,000 to SAR 3,000` | `no` | Recommended Pocket Money: SAR 2,000–3,000 (Registry §2) |
-| `guides/umrah-packing-checklist.html` | `SAR 300 to SAR 500` | `no` | Allowlist: Illustrative example arrival cash reserve for airport transport and SIM upon landing |
-| `guides/umrah-packing-checklist.html` | `SAR 60 – SAR 100` | `no` | Tourist SIM Card: SAR 60–100 (Registry §2) |
-| `guides/umrah-visa-fee-pakistan.html` | `SAR 300` | `yes` | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
-| `guides/umrah-visa-fee-pakistan.html` | `SR 235` | `yes` | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
-| `guides/umrah-visa-fee-pakistan.html` | `SR 87` | `yes` | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
-| `guides/umrah-visa-from-pakistan.html` | `SR 235 to SR 87` | `yes` | Allowlist: Reported historical insurance fee benchmark reduction span |
-| `guides/what-is-included-in-umrah-package.html` | `SAR 35 – SAR 60` | `no` | Economy Meals: SAR 35–60/day/person (Registry §2) |
-| `guides/what-is-included-in-umrah-package.html` | `SAR 60 – SAR 100` | `no` | Tourist SIM Card: SAR 60–100 (Registry §2) |
-| `guides/what-is-included-in-umrah-package.html` | `SAR 15 – SAR 30` | `no` | Laundry Single: SAR 15–30/bag (Registry §2) |
+| Page | Amount | Tagged [VERIFY] | Illustrative | Wording Matched | Verdict | Matched Canonical Row / Allowlist |
+|---|---|---|---|---|---|---|
+| `services/10-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/10-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/10-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/10-days-umrah-package.html` | `SAR 600 to SAR 1,000` | `yes` | `no` | `none` | **PASS** | Allowlist: Worked example total for 4 passengers on Haramain high-speed train |
+| `services/10-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/10-days-umrah-package.html` | `SAR 1,400 to SAR 2,000` | `yes` | `no` | `none` | **PASS** | Allowlist: Worked example 10-day dining outlay for 4-person family group |
+| `services/10-days-umrah-package.html` | `SAR 2,000 to SAR 3,000` | `yes` | `no` | `none` | **PASS** | Recommended Pocket Money: SAR 2,000–3,000 (Registry §2) |
+| `services/15-days-umrah-package.html` | `SAR 35 to SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/15-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/15-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/15-days-umrah-package.html` | `SAR 1,200 to SAR 1,800` | `yes` | `no` | `none` | **PASS** | Allowlist: Worked example 15-day dining outlay for 2 persons |
+| `services/15-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/15-days-umrah-package.html` | `SAR 300 to SAR 500` | `yes` | `no` | `none` | **PASS** | Allowlist: Worked example 2-passenger bullet train ticket total fare calculation |
+| `services/15-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Laundry Budget: SAR 150–250/stay (Registry §2) |
+| `services/21-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/21-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/21-days-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/21-days-umrah-package.html` | `SAR 1,260 to SAR 2,100` | `yes` | `no` | `none` | **PASS** | Allowlist: Worked example 21-day dining outlay for 2 persons |
+| `services/21-days-umrah-package.html` | `SAR 200 to SAR 350` | `yes` | `no` | `none` | **PASS** | Laundry Itinerary: SAR 200–350 (Registry §2) |
+| `services/21-days-umrah-package.html` | `SAR 150 to SAR 300` | `yes` | `no` | `none` | **PASS** | Occasional Taxi Budget: SAR 150–300 total (Registry §2) |
+| `services/21-days-umrah-package.html` | `SAR 20 to SAR 40` | `yes` | `no` | `none` | **PASS** | Short Local Taxi: SAR 20–40/trip (Registry §2) |
+| `services/3-star-umrah-packages.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/3-star-umrah-packages.html` | `between SAR 150 and SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/4-star-umrah-packages.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/4-star-umrah-packages.html` | `SAR 70 – SAR 120` | `yes` | `no` | `none` | **PASS** | Standard Meals: SAR 70–120/day/person (Registry §2) |
+| `services/7-days-umrah-package.html` | `SAR 150 to SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `services/7-days-umrah-package.html` | `SAR 35 to SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/economy-umrah-packages.html` | `between SAR 35 and SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/economy-umrah-packages.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `services/economy-umrah-packages.html` | `between SAR 20 and SAR 40` | `yes` | `no` | `none` | **PASS** | Short Local Taxi: SAR 20–40/trip (Registry §2) |
+| `services/family-umrah-packages.html` | `SAR 600 to SAR 1,200` | `yes` | `no` | `none` | **PASS** | Allowlist: Private family van charter intercity transfer quote |
+| `services/visa-assistance.html` | `SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
+| `guides/avoid-fake-umrah-agents-pakistan.html` | `Rs. 280,000` | `no` | `yes` | `for example` | **PASS** | Allowlist: Illustrative comparative scenario of baseline market economy package cost vs fraudulent trap |
+| `guides/avoid-fake-umrah-agents-pakistan.html` | `Rs. 160,000` | `no` | `yes` | `for example` | **PASS** | Allowlist: Illustrative comparative scenario of impossible fraudulent discount price trap |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 300` | `yes` | `no` | `none` | **PASS** | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
+| `guides/umrah-cost-from-pakistan.html` | `SR 235` | `yes` | `no` | `none` | **PASS** | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
+| `guides/umrah-cost-from-pakistan.html` | `SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 400` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative calculation example of hotel room nightly base rate |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 100` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative calculation example of per-person quad-sharing room rate division |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 200` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative calculation example of per-person double-sharing room rate division |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 150 – SAR 250` | `yes` | `no` | `none` | **PASS** | Train Fare: SAR 150–250/seat (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 400 to SAR 900` | `yes` | `no` | `none` | **PASS** | Allowlist: Private chauffeur sedan / SUV intercity transfer quote |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 70 – SAR 120` | `yes` | `no` | `none` | **PASS** | Standard Meals: SAR 70–120/day/person (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 70 to SAR 120` | `yes` | `no` | `none` | **PASS** | Standard Meals: SAR 70–120/day/person (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 60 – SAR 100` | `yes` | `no` | `none` | **PASS** | Tourist SIM Card: SAR 60–100 (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 15 – SAR 30` | `yes` | `no` | `none` | **PASS** | Laundry Single: SAR 15–30/bag (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 150 – SAR 250` | `yes` | `no` | `none` | **PASS** | Ziyarat Taxi: SAR 150–250/vehicle (Registry §2) |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 100 to SAR 200` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative calculation example of emergency outpatient clinic consultation contingency |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 2,000 to SAR 3,000` | `yes` | `no` | `none` | **PASS** | Recommended Pocket Money: SAR 2,000–3,000 (Registry §2) |
+| `guides/umrah-packing-checklist.html` | `SAR 300 to SAR 500` | `no` | `yes` | `illustrative` | **PASS** | Allowlist: Illustrative example arrival cash reserve for airport transport and SIM upon landing |
+| `guides/umrah-packing-checklist.html` | `SAR 60 – SAR 100` | `yes` | `no` | `illustrative` | **PASS** | Tourist SIM Card: SAR 60–100 (Registry §2) |
+| `guides/umrah-visa-fee-pakistan.html` | `SAR 300` | `yes` | `no` | `none` | **PASS** | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
+| `guides/umrah-visa-fee-pakistan.html` | `SR 235` | `yes` | `no` | `none` | **PASS** | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
+| `guides/umrah-visa-fee-pakistan.html` | `SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
+| `guides/umrah-visa-from-pakistan.html` | `SR 235 to SR 87` | `yes` | `no` | `none` | **PASS** | Allowlist: Reported historical insurance fee benchmark reduction span |
+| `guides/what-is-included-in-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
+| `guides/what-is-included-in-umrah-package.html` | `SAR 60 – SAR 100` | `yes` | `no` | `none` | **PASS** | Tourist SIM Card: SAR 60–100 (Registry §2) |
+| `guides/what-is-included-in-umrah-package.html` | `SAR 15 – SAR 30` | `yes` | `no` | `none` | **PASS** | Laundry Single: SAR 15–30/bag (Registry §2) |

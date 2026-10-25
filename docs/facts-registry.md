@@ -2,7 +2,7 @@
 
 **Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  
 **Status:** Canonical Single Source of Truth  
-**Verification Scope:** 29 shared canonical facts (+ 29 page-specific confirmations) across 216 total tags (0 blanks) on 29 pages.  
+**Verification Scope:** 32 shared canonical facts (+ 28 page-specific confirmations) across 229 total tags (0 blanks) on 29 pages.  
 **Enforcement:** Every page, template, JSON data file, and documentation file must strictly agree with this registry.
 
 ---
@@ -15,16 +15,17 @@
 | **F-AIRLINE-CABIN-PROHIBITIONS** | Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited) | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` | 4 | `verify` |
 | **F-AIRLINE-INFANT-FARE** | Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat) | `IATA Passenger Tariff Standards / Operating Airlines` | 2 | `verify` |
 | **F-AIRLINE-OPERATORS-PAK** | Operating Direct & Transit Carriers on Pakistan-Saudi Arabia Flight Corridors | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` | 1 | `verify` |
-| **F-EXPENSE-LAUNDRY** | Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget) | `Owner's own supplier quote / contract (no public authority)` | 4 | `verify` |
-| **F-EXPENSE-POCKET-MONEY** | Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
+| **F-EXPENSE-LAUNDRY** | Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget) | `Owner's own supplier quote / contract (no public authority)` | 6 | `verify` |
+| **F-EXPENSE-POCKET-MONEY** | Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days) | `Owner's own supplier quote / contract (no public authority)` | 2 | `verify` |
+| **F-EXPENSE-SIM-CARD** | Incidentals: Saudi Tourist Mobile SIM Card & Data Package (~SAR 60–100 for 10GB–25GB) | `Saudi Communications, Space & Technology Commission (CST) / Telecom Operators (STC, Mobily, Zain)` | 3 | `verify` |
 | **F-FLIGHT-DURATION-PAK-KSA** | Air Flight Durations (Direct ~4.5–5.5 Hours, Connecting ~8–14 Hours) | `Operating Airlines (PIA, Saudia, Airblue, Serene)` | 2 | `verify` |
 | **F-HOTEL-DIST-FRONTAGE** | Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m) | `Measure per actual hotel on Google Maps; owner's contracted hotel list` | 5 | `verify` |
 | **F-HOTEL-DIST-SHUTTLE** | Economy / Shuttle Accommodations (800m–2,500m with Dedicated Transit Bus) | `Measure per actual hotel on Google Maps; owner's contracted hotel list` | 5 | `verify` |
 | **F-HOTEL-DIST-WALKING** | Standard Walking Category Accommodations (250m–900m / 4–14 Minute Walk) | `Measure per actual hotel on Google Maps; owner's contracted hotel list` | 16 | `verify` |
 | **F-HOTEL-HOTLINE-930** | Saudi Ministry of Tourism Hospitality Consumer Complaint Line (Toll-Free 930) | `Saudi Ministry of Tourism (https://mt.gov.sa)` | 1 | `verify` |
 | **F-LEGAL-REGULATORY-PAK** | Statutory Pakistani Corporate Registrations (SECP, FBR NTN / ATL, Provincial DTS) | `Securities & Exchange Commission of Pakistan / FBR / Provincial DTS` | 2 | `verify` |
-| **F-MEAL-BUDGET-ECONOMY** | Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day) | `Owner's own supplier quote / contract (no public authority)` | 13 | `verify` |
-| **F-MEAL-BUDGET-STANDARD** | Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
+| **F-MEAL-BUDGET-ECONOMY** | Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day) | `Owner's own supplier quote / contract (no public authority)` | 15 | `verify` |
+| **F-MEAL-BUDGET-STANDARD** | Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day) | `Owner's own supplier quote / contract (no public authority)` | 3 | `verify` |
 | **F-MOSQUE-JUMMAH-TIMING** | Friday Congregational Arrival Advisory (Arrive by 9:30 AM – 10:00 AM Before Shaded Courtyards Fill) | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
 | **F-MOSQUE-STROLLER-POLICY** | Two Holy Mosques Stroller, Wheelchair, and Mataf Access Regulations | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
 | **F-MOSQUE-TAHAJJUD-TIMING** | Voluntary Night Prayer (Tahajjud) & Late-Night Tawaf Timing Parameters | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
@@ -39,9 +40,10 @@
 | **F-TRANS-LOCAL-TAXI** | Short Urban Taxi Fares (~SAR 20–40 per Trip within Central Holy City Districts) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-TRANS-LOCAL-TAXI-BUDGET** | Incidentals: Occasional Local Taxi Spending Budget (~SAR 150–300 for Itinerary) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-TRANS-POLICE-CORDON** | Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times | `Saudi Traffic Police & Makkah Transport Authority` | 3 | `verify` |
-| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` | 9 | `verify` |
+| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` | 10 | `verify` |
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` | 5 | `verify` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | `Owner's own supplier quote / contract (no public authority)` | 4 | `verify` |
+| **F-TRANS-ZIYARAT-TAXI** | Private Ziyarat Holy Site Excursion Taxi (~SAR 150–250 per Vehicle) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-VACCINE-COVID** | COVID-19 Health Directives (Mandatory Certificate Requirement Lifted for Entry) | `Saudi Ministry of Health (https://www.moh.gov.sa)` | 1 | `verify` |
 | **F-VACCINE-ENTRY-REFUSAL** | Health Regulatory Compliance and Border Entry Enforcement (Entry Refusal for Non-Compliance) | `Saudi Ministry of Health / Saudi Border Authorities` | 1 | `verify` |
 | **F-VACCINE-HAJI-CAMPS** | Government Health Counters & Seasonal Haji Camp Vaccination Centers in Pakistan | `Ministry of Religious Affairs (Pakistan) / Provincial Health Directorates` | 1 | `verify` |
@@ -51,7 +53,7 @@
 | **F-VISA-DOCS-PASSPORT-VALIDITY** | Mandatory Travel Document Standards (Minimum 6 Months Passport Validity) | `Directorate General of Immigration & Passports (DGIP) / IATA` | 2 | `verify` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` | 5 | `verify` |
 | **F-VISA-FAMILY-VISIT** | Electronic Personal & Family Visit Visa Conversion for Umrah Pilgrimage | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` | 1 | `verify` |
-| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` | 5 | `verify` |
+| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` | 6 | `verify` |
 | **F-VISA-HOTEL-VOUCHER** | Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers) | `Saudi Ministry of Hajj & Umrah / Nusuk Platform` | 3 | `verify` |
 | **F-VISA-INSURANCE-CUT** | Mandatory Health Insurance Premium & Coverage (Reported 63% Fee Reduction) | `Saudi Council of Health Insurance (CHI) / Nusuk (https://www.nusuk.sa)` | 9 | `verify` |
 | **F-VISA-NATIONWIDE-TRAVEL** | Unrestricted Domestic Travel Rights Under Umrah Visas (Access to All Saudi Cities) | `Saudi Ministry of Interior / Ministry of Hajj & Umrah` | 1 | `verify` |

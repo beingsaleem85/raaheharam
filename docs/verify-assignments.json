@@ -7,7 +7,7 @@
     "fact_id": "F-LEGAL-REGULATORY-PAK",
     "kind": "verify",
     "action": "Confirm legal compliance with Ministry of Religious Affairs (MORA) & SECP requirements",
-    "sentence": "In Pakistan, any legitimate pilgrimage consultancy must maintain active commercial registrations. Inquire about the company's registration with the Securities & Exchange Commission of Pakistan (SECP) or registrar of firms, its active status on the Federal Board of Revenue (FBR) Active Taxpayer List (ATL), and its provincial Department of Tourist Services (DTS) licensing under provincial tourism authorities. Request their National Tax Number (NTN) and confirm its validity online on the official FBR portal."
+    "sentence": "In Pakistan, any legitimate pilgrimage consultancy must maintain active commercial registrations. Inquire about the company's registration with the Securities & Exchange Commission of Pakistan (SECP) or registrar of firms, its active status on the Federal Board of Revenue (FBR) Active Taxpayer List (ATL), and its provincial Department of Tourist Services (DTS) [VERIFY] licensing under provincial tourism authorities. Request their National Tax Number (NTN) and confirm its validity online on the official FBR portal."
   },
   {
     "tag_index": 2,
@@ -17,7 +17,7 @@
     "fact_id": "F-LEGAL-REGULATORY-PAK",
     "kind": "verify",
     "action": "Confirm legal compliance with Ministry of Religious Affairs (MORA) & SECP requirements",
-    "sentence": "File a Grievance with Provincial Tourism Authorities: Submit a written complaint detailing the operator's misconduct to the Department of Tourist Services (DTS) in your provincial capital for regulatory cancellation of commercial permits."
+    "sentence": "File a Grievance with Provincial Tourism Authorities: Submit a written complaint detailing the operator's misconduct to the Department of Tourist Services (DTS) [VERIFY] in your provincial capital for regulatory cancellation of commercial permits."
   },
   {
     "tag_index": 3,
@@ -27,7 +27,7 @@
     "fact_id": "P-LEGAL-PASSPORT-WITHHOLDING",
     "kind": "verify",
     "action": "Confirm prohibition against agency withholding of original pilgrim passports",
-    "sentence": "No. Passports remain the legal property of the Government of Pakistan issued for citizen use. Withholding a pilgrim's passport is unlawful; report such incidents to local law enforcement or the FIA . If an agent unlawfully refuses to return your passport, report the matter to local police and the FIA immediately."
+    "sentence": "No. Passports remain the legal property of the Government of Pakistan issued for citizen use. Withholding a pilgrim's passport is unlawful; report such incidents to local law enforcement or the FIA [VERIFY] . If an agent unlawfully refuses to return your passport, report the matter to local police and the FIA immediately."
   },
   {
     "tag_index": 4,
@@ -37,27 +37,27 @@
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
     "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "In mid-summer, afternoon temperatures in Makkah frequently exceed 42\u00b0C , making daytime circumambulations across the Mataf marble strenuous. Conversely, during the winter months of December and January, daytime temperatures are pleasantly mild, creating optimal physical conditions for walking. Similarly, traveling during quiet autumn shoulder months allows you to pray near the Ka'bah with minimal congestion, whereas visiting during the final ten nights of Ramadan brings you into congregation with exceptionally large numbers of worshippers from across the globe."
+    "sentence": "In mid-summer, afternoon temperatures in Makkah frequently exceed 42\u00b0C [VERIFY] , making daytime circumambulations across the Mataf marble strenuous. Conversely, during the winter months of December and January, daytime temperatures are pleasantly mild, creating optimal physical conditions for walking. Similarly, traveling during quiet autumn shoulder months allows you to pray near the Ka'bah with minimal congestion, whereas visiting during the final ten nights of Ramadan brings you into congregation with exceptionally large numbers of worshippers from across the globe."
   },
   {
     "tag_index": 5,
     "page": "best-time-to-perform-umrah",
     "file": "public_html/storage/content/bodies/guides/best-time-to-perform-umrah.html",
-    "anchor": "22\u00b0C \u2013 28\u00b0C (Pleasant)",
+    "anchor": "22\u00b0C \u2013 28\u00b0C [VERIFY] (Pleasant)",
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
-    "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "22\u00b0C \u2013 28\u00b0C (Pleasant)"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for best-time-to-perform-umrah",
+    "sentence": "22\u00b0C \u2013 28\u00b0C [VERIFY] (Pleasant)"
   },
   {
     "tag_index": 6,
     "page": "best-time-to-perform-umrah",
     "file": "public_html/storage/content/bodies/guides/best-time-to-perform-umrah.html",
-    "anchor": "30\u00b0C \u2013 36\u00b0C (Warm)",
+    "anchor": "30\u00b0C \u2013 36\u00b0C [VERIFY] (Warm)",
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
-    "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "30\u00b0C \u2013 36\u00b0C (Warm)"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for best-time-to-perform-umrah",
+    "sentence": "30\u00b0C \u2013 36\u00b0C [VERIFY] (Warm)"
   },
   {
     "tag_index": 7,
@@ -67,17 +67,17 @@
     "fact_id": "F-SEASON-LUNAR-CYCLE",
     "kind": "verify",
     "action": "Confirm Islamic lunar calendar shift (~10-11 days annually) regarding Gregorian seasons",
-    "sentence": "Varies (shifts ~11 days earlier each solar year )"
+    "sentence": "Varies (shifts ~11 days earlier each solar year [VERIFY] )"
   },
   {
     "tag_index": 8,
     "page": "best-time-to-perform-umrah",
     "file": "public_html/storage/content/bodies/guides/best-time-to-perform-umrah.html",
-    "anchor": "34\u00b0C \u2013 40\u00b0C (Hot)",
+    "anchor": "34\u00b0C \u2013 40\u00b0C [VERIFY] (Hot)",
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
-    "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "34\u00b0C \u2013 40\u00b0C (Hot)"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for best-time-to-perform-umrah",
+    "sentence": "34\u00b0C \u2013 40\u00b0C [VERIFY] (Hot)"
   },
   {
     "tag_index": 9,
@@ -87,7 +87,7 @@
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
     "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "Mild Weather: Daytime temperatures in Makkah average a comfortable 25\u00b0C to 28\u00b0C , while evenings are refreshingly cool. In Madinah, temperatures often drop to 12\u00b0C or 15\u00b0C after Isha and before Fajr, requiring light woolens or jackets."
+    "sentence": "Mild Weather: Daytime temperatures in Makkah average a comfortable 25\u00b0C to 28\u00b0C [VERIFY] , while evenings are refreshingly cool. In Madinah, temperatures often drop to 12\u00b0C or 15\u00b0C [VERIFY] after Isha and before Fajr, requiring light woolens or jackets."
   },
   {
     "tag_index": 10,
@@ -97,7 +97,7 @@
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
     "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "Mild Weather: Daytime temperatures in Makkah average a comfortable 25\u00b0C to 28\u00b0C , while evenings are refreshingly cool. In Madinah, temperatures often drop to 12\u00b0C or 15\u00b0C after Isha and before Fajr, requiring light woolens or jackets."
+    "sentence": "Mild Weather: Daytime temperatures in Makkah average a comfortable 25\u00b0C to 28\u00b0C [VERIFY] , while evenings are refreshingly cool. In Madinah, temperatures often drop to 12\u00b0C or 15\u00b0C [VERIFY] after Isha and before Fajr, requiring light woolens or jackets."
   },
   {
     "tag_index": 11,
@@ -107,7 +107,7 @@
     "fact_id": "F-SEASON-LUNAR-CYCLE",
     "kind": "verify",
     "action": "Confirm Islamic lunar calendar shift (~10-11 days annually) regarding Gregorian seasons",
-    "sentence": "Because the Islamic calendar is strictly lunar (approximately 354 days per year), Ramadan moves approximately 11 days earlier each solar Gregorian year. Always check the official Saudi lunar calendar to identify the exact Gregorian window for Ramadan in any given year ."
+    "sentence": "Because the Islamic calendar is strictly lunar (approximately 354 days per year), Ramadan moves approximately 11 days earlier each solar Gregorian year. Always check the official Saudi lunar calendar to identify the exact Gregorian window for Ramadan in any given year [VERIFY] ."
   },
   {
     "tag_index": 12,
@@ -117,7 +117,7 @@
     "fact_id": "F-SEASON-LUNAR-CYCLE",
     "kind": "verify",
     "action": "Confirm Islamic lunar calendar shift (~10-11 days annually) regarding Gregorian seasons",
-    "sentence": "Note that because the Islamic lunar year moves approximately 11 days earlier each solar year, the timing of Hajj and the subsequent post-Hajj Umrah season reopening shifts accordingly; always check the current Saudi Ministry directives for official season dates ."
+    "sentence": "Note that because the Islamic lunar year moves approximately 11 days earlier each solar year, the timing of Hajj and the subsequent post-Hajj Umrah season reopening shifts accordingly; always check the current Saudi Ministry directives for official season dates [VERIFY] ."
   },
   {
     "tag_index": 13,
@@ -127,7 +127,7 @@
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
     "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "Warmer Weather: Daytime temperatures remain relatively hot (35\u00b0C to 40\u00b0C ). Pilgrims should plan their Tawaf rituals during early morning (Ishraq) or late evening hours after Isha."
+    "sentence": "Warmer Weather: Daytime temperatures remain relatively hot (35\u00b0C to 40\u00b0C [VERIFY] ). Pilgrims should plan their Tawaf rituals during early morning (Ishraq) or late evening hours after Isha."
   },
   {
     "tag_index": 14,
@@ -137,7 +137,7 @@
     "fact_id": "F-SEASON-LUNAR-CYCLE",
     "kind": "verify",
     "action": "Confirm Islamic lunar calendar shift (~10-11 days annually) regarding Gregorian seasons",
-    "sentence": "Whenever sacred Islamic months such as Rajab, Shaban, or early Ramadan coincide with this spring period (as the lunar calendar shifts approximately 11 days earlier each year), congregational density increases as international pilgrims arrive for spiritual preparation ."
+    "sentence": "Whenever sacred Islamic months such as Rajab, Shaban, or early Ramadan coincide with this spring period (as the lunar calendar shifts approximately 11 days earlier each year), congregational density increases as international pilgrims arrive for spiritual preparation [VERIFY] ."
   },
   {
     "tag_index": 15,
@@ -147,7 +147,7 @@
     "fact_id": "F-SEASON-HAJJ-PAUSE",
     "kind": "verify",
     "action": "Confirm annual Hajj pause dates and Umrah visa issuance suspension window",
-    "sentence": "Can be undertaken throughout the active pilgrimage year, except during the pre-Hajj closure when Umrah visa issuance is paused and holy city entry is restricted for several weeks leading up to and during the annual Hajj season ."
+    "sentence": "Can be undertaken throughout the active pilgrimage year, except during the pre-Hajj closure when Umrah visa issuance is paused and holy city entry is restricted for several weeks leading up to and during the annual Hajj season [VERIFY] ."
   },
   {
     "tag_index": 16,
@@ -157,7 +157,7 @@
     "fact_id": "F-SEASON-HAJJ-PAUSE",
     "kind": "verify",
     "action": "Confirm annual Hajj pause dates and Umrah visa issuance suspension window",
-    "sentence": "Available most of the year except the annual Hajj-season pause; exact dates established by the Saudi ministry ."
+    "sentence": "Available most of the year except the annual Hajj-season pause; exact dates established by the Saudi ministry [VERIFY] ."
   },
   {
     "tag_index": 17,
@@ -167,1996 +167,2126 @@
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "Seasonal Scheduling (Umrah): In contrast, Umrah can be scheduled across most of the year except during the annual Hajj-season pause. Pakistani families frequently travel during winter school breaks, public holidays, or during Ramadan. Processing time varies by season and by how complete your documents and Nusuk booking are . For details on visa requirements, see our Umrah Visa Guide ."
+    "sentence": "Seasonal Scheduling (Umrah): In contrast, Umrah can be scheduled across most of the year except during the annual Hajj-season pause. Pakistani families frequently travel during winter school breaks, public holidays, or during Ramadan. Processing time varies by season and by how complete your documents and Nusuk booking are [VERIFY] . For details on visa requirements, see our Umrah Visa Guide ."
   },
   {
     "tag_index": 18,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Government Visa Fee: SAR 300 baseline",
+    "fact_id": "F-VISA-FEE-STATUTORY",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Government Visa Fee: SAR 300 baseline tariff for standard electronic visa processing [VERIFY] ."
+  },
+  {
+    "tag_index": 19,
     "page": "umrah-cost-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
     "anchor": "Mandatory Health Insurance: Compulsory insurance c",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Mandatory Health Insurance: Compulsory insurance covering emergency hospitalization, illness, and accidents within the Kingdom. Premiums vary by age and coverage tier (the baseline mandatory insurance premium was reported reduced by 63% from SR 235 down to SR 87 per pilgrim ; confirmed at booking)."
+    "sentence": "Mandatory Health Insurance: Compulsory insurance covering emergency hospitalization, illness, and accidents within the Kingdom. Premiums vary by age and coverage tier (the baseline mandatory insurance premium was reported reduced by 63% from SR 235 down to SR 87 per pilgrim [VERIFY] ; confirmed at booking)."
   },
   {
-    "tag_index": 19,
+    "tag_index": 20,
     "page": "umrah-cost-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
     "anchor": "Electronic Portal Fee: Administrative platform cha",
     "fact_id": "F-VISA-PORTAL-FEE",
     "kind": "verify",
     "action": "Confirm electronic portal and service administration fee components",
-    "sentence": "Electronic Portal Fee: Administrative platform charges (Enjaz/MOFA system fees; confirmed at booking )."
-  },
-  {
-    "tag_index": 20,
-    "page": "umrah-cost-from-pakistan",
-    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
-    "anchor": "Standard economy tickets generally include 30kg to",
-    "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
-    "kind": "verify",
-    "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
-    "sentence": "Standard economy tickets generally include 30kg to 40kg of checked baggage allowance plus 7kg of cabin hand luggage (subject to individual airline ticket rules ). Under Saudi civil aviation (GACA) directives, pilgrims departing on Umrah visas are permitted to purchase one 5-liter factory-sealed bottle of official Zamzam water at King Abdulaziz International Airport (Jeddah) or Prince Mohammad bin Abdulaziz Airport (Madinah), checked as a dedicated separate item (never inside suitcases). Note that whether the 5L bottle is complimentary or deducted from your ticketed weight depends entirely on your airline's specific policy ."
+    "sentence": "Electronic Portal Fee: Administrative platform charges (Enjaz/MOFA system fees; confirmed at booking [VERIFY] )."
   },
   {
     "tag_index": 21,
     "page": "umrah-cost-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
     "anchor": "Standard economy tickets generally include 30kg to",
-    "fact_id": "F-ZAMZAM-ALLOWANCE",
+    "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
     "kind": "verify",
-    "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
-    "sentence": "Standard economy tickets generally include 30kg to 40kg of checked baggage allowance plus 7kg of cabin hand luggage (subject to individual airline ticket rules ). Under Saudi civil aviation (GACA) directives, pilgrims departing on Umrah visas are permitted to purchase one 5-liter factory-sealed bottle of official Zamzam water at King Abdulaziz International Airport (Jeddah) or Prince Mohammad bin Abdulaziz Airport (Madinah), checked as a dedicated separate item (never inside suitcases). Note that whether the 5L bottle is complimentary or deducted from your ticketed weight depends entirely on your airline's specific policy ."
+    "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
+    "sentence": "Standard economy tickets generally include 30kg to 40kg of checked baggage allowance plus 7kg of cabin hand luggage (subject to individual airline ticket rules [VERIFY] ). Under Saudi civil aviation (GACA) directives, pilgrims departing on Umrah visas are permitted to purchase one 5-liter factory-sealed bottle of official Zamzam water at King Abdulaziz International Airport (Jeddah) or Prince Mohammad bin Abdulaziz Airport (Madinah), checked as a dedicated separate item (never inside suitcases). Note that whether the 5L bottle is complimentary or deducted from your ticketed weight depends entirely on your airline's specific policy [VERIFY] ."
   },
   {
     "tag_index": 22,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Standard economy tickets generally include 30kg to",
+    "fact_id": "F-ZAMZAM-ALLOWANCE",
+    "kind": "verify",
+    "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
+    "sentence": "Standard economy tickets generally include 30kg to 40kg of checked baggage allowance plus 7kg of cabin hand luggage (subject to individual airline ticket rules [VERIFY] ). Under Saudi civil aviation (GACA) directives, pilgrims departing on Umrah visas are permitted to purchase one 5-liter factory-sealed bottle of official Zamzam water at King Abdulaziz International Airport (Jeddah) or Prince Mohammad bin Abdulaziz Airport (Madinah), checked as a dedicated separate item (never inside suitcases). Note that whether the 5L bottle is complimentary or deducted from your ticketed weight depends entirely on your airline's specific policy [VERIFY] ."
+  },
+  {
+    "tag_index": 23,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Haramain High-Speed Bullet Train: The modern",
+    "fact_id": "F-TRANS-TRAIN-FARE",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Haramain High-Speed Bullet Train: The modern electric train connects Jeddah Airport to Makkah in 54 minutes, and Makkah to Madinah in 2 hours and 20 minutes. Economy tickets typically cost approximately SAR 150 \u2013 SAR 250 per seat on the Haramain High-Speed Railway [VERIFY] . It offers world-class comfort, punctuality, and luggage handling."
+  },
+  {
+    "tag_index": 24,
     "page": "umrah-cost-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
     "anchor": "Private Chauffeur Sedan / SUV: Families desiring p",
     "fact_id": "F-TRANS-VEHICLE-TYPE",
     "kind": "verify",
     "action": "Confirm transport vehicle specifications (coach vs sedan vs family van)",
-    "sentence": "Private Chauffeur Sedan / SUV: Families desiring privacy and doorstep hotel-to-hotel convenience frequently book private vehicles (Toyota Camry or GMC Yukon) for SAR 400 to SAR 900 per intercity trip ."
+    "sentence": "Private Chauffeur Sedan / SUV: Families desiring privacy and doorstep hotel-to-hotel convenience frequently book private vehicles (Toyota Camry or GMC Yukon) for SAR 400 to SAR 900 per intercity trip [VERIFY] ."
   },
   {
-    "tag_index": 23,
+    "tag_index": 25,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Budget / Self-Dining: Makkah and Madinah",
+    "fact_id": "F-MEAL-BUDGET-ECONOMY",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Budget / Self-Dining: Makkah and Madinah are filled with clean, economical Pakistani, Indian, and Arabic cafeterias offering wholesome chicken biryani, lentils (daal), fresh tandoori roti, and vegetable dishes. Budgeting SAR 35 \u2013 SAR 60 per day per person is generally sufficient for economy daily meals [VERIFY] ."
+  },
+  {
+    "tag_index": 26,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Mid-Range Dining: Family-style restaurants and fast-food",
+    "fact_id": "F-MEAL-BUDGET-STANDARD",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Mid-Range Dining: Family-style restaurants and fast-food chains (such as Al-Baik, broast, or shawarma outlets) typically cost standard dining rates of SAR 70 \u2013 SAR 120 per person daily [VERIFY] ."
+  },
+  {
+    "tag_index": 27,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Hotel Buffet Inclusions: Adding a daily",
+    "fact_id": "F-MEAL-BUDGET-STANDARD",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Hotel Buffet Inclusions: Adding a daily international breakfast buffet at a 4-star or 5-star hotel typically adds approximately SAR 70 to SAR 120 per person per day to your package cost [VERIFY] ."
+  },
+  {
+    "tag_index": 28,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Local Saudi Mobile SIM Cards: A",
+    "fact_id": "F-EXPENSE-SIM-CARD",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Local Saudi Mobile SIM Cards: A local mobile data package (such as STC, Mobily, or Zain with 10GB to 25GB data and local calling) costs approximately SAR 60 \u2013 SAR 100 [VERIFY] . Free Wi-Fi is available in hotel lobbies, but having data inside the Haramain is essential for the Nusuk app."
+  },
+  {
+    "tag_index": 29,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Laundry Expenses: Hotels charge premium per-piece",
+    "fact_id": "F-EXPENSE-LAUNDRY",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Laundry Expenses: Hotels charge premium per-piece laundry rates. Look for local neighborhood laundromats that wash, press, and fold laundry for approximately SAR 15 \u2013 SAR 30 per bag / wash [VERIFY] ."
+  },
+  {
+    "tag_index": 30,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "Ziyarat Guide Gratuities: Private taxi drivers",
+    "fact_id": "F-TRANS-ZIYARAT-TAXI",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "Ziyarat Guide Gratuities: Private taxi drivers taking you to historical sites generally charge approximately SAR 150 \u2013 SAR 250 per vehicle tour [VERIFY] ."
+  },
+  {
+    "tag_index": 31,
+    "page": "umrah-cost-from-pakistan",
+    "file": "public_html/storage/content/bodies/guides/umrah-cost-from-pakistan.html",
+    "anchor": "For a standard 15-day pilgrimage where",
+    "fact_id": "F-EXPENSE-POCKET-MONEY",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-cost-from-pakistan",
+    "sentence": "For a standard 15-day pilgrimage where flights, hotels, visas, and transfers are pre-paid in your package, an individual pilgrim typically needs approximately SAR 2,000 to SAR 3,000 in pocket money (covering daily sustenance, local SIM card, laundry, incidental local transport, and basic souvenir dates across a 10 to 15-day stay) [VERIFY] ."
+  },
+  {
+    "tag_index": 32,
     "page": "umrah-for-women",
     "file": "public_html/storage/content/bodies/guides/umrah-for-women.html",
     "anchor": "Legal Entry Without a Mahram: Under official direc",
     "fact_id": "F-VISA-WOMEN-MAHRAM-RULE",
     "kind": "verify",
     "action": "Confirm regulation permitting women of all ages to perform Umrah without Mahram",
-    "sentence": "Legal Entry Without a Mahram: Under official directives enacted by the Saudi Ministry of Hajj and Umrah, women of all ages are legally permitted to obtain an electronic Umrah visa or tourist visa and enter the Kingdom without being accompanied by a male guardian (Mahram). Travelers should independently confirm any Pakistan-specific airline boarding requirements or tour group rules ."
+    "sentence": "Legal Entry Without a Mahram: Under official directives enacted by the Saudi Ministry of Hajj and Umrah, women of all ages are legally permitted to obtain an electronic Umrah visa or tourist visa and enter the Kingdom without being accompanied by a male guardian (Mahram). Travelers should independently confirm any Pakistan-specific airline boarding requirements or tour group rules [VERIFY] ."
   },
   {
-    "tag_index": 24,
+    "tag_index": 33,
     "page": "umrah-for-women",
     "file": "public_html/storage/content/bodies/guides/umrah-for-women.html",
     "anchor": "The General Authority designates separate visiting",
     "fact_id": "F-RAWDAH-WOMEN-TIMINGS",
     "kind": "verify",
     "action": "Confirm allocated visiting time windows for female pilgrims at Rawdah Sharif",
-    "sentence": "The General Authority designates separate visiting hours exclusively for women to ensure crowd safety, dignity, and calm prayer conditions. Timings shift based on prayer schedules and seasonal crowds ."
+    "sentence": "The General Authority designates separate visiting hours exclusively for women to ensure crowd safety, dignity, and calm prayer conditions. Timings shift based on prayer schedules and seasonal crowds [VERIFY] ."
   },
   {
-    "tag_index": 25,
+    "tag_index": 34,
     "page": "umrah-for-women",
     "file": "public_html/storage/content/bodies/guides/umrah-for-women.html",
     "anchor": "Under current Saudi Ministry crowd-management poli",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Under current Saudi Ministry crowd-management policies, advance Rawdah Sharif visiting permits are limited to once every 365 days per pilgrim on the Nusuk application, although same-day \"Instant Track\" permits may be available inside the mosque when capacity permits ."
+    "sentence": "Under current Saudi Ministry crowd-management policies, advance Rawdah Sharif visiting permits are limited to once every 365 days per pilgrim on the Nusuk application, although same-day \"Instant Track\" permits may be available inside the mosque when capacity permits [VERIFY] ."
   },
   {
-    "tag_index": 26,
+    "tag_index": 35,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "Furthermore, international airlines operating betw",
     "fact_id": "F-ZAMZAM-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
-    "sentence": "Furthermore, international airlines operating between Pakistan and Saudi Arabia enforce strict baggage weight limits (typically 30kg to 40kg checked baggage plus 7kg cabin carry-on). Overpacking heavy clothing leaves no space for returning with sacred gifts, including Ajwa dates, prayer rugs, and the permitted 5-liter bottle of Zamzam water . Following an itemized checklist ensures you pack precisely what is necessary while avoiding excess weight."
+    "sentence": "Furthermore, international airlines operating between Pakistan and Saudi Arabia enforce strict baggage weight limits (typically 30kg to 40kg checked baggage plus 7kg cabin carry-on). Overpacking heavy clothing leaves no space for returning with sacred gifts, including Ajwa dates, prayer rugs, and the permitted 5-liter bottle of Zamzam water [VERIFY] . Following an itemized checklist ensures you pack precisely what is necessary while avoiding excess weight."
   },
   {
-    "tag_index": 27,
+    "tag_index": 36,
+    "page": "umrah-packing-checklist",
+    "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
+    "anchor": "Saudi Riyal Cash: As an illustrative",
+    "fact_id": "F-EXPENSE-SIM-CARD",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for umrah-packing-checklist",
+    "sentence": "Saudi Riyal Cash: As an illustrative calculation example, carrying sufficient cash (SAR 300 to SAR 500) for immediate airport transportation, acquiring a local tourist SIM card (SAR 60 \u2013 SAR 100 [VERIFY] ), or incidentals upon landing."
+  },
+  {
+    "tag_index": 37,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "Nail Clippers and Small Hair Scissors (check-in ba",
     "fact_id": "F-AIRLINE-CABIN-PROHIBITIONS",
     "kind": "verify",
     "action": "Confirm prohibited cabin items against CAA and airline security guidelines",
-    "sentence": "Nail Clippers and Small Hair Scissors (check-in baggage only ): Required to perform Halq/Taqseer (hair cutting) after completing Sa'i. (Pack in checked luggage only, never in cabin baggage)."
+    "sentence": "Nail Clippers and Small Hair Scissors (check-in baggage only [VERIFY] ): Required to perform Halq/Taqseer (hair cutting) after completing Sa'i. (Pack in checked luggage only, never in cabin baggage)."
   },
   {
-    "tag_index": 28,
+    "tag_index": 38,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "UK Type G Power Plug Adapter: Saudi Arabia utilize",
     "fact_id": "F-SAUDI-ELECTRIC-GRID",
     "kind": "verify",
     "action": "Confirm UK Type G plug standard and voltage (230V/60Hz) in Saudi hotels",
-    "sentence": "UK Type G Power Plug Adapter: Saudi Arabia utilizes standard British Type G three-pin rectangular wall sockets operating at 230V/60Hz ."
+    "sentence": "UK Type G Power Plug Adapter: Saudi Arabia utilizes standard British Type G three-pin rectangular wall sockets operating at 230V/60Hz [VERIFY] ."
   },
   {
-    "tag_index": 29,
+    "tag_index": 39,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "Understand the Zamzam Policy: GACA permits one off",
     "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
-    "sentence": "Understand the Zamzam Policy: GACA permits one official, factory-sealed 5-liter bottle of Zamzam purchased at Jeddah/Madinah airport as a dedicated separate checked item. Never pack liquids inside normal suitcases. Check whether your specific airline includes this complimentary or counts it against your baggage allowance ."
+    "sentence": "Understand the Zamzam Policy: GACA permits one official, factory-sealed 5-liter bottle of Zamzam purchased at Jeddah/Madinah airport as a dedicated separate checked item. Never pack liquids inside normal suitcases. Check whether your specific airline includes this complimentary or counts it against your baggage allowance [VERIFY] ."
   },
   {
-    "tag_index": 30,
+    "tag_index": 40,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "Are scissors (check-in baggage only) permitted in ",
     "fact_id": "F-AIRLINE-CABIN-PROHIBITIONS",
     "kind": "verify",
     "action": "Confirm prohibited cabin items against CAA and airline security guidelines",
-    "sentence": "Are scissors (check-in baggage only) permitted in hand luggage for cutting hair after Umrah?"
+    "sentence": "Are scissors (check-in baggage only) [VERIFY] permitted in hand luggage for cutting hair after Umrah?"
   },
   {
-    "tag_index": 31,
+    "tag_index": 41,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "No. Aviation security regulations strictly prohibi",
     "fact_id": "F-AIRLINE-CABIN-PROHIBITIONS",
     "kind": "verify",
     "action": "Confirm prohibited cabin items against CAA and airline security guidelines",
-    "sentence": "No. Aviation security regulations strictly prohibit scissors, nail clippers, and razors (check-in baggage only ) in cabin hand luggage. All sharp cutting tools must be packed securely inside checked suitcases."
+    "sentence": "No. Aviation security regulations strictly prohibit scissors, nail clippers, and razors (check-in baggage only [VERIFY] ) in cabin hand luggage. All sharp cutting tools must be packed securely inside checked suitcases."
   },
   {
-    "tag_index": 32,
+    "tag_index": 42,
     "page": "umrah-packing-checklist",
     "file": "public_html/storage/content/bodies/guides/umrah-packing-checklist.html",
     "anchor": "Pakistan International Airlines (PIA) & Saudia \u2014 I",
     "fact_id": "F-ZAMZAM-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
-    "sentence": "Pakistan International Airlines (PIA) & Saudia \u2014 International passenger baggage rules and official Zamzam allowance directives."
+    "sentence": "Pakistan International Airlines (PIA) & Saudia \u2014 International passenger baggage rules and official Zamzam allowance [VERIFY] directives."
   },
   {
-    "tag_index": 33,
+    "tag_index": 43,
     "page": "umrah-vaccination-requirements",
     "file": "public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html",
     "anchor": "NADRA Polio Immunization Certificate with official",
     "fact_id": "F-VACCINE-POLIO",
     "kind": "verify",
     "action": "Confirm OPV/IPV polio booster documentation rules for Pakistani travelers",
-    "sentence": "NADRA Polio Immunization Certificate with official verifiable QR code ."
+    "sentence": "NADRA Polio Immunization Certificate with official verifiable QR code [VERIFY] ."
   },
   {
-    "tag_index": 34,
+    "tag_index": 44,
     "page": "umrah-vaccination-requirements",
     "file": "public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html",
     "anchor": "Regulatory Interval: The official Saudi MoH Pilgri",
     "fact_id": "P-VACCINE-POLIO-INTERVAL",
     "kind": "verify",
     "action": "Confirm polio vaccination timing window (at least 4 weeks prior to arrival)",
-    "sentence": "Regulatory Interval: The official Saudi MoH Pilgrims Health Regulations mandate proof of vaccination upon entry; no minimum interval is specified in the official MoH decree. Travelers should confirm airline boarding check procedures before travel ."
+    "sentence": "Regulatory Interval: The official Saudi MoH Pilgrims Health Regulations mandate proof of vaccination upon entry; no minimum interval is specified in the official MoH decree. Travelers should confirm airline boarding check procedures before travel [VERIFY] ."
   },
   {
-    "tag_index": 35,
+    "tag_index": 45,
     "page": "umrah-vaccination-requirements",
     "file": "public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html",
     "anchor": "NADRA Polio Certificate: Inoculations administered",
     "fact_id": "F-VACCINE-POLIO",
     "kind": "verify",
     "action": "Confirm OPV/IPV polio booster documentation rules for Pakistani travelers",
-    "sentence": "NADRA Polio Certificate: Inoculations administered at authorized municipal or provincial health centers (or seasonal government Haji camp counters) are recorded on NIMS to generate a NADRA Polio Certificate, presented at departure checks ."
+    "sentence": "NADRA Polio Certificate: Inoculations administered at authorized municipal or provincial health centers (or seasonal government Haji camp counters) are recorded on NIMS to generate a NADRA Polio Certificate, presented at departure checks [VERIFY] ."
   },
   {
-    "tag_index": 36,
+    "tag_index": 46,
     "page": "umrah-vaccination-requirements",
     "file": "public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html",
     "anchor": "Government Health Counters & Seasonal Haji Camps: ",
     "fact_id": "F-VACCINE-HAJI-CAMPS",
     "kind": "verify",
     "action": "Confirm government Haji Camp vaccination facility availability and timings",
-    "sentence": "Government Health Counters & Seasonal Haji Camps: Provincial Directorate of Health vaccination counters (operating at seasonal Haji camps during operational periods )."
+    "sentence": "Government Health Counters & Seasonal Haji Camps: Provincial Directorate of Health vaccination counters (operating at seasonal Haji camps during operational periods [VERIFY] )."
   },
   {
-    "tag_index": 37,
+    "tag_index": 47,
     "page": "umrah-vaccination-requirements",
     "file": "public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html",
     "anchor": "Saudi health regulations require the Meningococcal",
     "fact_id": "F-VACCINE-ENTRY-REFUSAL",
     "kind": "verify",
     "action": "Confirm border quarantine/refusal regulations for non-compliant vaccination records",
-    "sentence": "Saudi health regulations require the Meningococcal vaccine to be administered at least 10 days before arrival. Entry may be delayed or refused if this requirement is not met; follow ministry guidelines closely ."
+    "sentence": "Saudi health regulations require the Meningococcal vaccine to be administered at least 10 days before arrival. Entry may be delayed or refused if this requirement is not met; follow ministry guidelines closely [VERIFY] ."
   },
   {
-    "tag_index": 38,
+    "tag_index": 48,
     "page": "umrah-vaccination-requirements",
     "file": "public_html/storage/content/bodies/guides/umrah-vaccination-requirements.html",
     "anchor": "Saudi health authorities have lifted mandatory COV",
     "fact_id": "F-VACCINE-COVID",
     "kind": "verify",
     "action": "Confirm Covid-19 immunization guidance per current Saudi MoH regulations",
-    "sentence": "Saudi health authorities have lifted mandatory COVID-19 vaccination certificate requirements for entry . However, general immunization is recommended for travelers in large congregations."
+    "sentence": "Saudi health authorities have lifted mandatory COVID-19 vaccination certificate requirements for entry [VERIFY] . However, general immunization is recommended for travelers in large congregations."
   },
   {
-    "tag_index": 39,
+    "tag_index": 49,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Whether you apply through our dedicated Visa Assis",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Whether you apply through our dedicated Visa Assistance Services or as part of our all-inclusive Umrah Packages , having your identity documents, biometric data, and health records properly prepared in advance helps ensure smooth processing according to current seasonal timelines ."
+    "sentence": "Whether you apply through our dedicated Visa Assistance Services or as part of our all-inclusive Umrah Packages , having your identity documents, biometric data, and health records properly prepared in advance helps ensure smooth processing according to current seasonal timelines [VERIFY] ."
   },
   {
-    "tag_index": 40,
+    "tag_index": 50,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Your passport is the foundational travel document.",
     "fact_id": "F-VISA-DOCS-PASSPORT-VALIDITY",
     "kind": "verify",
     "action": "Confirm minimum 6-month passport validity requirement per DGIP and Saudi directives",
-    "sentence": "Your passport is the foundational travel document. Saudi immigration systems enforce the following technical criteria (subject to latest DGIP parameters ):"
+    "sentence": "Your passport is the foundational travel document. Saudi immigration systems enforce the following technical criteria (subject to latest DGIP parameters [VERIFY] ):"
   },
   {
-    "tag_index": 41,
+    "tag_index": 51,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Facial Exposure: Direct forward-facing view with n",
     "fact_id": "F-VISA-PHOTO-SPEC",
     "kind": "verify",
     "action": "Confirm passport photograph background and dimension specifications for visa portal",
-    "sentence": "Facial Exposure: Direct forward-facing view with neutral expression; eyes open and mouth closed. Face must cover approximately 70% to 80% of the frame ."
+    "sentence": "Facial Exposure: Direct forward-facing view with neutral expression; eyes open and mouth closed. Face must cover approximately 70% to 80% of the frame [VERIFY] ."
   },
   {
-    "tag_index": 42,
+    "tag_index": 52,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Saudi authorities utilize digital biometric enroll",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Saudi authorities utilize digital biometric enrollment via the official Saudi Visa Bio smartphone app for eligible applicant categories :"
+    "sentence": "Saudi authorities utilize digital biometric enrollment via the official Saudi Visa Bio smartphone app for eligible applicant categories [VERIFY] :"
   },
   {
-    "tag_index": 43,
+    "tag_index": 53,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Download the official Saudi Visa Bio mobile applic",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Download the official Saudi Visa Bio mobile application from the Google Play Store or Apple App Store where applicable ."
+    "sentence": "Download the official Saudi Visa Bio mobile application from the Google Play Store or Apple App Store where applicable [VERIFY] ."
   },
   {
-    "tag_index": 44,
+    "tag_index": 54,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Follow the app prompts to capture fingerprint scan",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Follow the app prompts to capture fingerprint scans via your phone's camera sensor ."
+    "sentence": "Follow the app prompts to capture fingerprint scans via your phone's camera sensor [VERIFY] ."
   },
   {
-    "tag_index": 45,
+    "tag_index": 55,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "The app generates a biometric enrollment confirmat",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "The app generates a biometric enrollment confirmation code linked to your visa file ."
+    "sentence": "The app generates a biometric enrollment confirmation code linked to your visa file [VERIFY] ."
   },
   {
-    "tag_index": 46,
+    "tag_index": 56,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Important Note: Submitting biometrics on the offic",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Important Note: Submitting biometrics on the official mobile app should not incur unauthorized third-party surcharges ."
+    "sentence": "Important Note: Submitting biometrics on the official mobile app should not incur unauthorized third-party surcharges [VERIFY] ."
   },
   {
-    "tag_index": 47,
+    "tag_index": 57,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "While not personal identity cards, the following c",
     "fact_id": "F-VISA-HOTEL-VOUCHER",
     "kind": "verify",
     "action": "Confirm mandatory verified hotel booking voucher requirement for visa issuance",
-    "sentence": "While not personal identity cards, the following confirmed travel reservations are typically required to complete visa package bookings :"
+    "sentence": "While not personal identity cards, the following confirmed travel reservations are typically required to complete visa package bookings [VERIFY] :"
   },
   {
-    "tag_index": 48,
+    "tag_index": 58,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Confirmed Hotel Booking Vouchers: Hotel vouchers i",
     "fact_id": "F-VISA-HOTEL-VOUCHER",
     "kind": "verify",
     "action": "Confirm mandatory verified hotel booking voucher requirement for visa issuance",
-    "sentence": "Confirmed Hotel Booking Vouchers: Hotel vouchers issued by registered properties in Makkah and Madinah matching your stay duration ."
+    "sentence": "Confirmed Hotel Booking Vouchers: Hotel vouchers issued by registered properties in Makkah and Madinah matching your stay duration [VERIFY] ."
   },
   {
-    "tag_index": 49,
+    "tag_index": 59,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Intercity Transport Confirmations: Pre-arranged tr",
     "fact_id": "F-VISA-TRANSPORT-VOUCHER",
     "kind": "verify",
     "action": "Confirm ground transportation voucher requirements for visa issuance",
-    "sentence": "Intercity Transport Confirmations: Pre-arranged transportation vouchers or bus transfer confirmation ."
+    "sentence": "Intercity Transport Confirmations: Pre-arranged transportation vouchers or bus transfer confirmation [VERIFY] ."
   },
   {
-    "tag_index": 50,
+    "tag_index": 60,
     "page": "umrah-visa-documents-required",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-documents-required.html",
     "anchor": "Under official Saudi regulations, women of all age",
     "fact_id": "F-VISA-WOMEN-MAHRAM-RULE",
     "kind": "verify",
     "action": "Confirm regulation permitting women of all ages to perform Umrah without Mahram",
-    "sentence": "Under official Saudi regulations, women of all ages are legally permitted to travel on Umrah visas without a male guardian (Mahram). No official permission letter is required by Saudi immigration authorities, although travelers should check specific airline boarding requirements before departure . Consulting your trusted religious scholar is advised for personal fiqh guidance. See our Umrah Guide for Women ."
+    "sentence": "Under official Saudi regulations, women of all ages are legally permitted to travel on Umrah visas without a male guardian (Mahram). No official permission letter is required by Saudi immigration authorities, although travelers should check specific airline boarding requirements before departure [VERIFY] . Consulting your trusted religious scholar is advised for personal fiqh guidance. See our Umrah Guide for Women ."
   },
   {
-    "tag_index": 51,
+    "tag_index": 61,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Baseline statutory fee: to be confirmed at booking",
     "fact_id": "F-VISA-FEE-STATUTORY",
     "kind": "verify",
     "action": "Confirm statutory SAR 300 baseline visa fee established by Saudi authorities",
-    "sentence": "Baseline statutory fee: to be confirmed at booking"
+    "sentence": "Baseline statutory fee: to be confirmed at booking [VERIFY]"
   },
   {
-    "tag_index": 52,
+    "tag_index": 62,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Standard statutory entry tariff established by the",
     "fact_id": "F-VISA-FEE-STATUTORY",
     "kind": "verify",
     "action": "Confirm statutory SAR 300 baseline visa fee established by Saudi authorities",
-    "sentence": "Standard statutory entry tariff established by the Saudi Ministry of Foreign Affairs (MOFA). Verify current rate on official Nusuk portal ."
+    "sentence": "Standard statutory entry tariff established by the Saudi Ministry of Foreign Affairs (MOFA). Verify current rate on official Nusuk portal [VERIFY] ."
   },
   {
-    "tag_index": 53,
+    "tag_index": 63,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Medical policy premium: to be confirmed at booking",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Medical policy premium: to be confirmed at booking"
+    "sentence": "Medical policy premium: to be confirmed at booking [VERIFY]"
   },
   {
-    "tag_index": 54,
+    "tag_index": 64,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Compulsory comprehensive medical policy covering e",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Compulsory comprehensive medical policy covering emergency hospital care; varies by age bracket ."
+    "sentence": "Compulsory comprehensive medical policy covering emergency hospital care; varies by age bracket [VERIFY] ."
   },
   {
-    "tag_index": 55,
+    "tag_index": 65,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Platform processing fee: to be confirmed at bookin",
     "fact_id": "F-VISA-PORTAL-FEE",
     "kind": "verify",
     "action": "Confirm electronic portal and service administration fee components",
-    "sentence": "Platform processing fee: to be confirmed at booking"
+    "sentence": "Platform processing fee: to be confirmed at booking [VERIFY]"
   },
   {
-    "tag_index": 56,
+    "tag_index": 66,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "The baseline statutory fee for an electronic Umrah",
     "fact_id": "F-VISA-FEE-STATUTORY",
     "kind": "verify",
     "action": "Confirm statutory SAR 300 baseline visa fee established by Saudi authorities",
-    "sentence": "The baseline statutory fee for an electronic Umrah visa is established by Saudi authorities at approximately SAR 300 (verify current schedule on the official Nusuk portal ). This fee grants single-entry permission to enter the Kingdom of Saudi Arabia, authorizes travel across all Saudi provinces, and allows a continuous stay of up to 90 days from the date of arrival. A multiple-entry 1-year Umrah visa option (365 days validity, cumulative 90 days stay) is also available through Nusuk package bookings ."
+    "sentence": "The baseline statutory fee for an electronic Umrah visa is established by Saudi authorities at approximately SAR 300 (verify current schedule on the official Nusuk portal [VERIFY] ). This fee grants single-entry permission to enter the Kingdom of Saudi Arabia, authorizes travel across all Saudi provinces, and allows a continuous stay of up to 90 days from the date of arrival. A multiple-entry 1-year Umrah visa option (365 days validity, cumulative 90 days stay) is also available through Nusuk package bookings [VERIFY] ."
   },
   {
-    "tag_index": 57,
+    "tag_index": 67,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "The baseline statutory fee for an electronic Umrah",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "The baseline statutory fee for an electronic Umrah visa is established by Saudi authorities at approximately SAR 300 (verify current schedule on the official Nusuk portal ). This fee grants single-entry permission to enter the Kingdom of Saudi Arabia, authorizes travel across all Saudi provinces, and allows a continuous stay of up to 90 days from the date of arrival. A multiple-entry 1-year Umrah visa option (365 days validity, cumulative 90 days stay) is also available through Nusuk package bookings ."
+    "sentence": "The baseline statutory fee for an electronic Umrah visa is established by Saudi authorities at approximately SAR 300 (verify current schedule on the official Nusuk portal [VERIFY] ). This fee grants single-entry permission to enter the Kingdom of Saudi Arabia, authorizes travel across all Saudi provinces, and allows a continuous stay of up to 90 days from the date of arrival. A multiple-entry 1-year Umrah visa option (365 days validity, cumulative 90 days stay) is also available through Nusuk package bookings [VERIFY] ."
   },
   {
-    "tag_index": 58,
+    "tag_index": 68,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Under Saudi regulations, visitors entering the Kin",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Under Saudi regulations, visitors entering the Kingdom must have mandatory medical insurance bound to their visa file. Mandatory insurance costs were reported reduced by 63% (from SR 235 down to SR 87 per pilgrim ); premiums vary by age and policy schedule. The insurance policy covers:"
+    "sentence": "Under Saudi regulations, visitors entering the Kingdom must have mandatory medical insurance bound to their visa file. Mandatory insurance costs were reported reduced by 63% (from SR 235 down to SR 87 per pilgrim [VERIFY] ); premiums vary by age and policy schedule. The insurance policy covers:"
   },
   {
-    "tag_index": 59,
+    "tag_index": 69,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Automated electronic visa issuance relies on centr",
     "fact_id": "F-VISA-PORTAL-FEE",
     "kind": "verify",
     "action": "Confirm electronic portal and service administration fee components",
-    "sentence": "Automated electronic visa issuance relies on centralized digital infrastructure connecting the Saudi Ministry of Hajj & Umrah, MOFA, and international immigration databases. Electronic platform processing charges apply per submitted application ."
+    "sentence": "Automated electronic visa issuance relies on centralized digital infrastructure connecting the Saudi Ministry of Hajj & Umrah, MOFA, and international immigration databases. Electronic platform processing charges apply per submitted application [VERIFY] ."
   },
   {
-    "tag_index": 60,
+    "tag_index": 70,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Base tariff + insurance + platform fee (amounts va",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Base tariff + insurance + platform fee (amounts variable / quoted in PKR starting from Rs. ___ )"
+    "sentence": "Base tariff + insurance + platform fee (amounts variable [VERIFY] / quoted in PKR starting from Rs. ___ )"
   },
   {
-    "tag_index": 61,
+    "tag_index": 71,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Entry window and stay length have changed more tha",
     "fact_id": "F-VISA-SINGLE-WINDOW",
     "kind": "verify",
     "action": "Confirm unified electronic processing mechanism for visa and health insurance",
-    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa."
+    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 check the dates printed on your visa."
   },
   {
-    "tag_index": 62,
+    "tag_index": 72,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Up to 90 Days",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "Up to 90 Days"
+    "sentence": "Up to 90 Days [VERIFY]"
   },
   {
-    "tag_index": 63,
+    "tag_index": 73,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Tourist e-visa tariff: variable schedule quoted in",
     "fact_id": "F-VISA-TOURIST-RULES",
     "kind": "verify",
     "action": "Confirm Saudi Tourist e-Visa eligibility criteria and Umrah privileges",
-    "sentence": "Tourist e-visa tariff: variable schedule quoted in SAR"
+    "sentence": "Tourist e-visa tariff: variable schedule quoted in SAR [VERIFY]"
   },
   {
-    "tag_index": 64,
+    "tag_index": 74,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Up to 90 Days per visit",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "Up to 90 Days per visit"
+    "sentence": "Up to 90 Days per visit [VERIFY]"
   },
   {
-    "tag_index": 65,
+    "tag_index": 75,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Multiple entries; covers Umrah outside Hajj season",
     "fact_id": "F-VISA-ELIGIBILITY-ROUTES",
     "kind": "verify",
     "action": "Confirm Umrah visa issuance pathways on Nusuk platform",
-    "sentence": "Multiple entries; covers Umrah outside Hajj season; subject to eligibility criteria ."
+    "sentence": "Multiple entries; covers Umrah outside Hajj season; subject to eligibility criteria [VERIFY] ."
   },
   {
-    "tag_index": 66,
+    "tag_index": 76,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Once an electronic visa is approved and issued by ",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Once an electronic visa is approved and issued by the Saudi authorities, government processing fees and medical insurance premiums are generally non-refundable under Saudi immigration regulations ."
+    "sentence": "Once an electronic visa is approved and issued by the Saudi authorities, government processing fees and medical insurance premiums are generally non-refundable under Saudi immigration regulations [VERIFY] ."
   },
   {
-    "tag_index": 67,
+    "tag_index": 77,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Baseline visa tariffs generally apply to all appli",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Baseline visa tariffs generally apply to all applicants regardless of age, while insurance premiums may vary by age bracket ."
+    "sentence": "Baseline visa tariffs generally apply to all applicants regardless of age, while insurance premiums may vary by age bracket [VERIFY] ."
   },
   {
-    "tag_index": 68,
+    "tag_index": 78,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Entry window and stay length have changed across r",
     "fact_id": "F-VISA-SINGLE-WINDOW",
     "kind": "verify",
     "action": "Confirm unified electronic processing mechanism for visa and health insurance",
-    "sentence": "Entry window and stay length have changed across recent regulatory announcements; recent circulars report a 30-day window from issuance to enter and up to 90 days stay after entry \u2014 always verify the exact entry and expiry dates stamped on your visa document."
+    "sentence": "Entry window and stay length have changed across recent regulatory announcements; recent circulars report a 30-day window from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 always verify the exact entry and expiry dates stamped on your visa document."
   },
   {
-    "tag_index": 69,
+    "tag_index": 79,
     "page": "umrah-visa-fee-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-fee-pakistan.html",
     "anchor": "Umrah visas are issued through the Nusuk platform,",
     "fact_id": "F-VISA-ELIGIBILITY-ROUTES",
     "kind": "verify",
     "action": "Confirm Umrah visa issuance pathways on Nusuk platform",
-    "sentence": "Umrah visas are issued through the Nusuk platform, either with a licensed operator's package or, where eligible, directly . Eligibility rules and direct portal options are subject to ongoing ministry updates."
+    "sentence": "Umrah visas are issued through the Nusuk platform, either with a licensed operator's package or, where eligible, directly [VERIFY] . Eligibility rules and direct portal options are subject to ongoing ministry updates."
   },
   {
-    "tag_index": 70,
+    "tag_index": 80,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "For decades, obtaining a pilgrimage visa involved ",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "For decades, obtaining a pilgrimage visa involved paper passports being submitted to foreign consulates, resulting in weeks of processing delays and uncertainty. Under Saudi Arabia's ongoing digital transformation and Vision 2030 modernization, the pilgrimage entry process has transitioned into an automated electronic visa framework. Today, Pakistani passport holders can obtain an approved electronic visa (e-Visa) through the Nusuk platform or licensed travel facilitators, with processing time depending on seasonal volume and documentation completeness ."
+    "sentence": "For decades, obtaining a pilgrimage visa involved paper passports being submitted to foreign consulates, resulting in weeks of processing delays and uncertainty. Under Saudi Arabia's ongoing digital transformation and Vision 2030 modernization, the pilgrimage entry process has transitioned into an automated electronic visa framework. Today, Pakistani passport holders can obtain an approved electronic visa (e-Visa) through the Nusuk platform or licensed travel facilitators, with processing time depending on seasonal volume and documentation completeness [VERIFY] ."
   },
   {
-    "tag_index": 71,
+    "tag_index": 81,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Entry window and stay length have changed more tha",
     "fact_id": "F-VISA-SINGLE-WINDOW",
     "kind": "verify",
     "action": "Confirm unified electronic processing mechanism for visa and health insurance",
-    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa."
+    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 check the dates printed on your visa."
   },
   {
-    "tag_index": 72,
+    "tag_index": 82,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Up to 90 days stay duration",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "Up to 90 days stay duration"
+    "sentence": "Up to 90 days stay duration [VERIFY]"
   },
   {
-    "tag_index": 73,
+    "tag_index": 83,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Available to valid Pakistani passport holders thro",
     "fact_id": "F-VISA-ELIGIBILITY-ROUTES",
     "kind": "verify",
     "action": "Confirm Umrah visa issuance pathways on Nusuk platform",
-    "sentence": "Available to valid Pakistani passport holders through the Nusuk platform, either via a licensed facilitator's package or directly where eligible ."
+    "sentence": "Available to valid Pakistani passport holders through the Nusuk platform, either via a licensed facilitator's package or directly where eligible [VERIFY] ."
   },
   {
-    "tag_index": 74,
+    "tag_index": 84,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Requires pre-booked Nusuk service packages for eac",
     "fact_id": "F-SEASON-HAJJ-PAUSE",
     "kind": "verify",
     "action": "Confirm annual Hajj pause dates and Umrah visa issuance suspension window",
-    "sentence": "Requires pre-booked Nusuk service packages for each trip; deactivates on exit and reactivates on new booking; blackout during Hajj season ."
+    "sentence": "Requires pre-booked Nusuk service packages for each trip; deactivates on exit and reactivates on new booking; blackout during Hajj season [VERIFY] ."
   },
   {
-    "tag_index": 75,
+    "tag_index": 85,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Available to eligible applicants, subject to preva",
     "fact_id": "F-VISA-BILATERAL-ROUTES",
     "kind": "verify",
     "action": "Confirm bilateral transit and tourist visa eligibility routes for Pakistan",
-    "sentence": "Available to eligible applicants, subject to prevailing diplomatic and bilateral requirements ."
+    "sentence": "Available to eligible applicants, subject to prevailing diplomatic and bilateral requirements [VERIFY] ."
   },
   {
-    "tag_index": 76,
+    "tag_index": 86,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Issued with ticket purchase on Saudia or Flynas fo",
     "fact_id": "F-VISA-STOPOVER-TRANSIT",
     "kind": "verify",
     "action": "Confirm 96-hour Stopover / Transit Visa rules and airline booking pathway",
-    "sentence": "Issued with ticket purchase on Saudia or Flynas for transit passengers ."
+    "sentence": "Issued with ticket purchase on Saudia or Flynas for transit passengers [VERIFY] ."
   },
   {
-    "tag_index": 77,
+    "tag_index": 87,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Sponsored by immediate family members legally resi",
     "fact_id": "F-VISA-FAMILY-VISIT",
     "kind": "verify",
     "action": "Confirm Family Visit Visa Umrah eligibility per Ministry of Foreign Affairs",
-    "sentence": "Sponsored by immediate family members legally residing or working in Saudi Arabia (family visit visa conversion) ."
+    "sentence": "Sponsored by immediate family members legally residing or working in Saudi Arabia (family visit visa conversion) [VERIFY] ."
   },
   {
-    "tag_index": 78,
+    "tag_index": 88,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Entry window and permitted stay length have change",
     "fact_id": "F-VISA-SINGLE-WINDOW",
     "kind": "verify",
     "action": "Confirm unified electronic processing mechanism for visa and health insurance",
-    "sentence": "Entry window and permitted stay length have changed across recent regulatory circulars; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry \u2014 verify the exact dates printed on your visa document."
+    "sentence": "Entry window and permitted stay length have changed across recent regulatory circulars; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 verify the exact dates printed on your visa document."
   },
   {
-    "tag_index": 79,
+    "tag_index": 89,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Nusuk Booking Rule: Unlike unrestricted tourist vi",
     "fact_id": "F-VISA-TOURIST-RULES",
     "kind": "verify",
     "action": "Confirm Saudi Tourist e-Visa eligibility criteria and Umrah privileges",
-    "sentence": "Nusuk Booking Rule: Unlike unrestricted tourist visas, repeat entries on the multiple-entry Umrah visa require purchasing an approved service package through licensed operators on the official Nusuk portal for each individual visit ."
+    "sentence": "Nusuk Booking Rule: Unlike unrestricted tourist visas, repeat entries on the multiple-entry Umrah visa require purchasing an approved service package through licensed operators on the official Nusuk portal for each individual visit [VERIFY] ."
   },
   {
-    "tag_index": 80,
+    "tag_index": 90,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Deactivation & Reactivation: The visa automaticall",
     "fact_id": "F-VISA-ELIGIBILITY-ROUTES",
     "kind": "verify",
     "action": "Confirm Umrah visa issuance pathways on Nusuk platform",
-    "sentence": "Deactivation & Reactivation: The visa automatically deactivates upon departure from Saudi Arabia and reactivates when a new compliant Nusuk package is confirmed ."
+    "sentence": "Deactivation & Reactivation: The visa automatically deactivates upon departure from Saudi Arabia and reactivates when a new compliant Nusuk package is confirmed [VERIFY] ."
   },
   {
-    "tag_index": 81,
+    "tag_index": 91,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Hajj Season Blackout: Entry on multiple-entry Umra",
     "fact_id": "F-SEASON-HAJJ-PAUSE",
     "kind": "verify",
     "action": "Confirm annual Hajj pause dates and Umrah visa issuance suspension window",
-    "sentence": "Hajj Season Blackout: Entry on multiple-entry Umrah visas is strictly barred during the annual Hajj season (typically from 1st of Dhu Al-Qi'dah to 13th of Dhu Al-Hijjah). Subject to official Ministry notifications ."
+    "sentence": "Hajj Season Blackout: Entry on multiple-entry Umrah visas is strictly barred during the annual Hajj season (typically from 1st of Dhu Al-Qi'dah to 13th of Dhu Al-Hijjah). Subject to official Ministry notifications [VERIFY] ."
   },
   {
-    "tag_index": 82,
+    "tag_index": 92,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Pakistani citizens who qualify under prevailing bi",
     "fact_id": "F-VISA-TOURIST-RULES",
     "kind": "verify",
     "action": "Confirm Saudi Tourist e-Visa eligibility criteria and Umrah privileges",
-    "sentence": "Pakistani citizens who qualify under prevailing bilateral or regional agreements (such as holders of valid, previously used visas from the US, UK, or Schengen area ) may apply for the 1-year multiple-entry Tourist Visa. This visa allows travelers to perform Umrah throughout the year, with the sole exception of the official annual Hajj pilgrimage season. The tourist visa permits multiple entries of up to 90 days per visit within the 365-day validity window ."
+    "sentence": "Pakistani citizens who qualify under prevailing bilateral or regional agreements (such as holders of valid, previously used visas from the US, UK, or Schengen area [VERIFY] ) may apply for the 1-year multiple-entry Tourist Visa. This visa allows travelers to perform Umrah throughout the year, with the sole exception of the official annual Hajj pilgrimage season. The tourist visa permits multiple entries of up to 90 days per visit within the 365-day validity window [VERIFY] ."
   },
   {
-    "tag_index": 83,
+    "tag_index": 93,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Pakistani citizens who qualify under prevailing bi",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "Pakistani citizens who qualify under prevailing bilateral or regional agreements (such as holders of valid, previously used visas from the US, UK, or Schengen area ) may apply for the 1-year multiple-entry Tourist Visa. This visa allows travelers to perform Umrah throughout the year, with the sole exception of the official annual Hajj pilgrimage season. The tourist visa permits multiple entries of up to 90 days per visit within the 365-day validity window ."
+    "sentence": "Pakistani citizens who qualify under prevailing bilateral or regional agreements (such as holders of valid, previously used visas from the US, UK, or Schengen area [VERIFY] ) may apply for the 1-year multiple-entry Tourist Visa. This visa allows travelers to perform Umrah throughout the year, with the sole exception of the official annual Hajj pilgrimage season. The tourist visa permits multiple entries of up to 90 days per visit within the 365-day validity window [VERIFY] ."
   },
   {
-    "tag_index": 84,
+    "tag_index": 94,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Pilgrims traveling between Pakistan and third dest",
     "fact_id": "F-VISA-STOPOVER-TRANSIT",
     "kind": "verify",
     "action": "Confirm 96-hour Stopover / Transit Visa rules and airline booking pathway",
-    "sentence": "Pilgrims traveling between Pakistan and third destinations aboard Saudi national carriers (Saudia or Flynas) can obtain a 96-hour Stopover Visa . This transit permit allows passengers to disembark at Jeddah (King Abdulaziz International Airport), perform Umrah rituals at Masjid al-Haram, and re-embark on their connecting international flight within 4 days. A pre-booked hotel reservation and confirmed onward boarding pass are required ."
+    "sentence": "Pilgrims traveling between Pakistan and third destinations aboard Saudi national carriers (Saudia or Flynas) can obtain a 96-hour Stopover Visa [VERIFY] . This transit permit allows passengers to disembark at Jeddah (King Abdulaziz International Airport), perform Umrah rituals at Masjid al-Haram, and re-embark on their connecting international flight within 4 days. A pre-booked hotel reservation and confirmed onward boarding pass are required [VERIFY] ."
   },
   {
-    "tag_index": 85,
+    "tag_index": 95,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Pilgrims traveling between Pakistan and third dest",
     "fact_id": "F-VISA-STOPOVER-TRANSIT",
     "kind": "verify",
     "action": "Confirm 96-hour Stopover / Transit Visa rules and airline booking pathway",
-    "sentence": "Pilgrims traveling between Pakistan and third destinations aboard Saudi national carriers (Saudia or Flynas) can obtain a 96-hour Stopover Visa . This transit permit allows passengers to disembark at Jeddah (King Abdulaziz International Airport), perform Umrah rituals at Masjid al-Haram, and re-embark on their connecting international flight within 4 days. A pre-booked hotel reservation and confirmed onward boarding pass are required ."
+    "sentence": "Pilgrims traveling between Pakistan and third destinations aboard Saudi national carriers (Saudia or Flynas) can obtain a 96-hour Stopover Visa [VERIFY] . This transit permit allows passengers to disembark at Jeddah (King Abdulaziz International Airport), perform Umrah rituals at Masjid al-Haram, and re-embark on their connecting international flight within 4 days. A pre-booked hotel reservation and confirmed onward boarding pass are required [VERIFY] ."
   },
   {
-    "tag_index": 86,
+    "tag_index": 96,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Saudi authorities have introduced digital biometri",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Saudi authorities have introduced digital biometric collection protocols for pilgrimage visa categories. Where required for Pakistani applicants, the process utilizes the official Saudi Visa Bio smartphone app , reducing the need to visit visa application centers in person."
+    "sentence": "Saudi authorities have introduced digital biometric collection protocols for pilgrimage visa categories. Where required for Pakistani applicants, the process utilizes the official Saudi Visa Bio smartphone app [VERIFY] , reducing the need to visit visa application centers in person."
   },
   {
-    "tag_index": 87,
+    "tag_index": 97,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Application Download: Download the official Saudi ",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Application Download: Download the official Saudi Visa Bio mobile application from the Google Play Store (Android) or Apple App Store (iOS) where applicable ."
+    "sentence": "Application Download: Download the official Saudi Visa Bio mobile application from the Google Play Store (Android) or Apple App Store (iOS) where applicable [VERIFY] ."
   },
   {
-    "tag_index": 88,
+    "tag_index": 98,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Fingerprint Scanning: The app guides scanning fing",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Fingerprint Scanning: The app guides scanning fingerprints via the smartphone camera sensor ."
+    "sentence": "Fingerprint Scanning: The app guides scanning fingerprints via the smartphone camera sensor [VERIFY] ."
   },
   {
-    "tag_index": 89,
+    "tag_index": 99,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Biometric Confirmation Code: Upon successful captu",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Biometric Confirmation Code: Upon successful capture, the application generates a biometric enrollment reference linked to your visa file ."
+    "sentence": "Biometric Confirmation Code: Upon successful capture, the application generates a biometric enrollment reference linked to your visa file [VERIFY] ."
   },
   {
-    "tag_index": 90,
+    "tag_index": 100,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Important Note: Submitting biometrics via the offi",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Important Note: Submitting biometrics via the official application where mandated should not incur unauthorized third-party surcharges ."
+    "sentence": "Important Note: Submitting biometrics via the official application where mandated should not incur unauthorized third-party surcharges [VERIFY] ."
   },
   {
-    "tag_index": 91,
+    "tag_index": 101,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Official Saudi Regulatory Law: Women of any age ar",
     "fact_id": "F-VISA-WOMEN-MAHRAM-RULE",
     "kind": "verify",
     "action": "Confirm regulation permitting women of all ages to perform Umrah without Mahram",
-    "sentence": "Official Saudi Regulatory Law: Women of any age are legally eligible to obtain an Umrah e-Visa or tourist visa and enter Saudi Arabia independently without being accompanied by a Mahram. However, specific airline boarding criteria or Pakistan tour group policies should be checked before departure ."
+    "sentence": "Official Saudi Regulatory Law: Women of any age are legally eligible to obtain an Umrah e-Visa or tourist visa and enter Saudi Arabia independently without being accompanied by a Mahram. However, specific airline boarding criteria or Pakistan tour group policies should be checked before departure [VERIFY] ."
   },
   {
-    "tag_index": 92,
+    "tag_index": 102,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Base Ministry Visa Fee: Baseline official fee (sub",
     "fact_id": "F-VISA-FEE-STATUTORY",
     "kind": "verify",
     "action": "Confirm statutory SAR 300 baseline visa fee established by Saudi authorities",
-    "sentence": "Base Ministry Visa Fee: Baseline official fee (subject to official tariff confirmation )."
+    "sentence": "Base Ministry Visa Fee: Baseline official fee (subject to official tariff confirmation [VERIFY] )."
   },
   {
-    "tag_index": 93,
+    "tag_index": 103,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Comprehensive Medical Insurance Premium: Medical i",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Comprehensive Medical Insurance Premium: Medical insurance costs were reported reduced by 63% (from SR 235 to SR 87 per pilgrim ); premiums vary by age bracket and policy terms."
+    "sentence": "Comprehensive Medical Insurance Premium: Medical insurance costs were reported reduced by 63% (from SR 235 to SR 87 per pilgrim [VERIFY] ); premiums vary by age bracket and policy terms."
   },
   {
-    "tag_index": 94,
+    "tag_index": 104,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Government Portal & Administrative Fees: Electroni",
     "fact_id": "F-VISA-PORTAL-FEE",
     "kind": "verify",
     "action": "Confirm electronic portal and service administration fee components",
-    "sentence": "Government Portal & Administrative Fees: Electronic file processing charges ."
+    "sentence": "Government Portal & Administrative Fees: Electronic file processing charges [VERIFY] ."
   },
   {
-    "tag_index": 95,
+    "tag_index": 105,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Biometric Submission: Complete your facial and fin",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Biometric Submission: Complete your facial and fingerprint scans using the official Saudi Visa Bio mobile app where applicable ."
+    "sentence": "Biometric Submission: Complete your facial and fingerprint scans using the official Saudi Visa Bio mobile app where applicable [VERIFY] ."
   },
   {
-    "tag_index": 96,
+    "tag_index": 106,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Visa Grant Notification: Receive your official ele",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "Visa Grant Notification: Receive your official electronic Umrah visa document once processing and portal approvals are concluded ."
+    "sentence": "Visa Grant Notification: Receive your official electronic Umrah visa document once processing and portal approvals are concluded [VERIFY] ."
   },
   {
-    "tag_index": 97,
+    "tag_index": 107,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Nusuk App Rawdah Reservation: Immediately after vi",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Nusuk App Rawdah Reservation: Immediately after visa issuance, register on the official Nusuk application and reserve your scheduled Rawdah Sharif prayer permit for Madinah ."
+    "sentence": "Nusuk App Rawdah Reservation: Immediately after visa issuance, register on the official Nusuk application and reserve your scheduled Rawdah Sharif prayer permit for Madinah [VERIFY] ."
   },
   {
-    "tag_index": 98,
+    "tag_index": 108,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Processing time varies by season and by how comple",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "Processing time varies by season and by how complete your documents and Nusuk booking are . Under standard off-peak conditions, electronic approvals may be granted within a few business days, while peak periods such as the weeks leading up to Ramadan can require longer lead time."
+    "sentence": "Processing time varies by season and by how complete your documents and Nusuk booking are [VERIFY] . Under standard off-peak conditions, electronic approvals may be granted within a few business days, while peak periods such as the weeks leading up to Ramadan can require longer lead time."
   },
   {
-    "tag_index": 99,
+    "tag_index": 109,
     "page": "umrah-visa-from-pakistan",
     "file": "public_html/storage/content/bodies/guides/umrah-visa-from-pakistan.html",
     "anchor": "Rawdah Sharif permits must be booked electronicall",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Rawdah Sharif permits must be booked electronically through the official Nusuk mobile application once your visa is active. Men and women have separate designated visiting time windows. Under current Ministry crowd-management policies, advance booking permits are limited to once every 365 days per pilgrim, though same-day \"Instant Track\" permits may be available when physically present inside Masjid an-Nabawi . Check the official Nusuk application for real-time slot releases."
+    "sentence": "Rawdah Sharif permits must be booked electronically through the official Nusuk mobile application once your visa is active. Men and women have separate designated visiting time windows. Under current Ministry crowd-management policies, advance booking permits are limited to once every 365 days per pilgrim, though same-day \"Instant Track\" permits may be available when physically present inside Masjid an-Nabawi [VERIFY] . Check the official Nusuk application for real-time slot releases."
   },
   {
-    "tag_index": 100,
+    "tag_index": 110,
     "page": "what-is-included-in-umrah-package",
     "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
     "anchor": "Standard packages include essential transit legs: ",
     "fact_id": "F-TRANS-TRAIN-HARAMAIN",
     "kind": "verify",
     "action": "Confirm Haramain bullet train transit durations and high-speed rail specs",
-    "sentence": "Standard packages include essential transit legs: Jeddah Airport to Makkah hotel, Makkah hotel to Madinah hotel, and Madinah hotel to airport. In economy and 3-star packages, transfers are conducted aboard modern, air-conditioned 49-seater tourist coaches. In 4-star and 5-star packages, transfers are frequently upgraded to private family sedans, luxury SUVs, or tickets aboard the Haramain High-Speed Railway (trains reach high speeds, commonly quoted as up to 300 km/h )."
+    "sentence": "Standard packages include essential transit legs: Jeddah Airport to Makkah hotel, Makkah hotel to Madinah hotel, and Madinah hotel to airport. In economy and 3-star packages, transfers are conducted aboard modern, air-conditioned 49-seater tourist coaches. In 4-star and 5-star packages, transfers are frequently upgraded to private family sedans, luxury SUVs, or tickets aboard the Haramain High-Speed Railway (trains reach high speeds, commonly quoted as up to 300 km/h [VERIFY] )."
   },
   {
-    "tag_index": 101,
+    "tag_index": 111,
+    "page": "what-is-included-in-umrah-package",
+    "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
+    "anchor": "Daily Meals (Lunch & Dinner): Unless",
+    "fact_id": "F-MEAL-BUDGET-ECONOMY",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for what-is-included-in-umrah-package",
+    "sentence": "Daily Meals (Lunch & Dinner): Unless explicitly booked as full-board, standard packages are sold on a room-only or breakfast-inclusive basis. Budgeting approximately SAR 35 \u2013 SAR 60 per day per person is typical for meals at local eateries [VERIFY] ."
+  },
+  {
+    "tag_index": 112,
+    "page": "what-is-included-in-umrah-package",
+    "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
+    "anchor": "Local Saudi Mobile Data SIM Cards:",
+    "fact_id": "F-EXPENSE-SIM-CARD",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for what-is-included-in-umrah-package",
+    "sentence": "Local Saudi Mobile Data SIM Cards: Pilgrims can expect to spend approximately SAR 60 \u2013 SAR 100 for an STC, Mobily, or Zain data SIM at the airport [VERIFY] ."
+  },
+  {
+    "tag_index": 113,
+    "page": "what-is-included-in-umrah-package",
+    "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
+    "anchor": "Personal Laundry Services: Local neighborhood wash-and-fold",
+    "fact_id": "F-EXPENSE-LAUNDRY",
+    "kind": "verify",
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for what-is-included-in-umrah-package",
+    "sentence": "Personal Laundry Services: Local neighborhood wash-and-fold laundromats charge approximately SAR 15 \u2013 SAR 30 per wash [VERIFY] ."
+  },
+  {
+    "tag_index": 114,
     "page": "what-is-included-in-umrah-package",
     "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
     "anchor": "Excess Airline Baggage: Any luggage exceeding your",
     "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
-    "sentence": "Excess Airline Baggage: Any luggage exceeding your ticketed allowance (typically 30kg or 40kg, depending on carrier ) will incur hefty airline excess baggage fees at the airport counter."
+    "sentence": "Excess Airline Baggage: Any luggage exceeding your ticketed allowance (typically 30kg or 40kg, depending on carrier [VERIFY] ) will incur hefty airline excess baggage fees at the airport counter."
   },
   {
-    "tag_index": 102,
+    "tag_index": 115,
     "page": "what-is-included-in-umrah-package",
     "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
     "anchor": "Is the Zamzam water bottle included in the airline",
     "fact_id": "F-ZAMZAM-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
-    "sentence": "Is the Zamzam water bottle included in the airline baggage allowance? Confirm whether your ticket allows the standard 5-liter sealed Zamzam bottle as separate free baggage or counts it toward checked weight ."
+    "sentence": "Is the Zamzam water bottle included in the airline baggage allowance? Confirm whether your ticket allows the standard 5-liter sealed Zamzam bottle as separate free baggage or counts it toward checked weight [VERIFY] ."
   },
   {
-    "tag_index": 103,
+    "tag_index": 116,
     "page": "what-is-included-in-umrah-package",
     "file": "public_html/storage/content/bodies/guides/what-is-included-in-umrah-package.html",
     "anchor": "Visiting permits for the Rawdah Sharif are not sol",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Visiting permits for the Rawdah Sharif are not sold commercially. They are issued completely free of charge to individual pilgrims via the official Saudi Nusuk mobile application. Permits are subject to Ministry quota rules (typically one advance booking per 365 days, with separate prayer slots for men and women ). Your agency should provide technical guidance on how to secure your booking."
+    "sentence": "Visiting permits for the Rawdah Sharif are not sold commercially. They are issued completely free of charge to individual pilgrims via the official Saudi Nusuk mobile application. Permits are subject to Ministry quota rules (typically one advance booking per 365 days, with separate prayer slots for men and women [VERIFY] ). Your agency should provide technical guidance on how to secure your booking."
   },
   {
-    "tag_index": 104,
+    "tag_index": 117,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "With careful flight coordination, a 10-day trip ca",
     "fact_id": "F-MOSQUE-JUMMAH-TIMING",
     "kind": "verify",
     "action": "Confirm Friday prayer congregation advisory and early courtyard arrival advice",
-    "sentence": "With careful flight coordination, a 10-day trip can be scheduled to include a Friday congregational prayer (Jummah) in either Masjid al-Haram or Masjid an-Nabawi. Attending Jummah in the Holy Mosques is an unforgettable spiritual experience. Because courtyards fill to capacity hours before the Friday sermon, pilgrims should plan to arrive at the mosque by 9:30 AM or 10:00 AM to secure prayer space inside the shade."
+    "sentence": "With careful flight coordination, a 10-day trip can be scheduled to include a Friday congregational prayer (Jummah) in either Masjid al-Haram or Masjid an-Nabawi. Attending Jummah in the Holy Mosques is an unforgettable spiritual experience. Because courtyards fill to capacity hours before the Friday sermon, pilgrims should plan to arrive at the mosque by 9:30 AM or 10:00 AM [VERIFY] to secure prayer space inside the shade."
   },
   {
-    "tag_index": 105,
+    "tag_index": 118,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "On a 10-day journey, laundry management becomes a ",
     "fact_id": "F-EXPENSE-LAUNDRY",
     "kind": "verify",
     "action": "Confirm neighborhood laundry pricing parameters and estimated itinerary budgets",
-    "sentence": "On a 10-day journey, laundry management becomes a practical consideration. Rather than packing ten separate outfits, experienced travelers pack 4 to 5 sets of comfortable cotton clothing and utilize hotel laundry services or neighborhood laundromats. Laundromats in Makkah and Madinah typically charge modest fees per garment, washing and pressing clothes within 24 hours ."
+    "sentence": "On a 10-day journey, laundry management becomes a practical consideration. Rather than packing ten separate outfits, experienced travelers pack 4 to 5 sets of comfortable cotton clothing and utilize hotel laundry services or neighborhood laundromats. Laundromats in Makkah and Madinah typically charge modest fees per garment, washing and pressing clothes within 24 hours [VERIFY] ."
   },
   {
-    "tag_index": 106,
+    "tag_index": 119,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Congregational prayers in the Prophet's Mosque; sc",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Congregational prayers in the Prophet's Mosque; scheduled Rawdah permit visit via Nusuk ; visit to Masjid Quba."
+    "sentence": "Congregational prayers in the Prophet's Mosque; scheduled Rawdah permit visit via Nusuk [VERIFY] ; visit to Masjid Quba."
   },
   {
-    "tag_index": 107,
+    "tag_index": 120,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Daily Sustenance: Budget approximately SAR 35 \u2013 SA",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Sustenance: Budget approximately SAR 35 \u2013 SAR 60 per person per day for meals and drinks."
+    "sentence": "Daily Sustenance: Budget approximately SAR 35 \u2013 SAR 60 per person per day [VERIFY] for meals and drinks."
   },
   {
-    "tag_index": 108,
+    "tag_index": 121,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Intercity High-Speed Train: Upgrading highway coac",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Intercity High-Speed Train: Upgrading highway coach transit to the bullet train typically costs SAR 150 to SAR 250 per seat ."
+    "sentence": "Intercity High-Speed Train: Upgrading highway coach transit to the bullet train typically costs SAR 150 to SAR 250 per seat [VERIFY] ."
   },
   {
-    "tag_index": 109,
+    "tag_index": 122,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Intercity High-Speed Train: Bullet train tickets b",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Intercity High-Speed Train: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat (approx. SAR 600 to SAR 1,000 total for 4 passengers )."
+    "sentence": "Intercity High-Speed Train: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat [VERIFY] (approx. SAR 600 to SAR 1,000 total for 4 passengers [VERIFY] )."
   },
   {
-    "tag_index": 110,
+    "tag_index": 123,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Intercity High-Speed Train: Bullet train tickets b",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Intercity High-Speed Train: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat (approx. SAR 600 to SAR 1,000 total for 4 passengers )."
+    "sentence": "Intercity High-Speed Train: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat [VERIFY] (approx. SAR 600 to SAR 1,000 total for 4 passengers [VERIFY] )."
   },
   {
-    "tag_index": 111,
+    "tag_index": 124,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Food & Incidentals: Averaging SAR 35 \u2013 SAR 60 per ",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Food & Incidentals: Averaging SAR 35 \u2013 SAR 60 per person per day over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group ."
+    "sentence": "Food & Incidentals: Averaging SAR 35 \u2013 SAR 60 per person per day [VERIFY] over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group [VERIFY] ."
   },
   {
-    "tag_index": 112,
+    "tag_index": 125,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Food & Incidentals: Averaging SAR 35 \u2013 SAR 60 per ",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Food & Incidentals: Averaging SAR 35 \u2013 SAR 60 per person per day over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group ."
+    "sentence": "Food & Incidentals: Averaging SAR 35 \u2013 SAR 60 per person per day [VERIFY] over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group [VERIFY] ."
   },
   {
-    "tag_index": 113,
+    "tag_index": 126,
     "page": "10-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/10-days-umrah-package.html",
     "anchor": "Total Estimated Outlay: Base package in Pakistani ",
     "fact_id": "F-EXPENSE-POCKET-MONEY",
     "kind": "verify",
     "action": "Confirm recommended on-ground pocket cash advice for daily outlays",
-    "sentence": "Total Estimated Outlay: Base package in Pakistani Rupees ( Rs. ___ ) plus approximately SAR 2,000 to SAR 3,000 in local living expenses converted at prevailing bank rates."
+    "sentence": "Total Estimated Outlay: Base package in Pakistani Rupees ( Rs. ___ ) plus approximately SAR 2,000 to SAR 3,000 [VERIFY] in local living expenses converted at prevailing bank rates."
   },
   {
-    "tag_index": 114,
+    "tag_index": 127,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "With eight days in Makkah, worshippers are not pre",
     "fact_id": "F-MOSQUE-TAHAJJUD-TIMING",
     "kind": "verify",
     "action": "Confirm voluntary night prayer (Tahajjud) / late-night Tawaf timing benchmarks",
-    "sentence": "With eight days in Makkah, worshippers are not pressured to perform multiple Tawafs in the heat of midday. Experienced pilgrims schedule their voluntary circumambulations during the hours between midnight and early dawn (Tahajjud time ), when the white marble flooring of the central courtyard is cool and crowds are thinner. This mindful scheduling prevents foot blistering and dehydration."
+    "sentence": "With eight days in Makkah, worshippers are not pressured to perform multiple Tawafs in the heat of midday. Experienced pilgrims schedule their voluntary circumambulations during the hours between midnight and early dawn (Tahajjud time [VERIFY] ), when the white marble flooring of the central courtyard is cool and crowds are thinner. This mindful scheduling prevents foot blistering and dehydration."
   },
   {
-    "tag_index": 115,
+    "tag_index": 128,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Prayers in Prophet's Mosque; Rawdah permit visit v",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Prayers in Prophet's Mosque; Rawdah permit visit via Nusuk ; Masjid Quba; Mount Uhud Ziyarat."
+    "sentence": "Prayers in Prophet's Mosque; Rawdah permit visit via Nusuk [VERIFY] ; Masjid Quba; Mount Uhud Ziyarat."
   },
   {
-    "tag_index": 116,
+    "tag_index": 129,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Daily Subsistence: Plan approximately SAR 35 to SA",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Subsistence: Plan approximately SAR 35 to SAR 60 per person per day for wholesome meals at local dining establishments."
+    "sentence": "Daily Subsistence: Plan approximately SAR 35 to SAR 60 per person per day [VERIFY] for wholesome meals at local dining establishments."
   },
   {
-    "tag_index": 117,
+    "tag_index": 130,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Optional Rail Upgrade: Bullet train tickets betwee",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Optional Rail Upgrade: Bullet train tickets between Makkah and Madinah cost approximately SAR 150 to SAR 250 per seat ."
+    "sentence": "Optional Rail Upgrade: Bullet train tickets between Makkah and Madinah cost approximately SAR 150 to SAR 250 per seat [VERIFY] ."
   },
   {
-    "tag_index": 118,
+    "tag_index": 131,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Daily Sustenance & Dining: Budgeting SAR 35 \u2013 SAR ",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Sustenance & Dining: Budgeting SAR 35 \u2013 SAR 60 per person per day for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers ."
+    "sentence": "Daily Sustenance & Dining: Budgeting SAR 35 \u2013 SAR 60 per person per day [VERIFY] for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers [VERIFY] ."
   },
   {
-    "tag_index": 119,
+    "tag_index": 132,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Daily Sustenance & Dining: Budgeting SAR 35 \u2013 SAR ",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Sustenance & Dining: Budgeting SAR 35 \u2013 SAR 60 per person per day for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers ."
+    "sentence": "Daily Sustenance & Dining: Budgeting SAR 35 \u2013 SAR 60 per person per day [VERIFY] for 15 days yields roughly SAR 1,200 to SAR 1,800 total for two travelers [VERIFY] ."
   },
   {
-    "tag_index": 120,
+    "tag_index": 133,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Intercity High-Speed Rail Upgrade: Bullet train ti",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Intercity High-Speed Rail Upgrade: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat (SAR 300 to SAR 500 total for two passengers )."
+    "sentence": "Intercity High-Speed Rail Upgrade: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat (SAR 300 to SAR 500 total for two passengers [VERIFY] )."
   },
   {
-    "tag_index": 121,
+    "tag_index": 134,
     "page": "15-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/15-days-umrah-package.html",
     "anchor": "Laundry & Personal Care: Approximately SAR 150 to ",
     "fact_id": "F-EXPENSE-LAUNDRY",
     "kind": "verify",
     "action": "Confirm neighborhood laundry pricing parameters and estimated itinerary budgets",
-    "sentence": "Laundry & Personal Care: Approximately SAR 150 to SAR 250 across the two-week stay using local neighborhood laundry services."
+    "sentence": "Laundry & Personal Care: Approximately SAR 150 to SAR 250 [VERIFY] across the two-week stay using local neighborhood laundry services."
   },
   {
-    "tag_index": 122,
+    "tag_index": 135,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Maintaining clean clothing and personal hygiene ov",
     "fact_id": "F-EXPENSE-LAUNDRY",
     "kind": "verify",
     "action": "Confirm neighborhood laundry pricing parameters and estimated itinerary budgets",
-    "sentence": "Maintaining clean clothing and personal hygiene over three weeks requires organized routines. Pilgrims should establish a weekly laundry schedule using local laundromats, which offer prompt washing and pressing at affordable rates . Managing foot care, using unscented moisturizers between Ihram periods, and taking midday rest ensures that physical stamina remains high throughout the extended journey."
+    "sentence": "Maintaining clean clothing and personal hygiene over three weeks requires organized routines. Pilgrims should establish a weekly laundry schedule using local laundromats, which offer prompt washing and pressing at affordable rates [VERIFY] . Managing foot care, using unscented moisturizers between Ihram periods, and taking midday rest ensures that physical stamina remains high throughout the extended journey."
   },
   {
-    "tag_index": 123,
+    "tag_index": 136,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Prolonged stay at Prophet's Mosque; Rawdah visit v",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Prolonged stay at Prophet's Mosque; Rawdah visit via Nusuk permit ; Ziyarat to historical mosques."
+    "sentence": "Prolonged stay at Prophet's Mosque; Rawdah visit via Nusuk permit [VERIFY] ; Ziyarat to historical mosques."
   },
   {
-    "tag_index": 124,
+    "tag_index": 137,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Daily Living Expenses: Budget approximately SAR 35",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Living Expenses: Budget approximately SAR 35 \u2013 SAR 60 per person per day for meals, laundry, and local transportation."
+    "sentence": "Daily Living Expenses: Budget approximately SAR 35 \u2013 SAR 60 per person per day [VERIFY] for meals, laundry, and local transportation."
   },
   {
-    "tag_index": 125,
+    "tag_index": 138,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Train Travel Upgrade: Upgrading the intercity sect",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Train Travel Upgrade: Upgrading the intercity sector to the Haramain bullet train costs roughly SAR 150 to SAR 250 per seat ."
+    "sentence": "Train Travel Upgrade: Upgrading the intercity sector to the Haramain bullet train costs roughly SAR 150 to SAR 250 per seat [VERIFY] ."
   },
   {
-    "tag_index": 126,
+    "tag_index": 139,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Living & Dining Allowance: Calculating SAR 35 \u2013 SA",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Living & Dining Allowance: Calculating SAR 35 \u2013 SAR 60 per person per day over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total for wholesome meals, fruit, and mineral water."
+    "sentence": "Living & Dining Allowance: Calculating SAR 35 \u2013 SAR 60 per person per day [VERIFY] over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total [VERIFY] for wholesome meals, fruit, and mineral water."
   },
   {
-    "tag_index": 127,
+    "tag_index": 140,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Living & Dining Allowance: Calculating SAR 35 \u2013 SA",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Living & Dining Allowance: Calculating SAR 35 \u2013 SAR 60 per person per day over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total for wholesome meals, fruit, and mineral water."
+    "sentence": "Living & Dining Allowance: Calculating SAR 35 \u2013 SAR 60 per person per day [VERIFY] over 21 days amounts to approximately SAR 1,260 to SAR 2,100 total [VERIFY] for wholesome meals, fruit, and mineral water."
   },
   {
-    "tag_index": 128,
+    "tag_index": 141,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Commercial Laundry Services: Budgeting roughly SAR",
     "fact_id": "F-EXPENSE-LAUNDRY",
     "kind": "verify",
     "action": "Confirm neighborhood laundry pricing parameters and estimated itinerary budgets",
-    "sentence": "Commercial Laundry Services: Budgeting roughly SAR 200 to SAR 350 for bi-weekly washing and pressing of cotton clothes at local service shops."
+    "sentence": "Commercial Laundry Services: Budgeting roughly SAR 200 to SAR 350 [VERIFY] for bi-weekly washing and pressing of cotton clothes at local service shops."
   },
   {
-    "tag_index": 129,
+    "tag_index": 142,
     "page": "21-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/21-days-umrah-package.html",
     "anchor": "Local Neighborhood Transport: Budgeting a cumulati",
     "fact_id": "F-TRANS-LOCAL-TAXI-BUDGET",
     "kind": "verify",
     "action": "Confirm SAR 150-300 cumulative incidental taxi budget for long stays",
-    "sentence": "Local Neighborhood Transport: Budgeting a cumulative total of SAR 150 to SAR 300 across the 21 days for occasional local taxi rides (at typical fares of SAR 20 to SAR 40 per short trip) for clinic visits or visiting grocery markets."
+    "sentence": "Local Neighborhood Transport: Budgeting a cumulative total of SAR 150 to SAR 300 [VERIFY] across the 21 days for occasional local taxi rides (at typical fares of SAR 20 to SAR 40 per short trip) for clinic visits or visiting grocery markets."
   },
   {
-    "tag_index": 130,
+    "tag_index": 143,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
     "anchor": "For many Pakistani travelers, choosing a package r",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes ."
+    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah [VERIFY] , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes [VERIFY] ."
   },
   {
-    "tag_index": 131,
+    "tag_index": 144,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
     "anchor": "For many Pakistani travelers, choosing a package r",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes ."
+    "sentence": "For many Pakistani travelers, choosing a package requires balancing physical comfort against sensible budgeting. Positioned typically between 500 meters and 900 meters from the outer courtyards of Masjid al-Haram in Makkah [VERIFY] , and within a similar radius of Masjid an-Nabawi in Madinah, 3-star accommodations allow worshippers to walk to the mosques on flat, paved walkways in approximately 8 to 12 minutes [VERIFY] ."
   },
   {
-    "tag_index": 132,
+    "tag_index": 145,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
-    "anchor": "500m \u2013 900m (8\u201312 min walk )",
+    "anchor": "500m \u2013 900m (8\u201312 min walk",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
-    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "500m \u2013 900m (8\u201312 min walk )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for 3-star-umrah-packages",
+    "sentence": "500m \u2013 900m (8\u201312 min walk [VERIFY] )"
   },
   {
-    "tag_index": 133,
+    "tag_index": 146,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
     "anchor": "800m \u2013 1,800m (or shuttle bus )",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "800m \u2013 1,800m (or shuttle bus )"
+    "sentence": "800m \u2013 1,800m (or shuttle bus [VERIFY] )"
   },
   {
-    "tag_index": 134,
+    "tag_index": 147,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
-    "anchor": "250m \u2013 500m (4\u20137 min walk )",
+    "anchor": "250m \u2013 500m (4\u20137 min walk",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
-    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "250m \u2013 500m (4\u20137 min walk )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for 3-star-umrah-packages",
+    "sentence": "250m \u2013 500m (4\u20137 min walk [VERIFY] )"
   },
   {
-    "tag_index": 135,
+    "tag_index": 148,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
     "anchor": "Daily Dining: Budget approximately SAR 35 \u2013 SAR 60",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Dining: Budget approximately SAR 35 \u2013 SAR 60 per person per day for meals at neighborhood restaurants catering to Pakistani and Middle Eastern cuisines."
+    "sentence": "Daily Dining: Budget approximately SAR 35 \u2013 SAR 60 per person per day [VERIFY] for meals at neighborhood restaurants catering to Pakistani and Middle Eastern cuisines."
   },
   {
-    "tag_index": 136,
+    "tag_index": 149,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
     "anchor": "Intercity High-Speed Train: Upgrading the intercit",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Intercity High-Speed Train: Upgrading the intercity journey between Makkah and Madinah to the Haramain High-Speed Railway typically costs between SAR 150 and SAR 250 per seat ."
+    "sentence": "Intercity High-Speed Train: Upgrading the intercity journey between Makkah and Madinah to the Haramain High-Speed Railway typically costs between SAR 150 and SAR 250 per seat [VERIFY] ."
   },
   {
-    "tag_index": 137,
+    "tag_index": 150,
     "page": "3-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/3-star-umrah-packages.html",
     "anchor": "Applicants must provide a valid Pakistani passport",
     "fact_id": "F-VISA-DOCS-PASSPORT-VALIDITY",
     "kind": "verify",
     "action": "Confirm minimum 6-month passport validity requirement per DGIP and Saudi directives",
-    "sentence": "Applicants must provide a valid Pakistani passport with at least 6 months of validity , CNIC scan, passport-sized photographs, and official vaccination records per our Vaccination Requirements Guide ."
+    "sentence": "Applicants must provide a valid Pakistani passport with at least 6 months of validity [VERIFY] , CNIC scan, passport-sized photographs, and official vaccination records per our Vaccination Requirements Guide ."
   },
   {
-    "tag_index": 138,
+    "tag_index": 151,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "A 4-star pilgrimage is tailored for travelers who ",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah , and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes . This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
+    "sentence": "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah [VERIFY] , and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes [VERIFY] . This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
   },
   {
-    "tag_index": 139,
+    "tag_index": 152,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "A 4-star pilgrimage is tailored for travelers who ",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah , and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes . This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
+    "sentence": "A 4-star pilgrimage is tailored for travelers who appreciate prompt access to the Haramain without the premium tariffs of executive presidential suites. Positioned generally within 250 meters to 500 meters from the mosque courtyards in Makkah [VERIFY] , and along the immediate central ring in Madinah, these properties reduce walking times to just 4 to 7 minutes [VERIFY] . This proximity allows worshippers to attend congregational prayers, perform voluntary Tawafs, and return quickly to their rooms for rest."
   },
   {
-    "tag_index": 140,
+    "tag_index": 153,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "The transition from a 3-star to a 4-star property ",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "The transition from a 3-star to a 4-star property significantly reduces physical strain. Located within 250m to 500m of the outer perimeter gates , 4-star hotels offer level walking paths that are straightforward to navigate for families with children or middle-aged worshippers. Pilgrims can return to their rooms easily between Dhuhr and Asr, freshen up with ease, and return for Maghrib without feeling rushed."
+    "sentence": "The transition from a 3-star to a 4-star property significantly reduces physical strain. Located within 250m to 500m of the outer perimeter gates [VERIFY] , 4-star hotels offer level walking paths that are straightforward to navigate for families with children or middle-aged worshippers. Pilgrims can return to their rooms easily between Dhuhr and Asr, freshen up with ease, and return for Maghrib without feeling rushed."
   },
   {
-    "tag_index": 141,
+    "tag_index": 154,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
-    "anchor": "250m \u2013 500m (4\u20137 min walk )",
+    "anchor": "250m \u2013 500m (4\u20137 min walk",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
-    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "250m \u2013 500m (4\u20137 min walk )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for 4-star-umrah-packages",
+    "sentence": "250m \u2013 500m (4\u20137 min walk [VERIFY] )"
   },
   {
-    "tag_index": 142,
+    "tag_index": 155,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
-    "anchor": "500m \u2013 900m (8\u201314 min walk )",
+    "anchor": "500m \u2013 900m (8\u201314 min walk",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
-    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "500m \u2013 900m (8\u201314 min walk )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for 4-star-umrah-packages",
+    "sentence": "500m \u2013 900m (8\u201314 min walk [VERIFY] )"
   },
   {
-    "tag_index": 143,
+    "tag_index": 156,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "0m \u2013 150m (Direct step-out access )",
     "fact_id": "F-HOTEL-DIST-FRONTAGE",
     "kind": "verify",
     "action": "Confirm courtyard step-out distance (<150m) against hotel property contract",
-    "sentence": "0m \u2013 150m (Direct step-out access )"
+    "sentence": "0m \u2013 150m (Direct step-out access [VERIFY] )"
   },
   {
-    "tag_index": 144,
+    "tag_index": 157,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "Intercity High-Speed Train: Pilgrims frequently ch",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "Intercity High-Speed Train: Pilgrims frequently choose to upgrade intercity transit to the Haramain bullet train, costing roughly SAR 150 to SAR 250 per seat ."
+    "sentence": "Intercity High-Speed Train: Pilgrims frequently choose to upgrade intercity transit to the Haramain bullet train, costing roughly SAR 150 to SAR 250 per seat [VERIFY] ."
   },
   {
-    "tag_index": 145,
+    "tag_index": 158,
     "page": "4-star-umrah-packages",
     "file": "public_html/storage/content/bodies/services/4-star-umrah-packages.html",
     "anchor": "Daily Incidentals: Plan approximately SAR 70 \u2013 SAR",
     "fact_id": "F-MEAL-BUDGET-STANDARD",
     "kind": "verify",
     "action": "Confirm SAR 70-120 daily standard dining budget against restaurant rates",
-    "sentence": "Daily Incidentals: Plan approximately SAR 70 \u2013 SAR 120 per person per day for lunch, dinner, and personal shopping."
+    "sentence": "Daily Incidentals: Plan approximately SAR 70 \u2013 SAR 120 per person per day [VERIFY] for lunch, dinner, and personal shopping."
   },
   {
-    "tag_index": 146,
+    "tag_index": 159,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "The primary benefit of a 5-star front-row hotel is",
     "fact_id": "F-HOTEL-DIST-FRONTAGE",
     "kind": "verify",
     "action": "Confirm courtyard step-out distance (<150m) against hotel property contract",
-    "sentence": "The primary benefit of a 5-star front-row hotel is immediate proximity. Stepping directly from the lobby onto the outer marble prayer plazas within 0 to 150 meters eliminates walking fatigue completely. This feature is especially beneficial for elderly pilgrims, wheelchair users, and families with young children. Guests can join congregational prayers with minimal transit time and return promptly to their rooms between rituals."
+    "sentence": "The primary benefit of a 5-star front-row hotel is immediate proximity. Stepping directly from the lobby onto the outer marble prayer plazas within 0 to 150 meters [VERIFY] eliminates walking fatigue completely. This feature is especially beneficial for elderly pilgrims, wheelchair users, and families with young children. Guests can join congregational prayers with minimal transit time and return promptly to their rooms between rituals."
   },
   {
-    "tag_index": 147,
+    "tag_index": 160,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "0m \u2013 150m (Direct step-out access )",
     "fact_id": "F-HOTEL-DIST-FRONTAGE",
     "kind": "verify",
     "action": "Confirm courtyard step-out distance (<150m) against hotel property contract",
-    "sentence": "0m \u2013 150m (Direct step-out access )"
+    "sentence": "0m \u2013 150m (Direct step-out access [VERIFY] )"
   },
   {
-    "tag_index": 148,
+    "tag_index": 161,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
-    "anchor": "250m \u2013 500m (4\u20137 min walk )",
+    "anchor": "250m \u2013 500m (4\u20137 min walk",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
-    "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "250m \u2013 500m (4\u20137 min walk )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for 5-star-vip-umrah-packages",
+    "sentence": "250m \u2013 500m (4\u20137 min walk [VERIFY] )"
   },
   {
-    "tag_index": 149,
+    "tag_index": 162,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "Private family vehicle or Haramain First Class",
     "fact_id": "F-TRANS-VEHICLE-TYPE",
     "kind": "verify",
     "action": "Confirm transport vehicle specifications (coach vs sedan vs family van)",
-    "sentence": "Private family vehicle or Haramain First Class"
+    "sentence": "Private family vehicle or Haramain First Class [VERIFY]"
   },
   {
-    "tag_index": 150,
+    "tag_index": 163,
     "page": "5-star-vip-umrah-packages",
     "file": "public_html/storage/content/bodies/services/5-star-vip-umrah-packages.html",
     "anchor": "Haramain High-Speed Train First Class: Upgrading i",
     "fact_id": "F-TRANS-TRAIN-HARAMAIN",
     "kind": "verify",
     "action": "Confirm Haramain bullet train transit durations and high-speed rail specs",
-    "sentence": "Haramain High-Speed Train First Class: Upgrading intercity rail travel to Business/First Class provides quiet lounges and spacious seating ."
+    "sentence": "Haramain High-Speed Train First Class: Upgrading intercity rail travel to Business/First Class provides quiet lounges and spacious seating [VERIFY] ."
   },
   {
-    "tag_index": 151,
+    "tag_index": 164,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Direct Rail Intercity Transit: Utilize the Haramai",
     "fact_id": "F-TRANS-TRAIN-HARAMAIN",
     "kind": "verify",
     "action": "Confirm Haramain bullet train transit durations and high-speed rail specs",
-    "sentence": "Direct Rail Intercity Transit: Utilize the Haramain High-Speed Railway between Makkah and Madinah, which reduces intercity transit to roughly 2 hours and 20 minutes compared to 6 or 7 hours by road coach ."
+    "sentence": "Direct Rail Intercity Transit: Utilize the Haramain High-Speed Railway between Makkah and Madinah, which reduces intercity transit to roughly 2 hours and 20 minutes compared to 6 or 7 hours by road coach [VERIFY] ."
   },
   {
-    "tag_index": 152,
+    "tag_index": 165,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Scheduled Rawdah Permit Booking: Secure your manda",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Scheduled Rawdah Permit Booking: Secure your mandatory Rawdah Sharif prayer permit on the official Nusuk application immediately upon receiving your visa, choosing a slot that fits your tight schedule ."
+    "sentence": "Scheduled Rawdah Permit Booking: Secure your mandatory Rawdah Sharif prayer permit on the official Nusuk application immediately upon receiving your visa, choosing a slot that fits your tight schedule [VERIFY] ."
   },
   {
-    "tag_index": 153,
+    "tag_index": 166,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Prayers in the Prophet's Mosque; scheduled Rawdah ",
     "fact_id": "F-RAWDAH-PERMIT-NUSUK",
     "kind": "verify",
     "action": "Confirm Nusuk digital appointment issuance protocol for Rawdah Sharif",
-    "sentence": "Prayers in the Prophet's Mosque; scheduled Rawdah Sharif visit via Nusuk permit ."
+    "sentence": "Prayers in the Prophet's Mosque; scheduled Rawdah Sharif visit via Nusuk permit [VERIFY] ."
   },
   {
-    "tag_index": 154,
+    "tag_index": 167,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "High-Speed Rail Option: Adding train tickets betwe",
     "fact_id": "F-TRANS-TRAIN-FARE",
     "kind": "verify",
     "action": "Confirm SAR 150-250 Haramain bullet train ticket fare parameters",
-    "sentence": "High-Speed Rail Option: Adding train tickets between Makkah and Madinah typically adds approximately SAR 150 to SAR 250 per seat ."
+    "sentence": "High-Speed Rail Option: Adding train tickets between Makkah and Madinah typically adds approximately SAR 150 to SAR 250 per seat [VERIFY] ."
   },
   {
-    "tag_index": 155,
+    "tag_index": 168,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "Daily Meals: Budget approximately SAR 35 to SAR 60",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Meals: Budget approximately SAR 35 to SAR 60 per person per day for dining at local eateries."
+    "sentence": "Daily Meals: Budget approximately SAR 35 to SAR 60 per person per day [VERIFY] for dining at local eateries."
   },
   {
-    "tag_index": 156,
+    "tag_index": 169,
     "page": "7-days-umrah-package",
     "file": "public_html/storage/content/bodies/services/7-days-umrah-package.html",
     "anchor": "We recommend submitting your documentation at leas",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "We recommend submitting your documentation at least 2 to 3 weeks before travel to accommodate document audits and Nusuk Rawdah permit reservations."
+    "sentence": "We recommend submitting your documentation at least 2 to 3 weeks before travel [VERIFY] to accommodate document audits and Nusuk Rawdah permit reservations."
   },
   {
-    "tag_index": 157,
+    "tag_index": 170,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "4.5 to 5.5 Hours",
     "fact_id": "F-FLIGHT-DURATION-PAK-KSA",
     "kind": "verify",
     "action": "Confirm flight duration benchmarks for non-stop and transit routes",
-    "sentence": "4.5 to 5.5 Hours"
+    "sentence": "4.5 to 5.5 Hours [VERIFY]"
   },
   {
-    "tag_index": 158,
+    "tag_index": 171,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
-    "anchor": "8 to 14 Hours (with layover )",
+    "anchor": "8 to 14 Hours (with layover",
     "fact_id": "F-FLIGHT-DURATION-PAK-KSA",
     "kind": "verify",
-    "action": "Confirm flight duration benchmarks for non-stop and transit routes",
-    "sentence": "8 to 14 Hours (with layover )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for air-ticketing",
+    "sentence": "8 to 14 Hours (with layover [VERIFY] )"
   },
   {
-    "tag_index": 159,
+    "tag_index": 172,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Airlines serving routes between Pakistan and Saudi",
     "fact_id": "F-AIRLINE-OPERATORS-PAK",
     "kind": "verify",
     "action": "Confirm active direct and transit flight carriers operating Pakistan-KSA corridors",
-    "sentence": "Airlines serving routes between Pakistan and Saudi Arabia include Pakistan International Airlines (PIA), Saudia, Airblue, SereneAir, and regional Gulf carriers ."
+    "sentence": "Airlines serving routes between Pakistan and Saudi Arabia include Pakistan International Airlines (PIA), Saudia, Airblue, SereneAir, and regional Gulf carriers [VERIFY] ."
   },
   {
-    "tag_index": 160,
+    "tag_index": 173,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Landing at Jeddah (King Abdulaziz International Ai",
     "fact_id": "F-TRANS-TRAIN-HARAMAIN",
     "kind": "verify",
     "action": "Confirm Haramain bullet train transit durations and high-speed rail specs",
-    "sentence": "Landing at Jeddah (King Abdulaziz International Airport - JED): Convenient if your itinerary begins in Makkah. Terminal 1 features an on-site Haramain High-Speed Railway station, connecting passengers to Makkah in approximately 54 minutes ."
+    "sentence": "Landing at Jeddah (King Abdulaziz International Airport - JED): Convenient if your itinerary begins in Makkah. Terminal 1 features an on-site Haramain High-Speed Railway station, connecting passengers to Makkah in approximately 54 minutes [VERIFY] ."
   },
   {
-    "tag_index": 161,
+    "tag_index": 174,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Checked Baggage: Economy class tickets typically a",
     "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
-    "sentence": "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers ). Hand luggage is generally limited to one piece up to 7kg ."
+    "sentence": "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers [VERIFY] ). Hand luggage is generally limited to one piece up to 7kg [VERIFY] ."
   },
   {
-    "tag_index": 162,
+    "tag_index": 175,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Checked Baggage: Economy class tickets typically a",
     "fact_id": "F-AIRLINE-BAGGAGE-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm baggage weight allowance and hand-carry policy against operating airline contract",
-    "sentence": "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers ). Hand luggage is generally limited to one piece up to 7kg ."
+    "sentence": "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers [VERIFY] ). Hand luggage is generally limited to one piece up to 7kg [VERIFY] ."
   },
   {
-    "tag_index": 163,
+    "tag_index": 176,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Zamzam Water Policy: Saudi civil aviation regulati",
     "fact_id": "F-ZAMZAM-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
-    "sentence": "Zamzam Water Policy: Saudi civil aviation regulations permit departing Umrah pilgrims to transport one officially sealed 5-liter container of Zamzam water as a separate checked item, subject to individual airline baggage rules and airport handling fees . Packing liquid Zamzam inside regular suitcases is strictly prohibited."
+    "sentence": "Zamzam Water Policy: Saudi civil aviation regulations permit departing Umrah pilgrims to transport one officially sealed 5-liter container of Zamzam water as a separate checked item, subject to individual airline baggage rules and airport handling fees [VERIFY] . Packing liquid Zamzam inside regular suitcases is strictly prohibited."
   },
   {
-    "tag_index": 164,
+    "tag_index": 177,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Cabin Bag Restrictions: Sharp objects such as scis",
     "fact_id": "F-AIRLINE-CABIN-PROHIBITIONS",
     "kind": "verify",
     "action": "Confirm prohibited cabin items against CAA and airline security guidelines",
-    "sentence": "Cabin Bag Restrictions: Sharp objects such as scissors, razors, or certain metal tools are restricted in cabin luggage ; pack them securely in checked bags."
+    "sentence": "Cabin Bag Restrictions: Sharp objects such as scissors, razors, or certain metal tools are restricted in cabin luggage [VERIFY] ; pack them securely in checked bags."
   },
   {
-    "tag_index": 165,
+    "tag_index": 178,
     "page": "air-ticketing",
     "file": "public_html/storage/content/bodies/services/air-ticketing.html",
     "anchor": "Infants under 2 years who do not occupy an individ",
     "fact_id": "F-AIRLINE-INFANT-FARE",
     "kind": "verify",
     "action": "Confirm infant fare calculation parameter (~10% base fare) with airline ticketing desk",
-    "sentence": "Infants under 2 years who do not occupy an individual seat are charged an infant fare (typically around 10% of the adult base fare plus airport taxes )."
+    "sentence": "Infants under 2 years who do not occupy an individual seat are charged an infant fare (typically around 10% of the adult base fare plus airport taxes [VERIFY] )."
   },
   {
-    "tag_index": 166,
+    "tag_index": 179,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "An economy pilgrimage is planned around simplicity",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "An economy pilgrimage is planned around simplicity and spiritual dedication. Rather than allocating large sums toward luxury hotel lobbies and immediate courtyard frontage, economy travelers focus on the core rituals of Tawaf, Sa'i, and continuous prayer in the Two Holy Mosques. In Makkah and Madinah, economy accommodations typically refer to clean, functional hotels situated between 800 meters and 1,200 meters from the outer mosque perimeter in walking districts such as Misfalah or Jarwal, or properties situated further out (1,200m to 2,500m) in districts such as Kudai or Aziziya that connect to central transit stations via scheduled shuttle buses ."
+    "sentence": "An economy pilgrimage is planned around simplicity and spiritual dedication. Rather than allocating large sums toward luxury hotel lobbies and immediate courtyard frontage, economy travelers focus on the core rituals of Tawaf, Sa'i, and continuous prayer in the Two Holy Mosques. In Makkah and Madinah, economy accommodations typically refer to clean, functional hotels situated between 800 meters and 1,200 meters from the outer mosque perimeter in walking districts such as Misfalah or Jarwal, or properties situated further out (1,200m to 2,500m) in districts such as Kudai or Aziziya that connect to central transit stations via scheduled shuttle buses [VERIFY] ."
   },
   {
-    "tag_index": 167,
+    "tag_index": 180,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "1,200m \u2013 2,500m (requires bus transit )",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "1,200m \u2013 2,500m (requires bus transit )"
+    "sentence": "1,200m \u2013 2,500m (requires bus transit [VERIFY] )"
   },
   {
-    "tag_index": 168,
+    "tag_index": 181,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "800m \u2013 1,200m (12\u201318 min walking route )",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "800m \u2013 1,200m (12\u201318 min walking route )"
+    "sentence": "800m \u2013 1,200m (12\u201318 min walking route [VERIFY] )"
   },
   {
-    "tag_index": 169,
+    "tag_index": 182,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Shuttle operations halt 30\u201345 min before prayer du",
     "fact_id": "F-TRANS-POLICE-CORDON",
     "kind": "verify",
     "action": "Confirm 30-45 min traffic police cordon window before prayer times",
-    "sentence": "Shuttle operations halt 30\u201345 min before prayer due to police cordon"
+    "sentence": "Shuttle operations halt 30\u201345 min before prayer [VERIFY] due to police cordon"
   },
   {
-    "tag_index": 170,
+    "tag_index": 183,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Because returning to an outlying economy hotel bet",
     "fact_id": "F-WEATHER-TEMPERATURES",
     "kind": "verify",
     "action": "Confirm seasonal weather and ambient temperature benchmarks for Makkah and Madinah",
-    "sentence": "Because returning to an outlying economy hotel between every single prayer can cause unnecessary physical fatigue, experienced pilgrims adopt smart scheduling strategies. Arriving at Masjid al-Haram before Dhuhr prayer and remaining inside the air-conditioned prayer halls through Asr allows uninterrupted Quran recitation and study. Similarly, entering the mosque before Maghrib and staying through Isha and voluntary night prayers minimizes transit back and forth. Performing voluntary Tawaf during late night hours (between 1:00 AM and 3:30 AM ) provides cooler marble temperatures and lower crowd densities on the Mataf floor."
+    "sentence": "Because returning to an outlying economy hotel between every single prayer can cause unnecessary physical fatigue, experienced pilgrims adopt smart scheduling strategies. Arriving at Masjid al-Haram before Dhuhr prayer and remaining inside the air-conditioned prayer halls through Asr allows uninterrupted Quran recitation and study. Similarly, entering the mosque before Maghrib and staying through Isha and voluntary night prayers minimizes transit back and forth. Performing voluntary Tawaf during late night hours (between 1:00 AM and 3:30 AM [VERIFY] ) provides cooler marble temperatures and lower crowd densities on the Mataf floor."
   },
   {
-    "tag_index": 171,
+    "tag_index": 184,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Economy packages are typically sold on a room-only",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Economy packages are typically sold on a room-only basis, giving travelers freedom to select meals matching their taste and budget. Districts such as Misfalah and Kudai feature numerous affordable cafeterias and Pakistani restaurants serving traditional lentils, rice, flatbreads, and chicken dishes. Pilgrims typically budget between SAR 35 and SAR 60 per person per day for meals . Bottled water is readily available, and cool Zamzam dispensers are distributed abundantly throughout both Holy Mosques free of charge."
+    "sentence": "Economy packages are typically sold on a room-only basis, giving travelers freedom to select meals matching their taste and budget. Districts such as Misfalah and Kudai feature numerous affordable cafeterias and Pakistani restaurants serving traditional lentils, rice, flatbreads, and chicken dishes. Pilgrims typically budget between SAR 35 and SAR 60 per person per day for meals [VERIFY] . Bottled water is readily available, and cool Zamzam dispensers are distributed abundantly throughout both Holy Mosques free of charge."
   },
   {
-    "tag_index": 172,
+    "tag_index": 185,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Daily Sustenance: Budget approximately SAR 35 \u2013 SA",
     "fact_id": "F-MEAL-BUDGET-ECONOMY",
     "kind": "verify",
     "action": "Confirm SAR 35-60 daily economy meal budget against local catering prices",
-    "sentence": "Daily Sustenance: Budget approximately SAR 35 \u2013 SAR 60 per person per day for meals and incidental refreshments."
+    "sentence": "Daily Sustenance: Budget approximately SAR 35 \u2013 SAR 60 per person per day [VERIFY] for meals and incidental refreshments."
   },
   {
-    "tag_index": 173,
+    "tag_index": 186,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Local Taxi Fares: If taking occasional private tax",
     "fact_id": "F-TRANS-LOCAL-TAXI",
     "kind": "verify",
     "action": "Confirm SAR 20-40 short-trip local taxi fare parameters",
-    "sentence": "Local Taxi Fares: If taking occasional private taxis from outer zones, short rides typically range between SAR 20 and SAR 40 ."
+    "sentence": "Local Taxi Fares: If taking occasional private taxis from outer zones, short rides typically range between SAR 20 and SAR 40 [VERIFY] ."
   },
   {
-    "tag_index": 174,
+    "tag_index": 187,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Saudi traffic police restrict vehicular movement i",
     "fact_id": "F-TRANS-POLICE-CORDON",
     "kind": "verify",
     "action": "Confirm 30-45 min traffic police cordon window before prayer times",
-    "sentence": "Saudi traffic police restrict vehicular movement in the immediate vicinity of the Grand Mosque shortly before each prayer . During these windows, pilgrims walk from the designated bus terminal or remain in the mosque courtyards until roads reopen."
+    "sentence": "Saudi traffic police restrict vehicular movement in the immediate vicinity of the Grand Mosque shortly before each prayer [VERIFY] . During these windows, pilgrims walk from the designated bus terminal or remain in the mosque courtyards until roads reopen."
   },
   {
-    "tag_index": 175,
+    "tag_index": 188,
     "page": "economy-umrah-packages",
     "file": "public_html/storage/content/bodies/services/economy-umrah-packages.html",
     "anchor": "Booking 4 to 6 weeks in advance generally secures ",
     "fact_id": "F-VISA-HOTEL-VOUCHER",
     "kind": "verify",
     "action": "Confirm mandatory verified hotel booking voucher requirement for visa issuance",
-    "sentence": "Booking 4 to 6 weeks in advance generally secures better flight selections and ensures hotel voucher confirmation before preferred properties fill up."
+    "sentence": "Booking 4 to 6 weeks in advance [VERIFY] generally secures better flight selections and ensures hotel voucher confirmation before preferred properties fill up."
   },
   {
-    "tag_index": 176,
+    "tag_index": 189,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Hotels within 250m \u2013 500m walking radius with step",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "Hotels within 250m \u2013 500m walking radius with step-free access ."
+    "sentence": "Hotels within 250m \u2013 500m walking radius with step-free access [VERIFY] ."
   },
   {
-    "tag_index": 177,
+    "tag_index": 190,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Ask whether the transfer is a shared coach or priv",
     "fact_id": "F-TRANS-VEHICLE-TYPE",
     "kind": "verify",
     "action": "Confirm transport vehicle specifications (coach vs sedan vs family van)",
-    "sentence": "Ask whether the transfer is a shared coach or private family vehicle ."
+    "sentence": "Ask whether the transfer is a shared coach or private family vehicle [VERIFY] ."
   },
   {
-    "tag_index": 178,
+    "tag_index": 191,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Package Cost: Starting approximately from Rs. ___ ",
     "fact_id": "F-AIRLINE-INFANT-FARE",
     "kind": "verify",
     "action": "Confirm infant fare calculation parameter (~10% base fare) with airline ticketing desk",
-    "sentence": "Package Cost: Starting approximately from Rs. ___ per adult on quad/triple sharing, with discounted child airline fares and infant tickets (typically around 10% of adult base fare )."
+    "sentence": "Package Cost: Starting approximately from Rs. ___ per adult on quad/triple sharing, with discounted child airline fares and infant tickets (typically around 10% of adult base fare [VERIFY] )."
   },
   {
-    "tag_index": 179,
+    "tag_index": 192,
     "page": "family-umrah-packages",
     "file": "public_html/storage/content/bodies/services/family-umrah-packages.html",
     "anchor": "Private Family Van Transfers: Private van transfer",
     "fact_id": "F-TRANS-VEHICLE-TYPE",
     "kind": "verify",
     "action": "Confirm transport vehicle specifications (coach vs sedan vs family van)",
-    "sentence": "Private Family Van Transfers: Private van transfers between Jeddah, Makkah, and Madinah vary by vehicle capacity and season (approx. SAR 600 to SAR 1,200 )."
+    "sentence": "Private Family Van Transfers: Private van transfers between Jeddah, Makkah, and Madinah vary by vehicle capacity and season (approx. SAR 600 to SAR 1,200 [VERIFY] )."
   },
   {
-    "tag_index": 180,
+    "tag_index": 193,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
-    "anchor": "0m \u2013 150m (Direct frontage )",
+    "anchor": "0m \u2013 150m (Direct frontage [VERIFY]",
     "fact_id": "F-HOTEL-DIST-FRONTAGE",
     "kind": "verify",
-    "action": "Confirm courtyard step-out distance (<150m) against hotel property contract",
-    "sentence": "0m \u2013 150m (Direct frontage )"
+    "action": "Confirm claim against supplier contracts / vendor pricing / official portal directives for hotel-booking",
+    "sentence": "0m \u2013 150m (Direct frontage [VERIFY] )"
   },
   {
-    "tag_index": 181,
+    "tag_index": 194,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "100m \u2013 300m",
     "fact_id": "F-HOTEL-DIST-FRONTAGE",
     "kind": "verify",
     "action": "Confirm courtyard step-out distance (<150m) against hotel property contract",
-    "sentence": "100m \u2013 300m"
+    "sentence": "100m \u2013 300m [VERIFY]"
   },
   {
-    "tag_index": 182,
+    "tag_index": 195,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "250m \u2013 700m",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "250m \u2013 700m"
+    "sentence": "250m \u2013 700m [VERIFY]"
   },
   {
-    "tag_index": 183,
+    "tag_index": 196,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "500m \u2013 1,000m",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "500m \u2013 1,000m"
+    "sentence": "500m \u2013 1,000m [VERIFY]"
   },
   {
-    "tag_index": 184,
+    "tag_index": 197,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "1,200m \u2013 2,500m",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "1,200m \u2013 2,500m"
+    "sentence": "1,200m \u2013 2,500m [VERIFY]"
   },
   {
-    "tag_index": 185,
+    "tag_index": 198,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Southern Central Area (Markaziyya Janubiyya): Feat",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "Southern Central Area (Markaziyya Janubiyya): Features comfortable 3-star and 4-star properties within a 3 to 8-minute walk to the southern prayer plazas ."
+    "sentence": "Southern Central Area (Markaziyya Janubiyya): Features comfortable 3-star and 4-star properties within a 3 to 8-minute walk to the southern prayer plazas [VERIFY] ."
   },
   {
-    "tag_index": 186,
+    "tag_index": 199,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Western Area: Budget-friendly properties positione",
     "fact_id": "F-HOTEL-DIST-WALKING",
     "kind": "verify",
     "action": "Confirm walking distance (250m-900m) and route flatness against hotel location",
-    "sentence": "Western Area: Budget-friendly properties positioned within 400 to 800 meters of the mosque perimeter with flat walkways ."
+    "sentence": "Western Area: Budget-friendly properties positioned within 400 to 800 meters of the mosque perimeter with flat walkways [VERIFY] ."
   },
   {
-    "tag_index": 187,
+    "tag_index": 200,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Umrah package bookings are typically confirmed thr",
     "fact_id": "F-VISA-TOURIST-RULES",
     "kind": "verify",
     "action": "Confirm Saudi Tourist e-Visa eligibility criteria and Umrah privileges",
-    "sentence": "Umrah package bookings are typically confirmed through licensed portals, though eligible travelers on tourist e-visas can book accommodations directly ."
+    "sentence": "Umrah package bookings are typically confirmed through licensed portals, though eligible travelers on tourist e-visas can book accommodations directly [VERIFY] ."
   },
   {
-    "tag_index": 188,
+    "tag_index": 201,
     "page": "hotel-booking",
     "file": "public_html/storage/content/bodies/services/hotel-booking.html",
     "anchor": "Reputable travel consultancies provide 24/7 on-gro",
     "fact_id": "F-HOTEL-HOTLINE-930",
     "kind": "verify",
     "action": "Confirm Ministry of Commerce 930 consumer reporting hotline",
-    "sentence": "Reputable travel consultancies provide 24/7 on-ground emergency resolution. Complaints regarding non-compliant hotels can also be escalated to the Saudi Ministry of Tourism hotline (930) ."
+    "sentence": "Reputable travel consultancies provide 24/7 on-ground emergency resolution. Complaints regarding non-compliant hotels can also be escalated to the Saudi Ministry of Tourism hotline (930) [VERIFY] ."
   },
   {
-    "tag_index": 189,
+    "tag_index": 202,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Ramadan brings unprecedented crowd densities to Ma",
     "fact_id": "F-TRANS-POLICE-CORDON",
     "kind": "verify",
     "action": "Confirm 30-45 min traffic police cordon window before prayer times",
-    "sentence": "Ramadan brings unprecedented crowd densities to Makkah and Madinah, particularly during the final ten nights. Saudi authorities implement strict pedestrian and vehicular crowd-control plans. Vehicular roads surrounding the Grand Mosque are closed to standard traffic several hours before prayer times . Pilgrims must plan their movements early, often entering the mosque courtyards two hours before the call to prayer to secure space inside air-conditioned halls."
+    "sentence": "Ramadan brings unprecedented crowd densities to Makkah and Madinah, particularly during the final ten nights. Saudi authorities implement strict pedestrian and vehicular crowd-control plans. Vehicular roads surrounding the Grand Mosque are closed to standard traffic several hours before prayer times [VERIFY] . Pilgrims must plan their movements early, often entering the mosque courtyards two hours before the call to prayer to secure space inside air-conditioned halls."
   },
   {
-    "tag_index": 190,
+    "tag_index": 203,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Taraweeh format and timings are announced each Ram",
     "fact_id": "P-RAMADAN-TARAWEEH",
     "kind": "verify",
     "action": "Confirm official Taraweeh prayer schedules and congregational guidelines",
-    "sentence": "Taraweeh format and timings are announced each Ramadan by the Haramain authorities . Detailed prayer schedules and Imam assignments are released ahead of the blessed month by the General Authority. [SCHOLAR-REVIEW] During the final ten nights, voluntary Tahajjud (Qiyam al-Layl) prayers are conducted in the late hours of the night leading up to Suhoor. Pilgrims should manage their sleep cycles carefully to maintain physical endurance throughout the month."
+    "sentence": "Taraweeh format and timings are announced each Ramadan by the Haramain authorities [VERIFY] . Detailed prayer schedules and Imam assignments are released ahead of the blessed month by the General Authority. [SCHOLAR-REVIEW] During the final ten nights, voluntary Tahajjud (Qiyam al-Layl) prayers are conducted in the late hours of the night leading up to Suhoor. Pilgrims should manage their sleep cycles carefully to maintain physical endurance throughout the month."
   },
   {
-    "tag_index": 191,
+    "tag_index": 204,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Worshippers planning to perform I'tikaf (spiritual",
     "fact_id": "F-RAMADAN-ITIKAF-NUSUK",
     "kind": "verify",
     "action": "Confirm Itikaf registration requirements on Nusuk portal",
-    "sentence": "Worshippers planning to perform I'tikaf (spiritual seclusion during the final ten nights) in Masjid al-Haram or Masjid an-Nabawi must complete formal digital registration. Saudi authorities open I'tikaf registration via the official Nusuk portal in mid-Ramadan . Slots are strictly limited and allocated on a first-come, first-served basis . Confirmed participants receive a digital badge authorizing access to designated lower-level or roof I'tikaf areas."
+    "sentence": "Worshippers planning to perform I'tikaf (spiritual seclusion during the final ten nights) in Masjid al-Haram or Masjid an-Nabawi must complete formal digital registration. Saudi authorities open I'tikaf registration via the official Nusuk portal in mid-Ramadan [VERIFY] . Slots are strictly limited and allocated on a first-come, first-served basis [VERIFY] . Confirmed participants receive a digital badge authorizing access to designated lower-level or roof I'tikaf areas."
   },
   {
-    "tag_index": 192,
+    "tag_index": 205,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Worshippers planning to perform I'tikaf (spiritual",
     "fact_id": "F-RAMADAN-ITIKAF-NUSUK",
     "kind": "verify",
     "action": "Confirm Itikaf registration requirements on Nusuk portal",
-    "sentence": "Worshippers planning to perform I'tikaf (spiritual seclusion during the final ten nights) in Masjid al-Haram or Masjid an-Nabawi must complete formal digital registration. Saudi authorities open I'tikaf registration via the official Nusuk portal in mid-Ramadan . Slots are strictly limited and allocated on a first-come, first-served basis . Confirmed participants receive a digital badge authorizing access to designated lower-level or roof I'tikaf areas."
+    "sentence": "Worshippers planning to perform I'tikaf (spiritual seclusion during the final ten nights) in Masjid al-Haram or Masjid an-Nabawi must complete formal digital registration. Saudi authorities open I'tikaf registration via the official Nusuk portal in mid-Ramadan [VERIFY] . Slots are strictly limited and allocated on a first-come, first-served basis [VERIFY] . Confirmed participants receive a digital badge authorizing access to designated lower-level or roof I'tikaf areas."
   },
   {
-    "tag_index": 193,
+    "tag_index": 206,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Due to heavy international demand and rapid hotel ",
     "fact_id": "F-RAMADAN-BOOKING-WINDOW",
     "kind": "verify",
     "action": "Confirm Ramadan package advance reservation window with hotel suppliers",
-    "sentence": "Due to heavy international demand and rapid hotel capacity sell-outs, we strongly recommend finalizing Ramadan arrangements 8 to 12 weeks before the start of the month ."
+    "sentence": "Due to heavy international demand and rapid hotel capacity sell-outs, we strongly recommend finalizing Ramadan arrangements 8 to 12 weeks before the start of the month [VERIFY] ."
   },
   {
-    "tag_index": 194,
+    "tag_index": 207,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Strollers are strictly restricted from the Mataf c",
     "fact_id": "F-MOSQUE-STROLLER-POLICY",
     "kind": "verify",
     "action": "Confirm mosque courtyard stroller policy against Haramain authority guidelines",
-    "sentence": "Strollers are strictly restricted from the Mataf courtyard and central interior prayer halls during Ramadan due to high crowd density. Strollers must be parked in designated outdoor plaza areas ."
+    "sentence": "Strollers are strictly restricted from the Mataf courtyard and central interior prayer halls during Ramadan due to high crowd density. Strollers must be parked in designated outdoor plaza areas [VERIFY] ."
   },
   {
-    "tag_index": 195,
+    "tag_index": 208,
     "page": "ramadan-umrah-packages",
     "file": "public_html/storage/content/bodies/services/ramadan-umrah-packages.html",
     "anchor": "Shuttle buses operate up to designated municipal t",
     "fact_id": "F-HOTEL-DIST-SHUTTLE",
     "kind": "verify",
     "action": "Confirm distance (800m-2500m) and operational schedule of private hotel shuttle",
-    "sentence": "Shuttle buses operate up to designated municipal transit terminals (such as the Kudai terminal or Ajyad tunnel hub) where roads close to normal traffic during prayer intervals . Pilgrims walk the remaining distance to the outer courtyard entrances."
+    "sentence": "Shuttle buses operate up to designated municipal transit terminals (such as the Kudai terminal or Ajyad tunnel hub) where roads close to normal traffic during prayer intervals [VERIFY] . Pilgrims walk the remaining distance to the outer courtyard entrances."
   },
   {
-    "tag_index": 196,
+    "tag_index": 209,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "Seasonal Weather Windows: The peak summer season r",
     "fact_id": "F-TOUR-DOMESTIC-SEASON",
     "kind": "verify",
     "action": "Confirm seasonal operational windows for northern domestic tour packages",
-    "sentence": "Seasonal Weather Windows: The peak summer season runs from May through September when high mountain passes (such as Babusar Pass) are open. Winter tourism (November to March) offers snow landscapes but requires winter-equipped 4x4 vehicles and contingency days for road blockages ."
+    "sentence": "Seasonal Weather Windows: The peak summer season runs from May through September when high mountain passes (such as Babusar Pass) are open. Winter tourism (November to March) offers snow landscapes but requires winter-equipped 4x4 vehicles and contingency days for road blockages [VERIFY] ."
   },
   {
-    "tag_index": 197,
+    "tag_index": 210,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "Visa Application Lead Times: Visa processing requi",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "Visa Application Lead Times: Visa processing requirements vary significantly across destinations (such as UAE, Turkey, Malaysia, Azerbaijan, or Schengen states). Always check current consulate processing timelines and submit documentation well in advance ."
+    "sentence": "Visa Application Lead Times: Visa processing requirements vary significantly across destinations (such as UAE, Turkey, Malaysia, Azerbaijan, or Schengen states). Always check current consulate processing timelines and submit documentation well in advance [VERIFY] ."
   },
   {
-    "tag_index": 198,
+    "tag_index": 211,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "May through October offers pleasant weather, bloss",
     "fact_id": "F-TOUR-DOMESTIC-SEASON",
     "kind": "verify",
     "action": "Confirm seasonal operational windows for northern domestic tour packages",
-    "sentence": "May through October offers pleasant weather, blossoming orchards in spring, and clear mountain vistas. Autumn (October) is famous for vibrant golden foliage across the valleys ."
+    "sentence": "May through October offers pleasant weather, blossoming orchards in spring, and clear mountain vistas. Autumn (October) is famous for vibrant golden foliage across the valleys [VERIFY] ."
   },
   {
-    "tag_index": 199,
+    "tag_index": 212,
     "page": "tour-packages",
     "file": "public_html/storage/content/bodies/services/tour-packages.html",
     "anchor": "Yes. Under modern Saudi immigration directives, an",
     "fact_id": "F-VISA-NATIONWIDE-TRAVEL",
     "kind": "verify",
     "action": "Confirm geographic freedom of travel across all Saudi cities on Umrah visa",
-    "sentence": "Yes. Under modern Saudi immigration directives, an electronic Umrah visa permits domestic travel across all provinces throughout the authorized stay period ."
+    "sentence": "Yes. Under modern Saudi immigration directives, an electronic Umrah visa permits domestic travel across all provinces throughout the authorized stay period [VERIFY] ."
   },
   {
-    "tag_index": 200,
+    "tag_index": 213,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Airlines allow one 5L sealed bottle per passenger ",
     "fact_id": "F-ZAMZAM-ALLOWANCE",
     "kind": "verify",
     "action": "Confirm 5L official Zamzam airport baggage allowance and airline policy terms",
-    "sentence": "Airlines allow one 5L sealed bottle per passenger as dedicated checked baggage on return (airline policy dependent )."
+    "sentence": "Airlines allow one 5L sealed bottle per passenger as dedicated checked baggage on return (airline policy dependent [VERIFY] )."
   },
   {
-    "tag_index": 201,
+    "tag_index": 214,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Haramain High-Speed Railway: Operating at speeds u",
     "fact_id": "F-TRANS-TRAIN-HARAMAIN",
     "kind": "verify",
     "action": "Confirm Haramain bullet train transit durations and high-speed rail specs",
-    "sentence": "Haramain High-Speed Railway: Operating at speeds up to 300 km/h , the electric bullet train connects Jeddah International Airport (KAIA) to Makkah in approximately 54 minutes, and Makkah to Madinah in just 2 hours and 20 minutes. It offers business and economy classes with comfortable seating, luggage storage, and full air conditioning."
+    "sentence": "Haramain High-Speed Railway: Operating at speeds up to 300 km/h [VERIFY] , the electric bullet train connects Jeddah International Airport (KAIA) to Makkah in approximately 54 minutes, and Makkah to Madinah in just 2 hours and 20 minutes. It offers business and economy classes with comfortable seating, luggage storage, and full air conditioning."
   },
   {
-    "tag_index": 202,
+    "tag_index": 215,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Under official Saudi regulations, women are permit",
     "fact_id": "F-VISA-WOMEN-MAHRAM-RULE",
     "kind": "verify",
     "action": "Confirm regulation permitting women of all ages to perform Umrah without Mahram",
-    "sentence": "Under official Saudi regulations, women are permitted to enter Saudi Arabia for Umrah without a male relative (Mahram) . For full religious nuances and scholarly perspectives across different schools of jurisprudence, refer to our comprehensive Umrah Guide for Women ."
+    "sentence": "Under official Saudi regulations, women are permitted to enter Saudi Arabia for Umrah without a male relative (Mahram) [VERIFY] . For full religious nuances and scholarly perspectives across different schools of jurisprudence, refer to our comprehensive Umrah Guide for Women ."
   },
   {
-    "tag_index": 203,
+    "tag_index": 216,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Entry window and stay length have changed more tha",
     "fact_id": "F-VISA-SINGLE-WINDOW",
     "kind": "verify",
     "action": "Confirm unified electronic processing mechanism for visa and health insurance",
-    "sentence": "Entry window and stay length have changed more than once; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa offers 365 days validity with cumulative 90 days stay . Both permit Umrah outside the annual Hajj season. Learn more in our Umrah Visa Guide ."
+    "sentence": "Entry window and stay length have changed more than once; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 check the dates printed on your visa. A 1-year multiple-entry visa offers 365 days validity with cumulative 90 days stay [VERIFY] . Both permit Umrah outside the annual Hajj season. Learn more in our Umrah Visa Guide ."
   },
   {
-    "tag_index": 204,
+    "tag_index": 217,
     "page": "umrah-packages",
     "file": "public_html/storage/content/bodies/services/umrah-packages.html",
     "anchor": "Entry window and stay length have changed more tha",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "Entry window and stay length have changed more than once; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa offers 365 days validity with cumulative 90 days stay . Both permit Umrah outside the annual Hajj season. Learn more in our Umrah Visa Guide ."
+    "sentence": "Entry window and stay length have changed more than once; recent reports indicate a 30-day window from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 check the dates printed on your visa. A 1-year multiple-entry visa offers 365 days validity with cumulative 90 days stay [VERIFY] . Both permit Umrah outside the annual Hajj season. Learn more in our Umrah Visa Guide ."
   },
   {
-    "tag_index": 205,
+    "tag_index": 218,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Umrah visas are issued through the official Nusuk ",
     "fact_id": "F-VISA-ELIGIBILITY-ROUTES",
     "kind": "verify",
     "action": "Confirm Umrah visa issuance pathways on Nusuk platform",
-    "sentence": "Umrah visas are issued through the official Nusuk digital platform, either in conjunction with a licensed operator's travel package or, where eligible, directly . Once an electronic visa application is submitted and approved, an official digital visa document in PDF format is generated with a unique visa number and QR code. This document is linked directly to your passport in Saudi immigration databases."
+    "sentence": "Umrah visas are issued through the official Nusuk digital platform, either in conjunction with a licensed operator's travel package or, where eligible, directly [VERIFY] . Once an electronic visa application is submitted and approved, an official digital visa document in PDF format is generated with a unique visa number and QR code. This document is linked directly to your passport in Saudi immigration databases."
   },
   {
-    "tag_index": 206,
+    "tag_index": 219,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Passport Photographs: Recent colored photographs a",
     "fact_id": "F-VISA-PHOTO-SPEC",
     "kind": "verify",
     "action": "Confirm passport photograph background and dimension specifications for visa portal",
-    "sentence": "Passport Photographs: Recent colored photographs against a solid white background with approximately 70% to 80% facial exposure ."
+    "sentence": "Passport Photographs: Recent colored photographs against a solid white background with approximately 70% to 80% facial exposure [VERIFY] ."
   },
   {
-    "tag_index": 207,
+    "tag_index": 220,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Saudi Visa Bio Registration: Digital biometric enr",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Saudi Visa Bio Registration: Digital biometric enrollment via the official smartphone app where required for the applicant category ."
+    "sentence": "Saudi Visa Bio Registration: Digital biometric enrollment via the official smartphone app where required for the applicant category [VERIFY] ."
   },
   {
-    "tag_index": 208,
+    "tag_index": 221,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Statutory Government Visa Tariff: Baseline officia",
     "fact_id": "F-VISA-FEE-STATUTORY",
     "kind": "verify",
     "action": "Confirm statutory SAR 300 baseline visa fee established by Saudi authorities",
-    "sentence": "Statutory Government Visa Tariff: Baseline official fee (subject to official tariff confirmation )."
+    "sentence": "Statutory Government Visa Tariff: Baseline official fee (subject to official tariff confirmation [VERIFY] )."
   },
   {
-    "tag_index": 209,
+    "tag_index": 222,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Compulsory Health Insurance: Official medical insu",
     "fact_id": "F-VISA-INSURANCE-CUT",
     "kind": "verify",
     "action": "Confirm comprehensive medical insurance coverage fee and CHI directives",
-    "sentence": "Compulsory Health Insurance: Official medical insurance coverage (reported reduced by 63% to SR 87 per pilgrim , with premiums varying by age bracket)."
+    "sentence": "Compulsory Health Insurance: Official medical insurance coverage (reported reduced by 63% to SR 87 per pilgrim [VERIFY] , with premiums varying by age bracket)."
   },
   {
-    "tag_index": 210,
+    "tag_index": 223,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Digital Platform Processing Charges: Standard elec",
     "fact_id": "F-VISA-PORTAL-FEE",
     "kind": "verify",
     "action": "Confirm electronic portal and service administration fee components",
-    "sentence": "Digital Platform Processing Charges: Standard electronic platform administration fee ."
+    "sentence": "Digital Platform Processing Charges: Standard electronic platform administration fee [VERIFY] ."
   },
   {
-    "tag_index": 211,
+    "tag_index": 224,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Zero Fee for Biometrics: Official biometric captur",
     "fact_id": "F-VISA-BIOMETRICS-APP",
     "kind": "verify",
     "action": "Confirm Saudi Visa Bio app enrollment steps and mobile biometric capture",
-    "sentence": "Zero Fee for Biometrics: Official biometric capture on the smartphone app does not incur third-party government charges ."
+    "sentence": "Zero Fee for Biometrics: Official biometric capture on the smartphone app does not incur third-party government charges [VERIFY] ."
   },
   {
-    "tag_index": 212,
+    "tag_index": 225,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Submitting and monitoring the application through ",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "Submitting and monitoring the application through official portals ."
+    "sentence": "Submitting and monitoring the application through official portals [VERIFY] ."
   },
   {
-    "tag_index": 213,
+    "tag_index": 226,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Processing time varies by season and by how comple",
     "fact_id": "F-VISA-PROCESSING-TIME",
     "kind": "verify",
     "action": "Confirm typical visa processing duration across peak and off-peak seasons",
-    "sentence": "Processing time varies by season and by how complete your documents and Nusuk booking are . Turnaround during off-peak periods may be a few business days, while peak periods prior to Ramadan require additional lead time."
+    "sentence": "Processing time varies by season and by how complete your documents and Nusuk booking are [VERIFY] . Turnaround during off-peak periods may be a few business days, while peak periods prior to Ramadan require additional lead time."
   },
   {
-    "tag_index": 214,
+    "tag_index": 227,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Entry window and stay length have changed more tha",
     "fact_id": "F-VISA-SINGLE-WINDOW",
     "kind": "verify",
     "action": "Confirm unified electronic processing mechanism for visa and health insurance",
-    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa provides 365 days validity with cumulative 90 days stay ."
+    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 check the dates printed on your visa. A 1-year multiple-entry visa provides 365 days validity with cumulative 90 days stay [VERIFY] ."
   },
   {
-    "tag_index": 215,
+    "tag_index": 228,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Entry window and stay length have changed more tha",
     "fact_id": "F-VISA-STAY-DURATION",
     "kind": "verify",
     "action": "Confirm 90-day maximum stay duration on Saudi Umrah visas",
-    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry \u2014 check the dates printed on your visa. A 1-year multiple-entry visa provides 365 days validity with cumulative 90 days stay ."
+    "sentence": "Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry [VERIFY] \u2014 check the dates printed on your visa. A 1-year multiple-entry visa provides 365 days validity with cumulative 90 days stay [VERIFY] ."
   },
   {
-    "tag_index": 216,
+    "tag_index": 229,
     "page": "visa-assistance",
     "file": "public_html/storage/content/bodies/services/visa-assistance.html",
     "anchor": "Current Saudi regulations permit women of any age ",
     "fact_id": "F-VISA-WOMEN-MAHRAM-RULE",
     "kind": "verify",
     "action": "Confirm regulation permitting women of all ages to perform Umrah without Mahram",
-    "sentence": "Current Saudi regulations permit women of any age to obtain an Umrah visa and travel independently, though airline boarding checks and personal fiqh school guidelines should be verified before travel . See our Umrah Guide for Women ."
+    "sentence": "Current Saudi regulations permit women of any age to obtain an Umrah visa and travel independently, though airline boarding checks and personal fiqh school guidelines should be verified before travel [VERIFY] . See our Umrah Guide for Women ."
   }
 ]

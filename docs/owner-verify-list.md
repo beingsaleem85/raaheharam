@@ -1,7 +1,7 @@
 # Marvelous Travel Services — Owner Pre-Launch Fact Verification Master List
 
 **Date Created / Updated:** 2026-10-25 (FIX ROUND 8 Single Source of Truth Alignment)  
-**Verification Scope:** 29 shared canonical facts (+ 29 page-specific confirmations) across 216 total tags (0 blanks) on 29 pages.  
+**Verification Scope:** 32 shared canonical facts (+ 28 page-specific confirmations) across 229 total tags (0 blanks) on 29 pages.  
 **Governing Rule:** Truth Rule & Anti-Deception Standard. No claim may be verified without confirming with vendor contracts or official government portals. Numbers alone never decide fact categories.
 
 > [!IMPORTANT]
@@ -18,21 +18,24 @@
 | **F-AIRLINE-BAGGAGE-ALLOWANCE** | Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin) | 5 | 4 | `Operating Airlines (PIA, Saudia, Airblue, Serene)` |
 | **F-AIRLINE-CABIN-PROHIBITIONS** | Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited) | 4 | 2 | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` |
 | **F-AIRLINE-INFANT-FARE** | Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat) | 2 | 2 | `IATA Passenger Tariff Standards / Operating Airlines` |
-| **F-EXPENSE-LAUNDRY** | Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget) | 4 | 3 | `Owner's own supplier quote / contract (no public authority)` |
+| **F-EXPENSE-LAUNDRY** | Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget) | 6 | 5 | `Owner's own supplier quote / contract (no public authority)` |
+| **F-EXPENSE-POCKET-MONEY** | Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days) | 2 | 2 | `Owner's own supplier quote / contract (no public authority)` |
+| **F-EXPENSE-SIM-CARD** | Incidentals: Saudi Tourist Mobile SIM Card & Data Package (~SAR 60–100 for 10GB–25GB) | 3 | 3 | `Saudi Communications, Space & Technology Commission (CST) / Telecom Operators (STC, Mobily, Zain)` |
 | **F-HOTEL-DIST-FRONTAGE** | Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m) | 5 | 3 | `Measure per actual hotel on Google Maps; owner's contracted hotel list` |
 | **F-HOTEL-DIST-SHUTTLE** | Economy / Shuttle Accommodations (800m–2,500m with Dedicated Transit Bus) | 5 | 4 | `Measure per actual hotel on Google Maps; owner's contracted hotel list` |
 | **F-HOTEL-DIST-WALKING** | Standard Walking Category Accommodations (250m–900m / 4–14 Minute Walk) | 16 | 6 | `Measure per actual hotel on Google Maps; owner's contracted hotel list` |
-| **F-MEAL-BUDGET-ECONOMY** | Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day) | 13 | 6 | `Owner's own supplier quote / contract (no public authority)` |
+| **F-MEAL-BUDGET-ECONOMY** | Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day) | 15 | 8 | `Owner's own supplier quote / contract (no public authority)` |
+| **F-MEAL-BUDGET-STANDARD** | Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day) | 3 | 2 | `Owner's own supplier quote / contract (no public authority)` |
 | **F-RAWDAH-PERMIT-NUSUK** | Rawdah ash-Sharifah Visitation Permit Quotas (One Booking per 365 Days via Nusuk) | 9 | 7 | `General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)` |
 | **F-SEASON-HAJJ-PAUSE** | Pre-Hajj Umrah Operational Pause & Border Closure Directives (Shawwal/Dhul Qadah Cutoff) | 4 | 2 | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` |
 | **F-TRANS-POLICE-CORDON** | Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times | 3 | 2 | `Saudi Traffic Police & Makkah Transport Authority` |
-| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | 9 | 6 | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` |
+| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | 10 | 7 | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` |
 | **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | 5 | 5 | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | 4 | 3 | `Owner's own supplier quote / contract (no public authority)` |
 | **F-VISA-BIOMETRICS-APP** | Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio) | 14 | 3 | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` |
 | **F-VISA-DOCS-PASSPORT-VALIDITY** | Mandatory Travel Document Standards (Minimum 6 Months Passport Validity) | 2 | 2 | `Directorate General of Immigration & Passports (DGIP) / IATA` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | 5 | 3 | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` |
-| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | 5 | 3 | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` |
+| **F-VISA-FEE-STATUTORY** | Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee) | 6 | 4 | `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)` |
 | **F-VISA-HOTEL-VOUCHER** | Mandatory Confirmed Accommodation Booking Vouchers for Visa Endorsement (BRN / Hotel Vouchers) | 3 | 2 | `Saudi Ministry of Hajj & Umrah / Nusuk Platform` |
 | **F-VISA-INSURANCE-CUT** | Mandatory Health Insurance Premium & Coverage (Reported 63% Fee Reduction) | 9 | 4 | `Saudi Council of Health Insurance (CHI) / Nusuk (https://www.nusuk.sa)` |
 | **F-VISA-PHOTO-SPEC** | Mandatory Visa Photograph Criteria (White Background, 70%–80% Facial Coverage) | 2 | 2 | `Saudi MOFA / DGIP Pakistan` |
@@ -79,13 +82,32 @@
 
 ### F-EXPENSE-LAUNDRY: Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget)
 - **Authority / Portal:** `Owner's own supplier quote / contract (no public authority)`
-- **Total Tags in Content:** 4 across 3 pages
-- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`
+- **Total Tags in Content:** 6 across 5 pages
+- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `umrah-cost-from-pakistan`, `what-is-included-in-umrah-package`
 - **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Laundry Expenses: Hotels charge premium per-piece laundry rates. Look for local neighborhood laundromats that wash, press, and fold laundry for approximately SAR 15 – SAR 30 per bag / wash [VERIFY]."
+  - **[`what-is-included-in-umrah-package`]** "Personal Laundry Services: Local neighborhood wash-and-fold laundromats charge approximately SAR 15 – SAR 30 per wash [VERIFY]."
   - **[`10-days-umrah-package`]** "On a 10-day journey, laundry management becomes a practical consideration. Rather than packing ten separate outfits, experienced travelers pack 4 to 5 sets of comfortable cotton clothing and utilize hotel laundry services or neighborhood laundromats. Laundromats in Makkah and Madinah typically charge modest fees per garment, washing and pressing clothes within 24 hours [VERIFY]."
   - **[`15-days-umrah-package`]** "Laundry & Personal Care: Approximately SAR 150 to SAR 250 [VERIFY] across the two-week stay using local neighborhood laundry services."
   - **[`21-days-umrah-package`]** "Maintaining clean clothing and personal hygiene over three weeks requires organized routines. Pilgrims should establish a weekly laundry schedule using local laundromats, which offer prompt washing and pressing at affordable rates [VERIFY]. Managing foot care, using unscented moisturizers between Ihram periods, and taking midday rest ensures that physical stamina remains high throughout the extended journey."
   - **[`21-days-umrah-package`]** "Commercial Laundry Services: Budgeting roughly SAR 200 to SAR 350 [VERIFY] for bi-weekly washing and pressing of cotton clothes at local service shops."
+
+### F-EXPENSE-POCKET-MONEY: Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days)
+- **Authority / Portal:** `Owner's own supplier quote / contract (no public authority)`
+- **Total Tags in Content:** 2 across 2 pages
+- **Appears In Pages:** `10-days-umrah-package`, `umrah-cost-from-pakistan`
+- **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "For a standard 15-day pilgrimage where flights, hotels, visas, and transfers are pre-paid in your package, an individual pilgrim typically needs approximately SAR 2,000 to SAR 3,000 in pocket money (covering daily sustenance, local SIM card, laundry, incidental local transport, and basic souvenir dates across a 10 to 15-day stay) [VERIFY]."
+  - **[`10-days-umrah-package`]** "Total Estimated Outlay: Base package in Pakistani Rupees (Rs. ___) plus approximately SAR 2,000 to SAR 3,000 [VERIFY] in local living expenses converted at prevailing bank rates."
+
+### F-EXPENSE-SIM-CARD: Incidentals: Saudi Tourist Mobile SIM Card & Data Package (~SAR 60–100 for 10GB–25GB)
+- **Authority / Portal:** `Saudi Communications, Space & Technology Commission (CST) / Telecom Operators (STC, Mobily, Zain)`
+- **Total Tags in Content:** 3 across 3 pages
+- **Appears In Pages:** `umrah-cost-from-pakistan`, `umrah-packing-checklist`, `what-is-included-in-umrah-package`
+- **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Local Saudi Mobile SIM Cards: A local mobile data package (such as STC, Mobily, or Zain with 10GB to 25GB data and local calling) costs approximately SAR 60 – SAR 100 [VERIFY]. Free Wi-Fi is available in hotel lobbies, but having data inside the Haramain is essential for the Nusuk app."
+  - **[`umrah-packing-checklist`]** "Saudi Riyal Cash: As an illustrative calculation example, carrying sufficient cash (SAR 300 to SAR 500) for immediate airport transportation, acquiring a local tourist SIM card (SAR 60 – SAR 100 [VERIFY]), or incidentals upon landing."
+  - **[`what-is-included-in-umrah-package`]** "Local Saudi Mobile Data SIM Cards: Pilgrims can expect to spend approximately SAR 60 – SAR 100 for an STC, Mobily, or Zain data SIM at the airport [VERIFY]."
 
 ### F-HOTEL-DIST-FRONTAGE: Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m)
 - **Authority / Portal:** `Measure per actual hotel on Google Maps; owner's contracted hotel list`
@@ -128,9 +150,11 @@
 
 ### F-MEAL-BUDGET-ECONOMY: Daily Sustenance: Economy Meal Allowance (~SAR 35–60 per Person per Day)
 - **Authority / Portal:** `Owner's own supplier quote / contract (no public authority)`
-- **Total Tags in Content:** 13 across 6 pages
-- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `3-star-umrah-packages`, `7-days-umrah-package`, `economy-umrah-packages`
+- **Total Tags in Content:** 15 across 8 pages
+- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `3-star-umrah-packages`, `7-days-umrah-package`, `economy-umrah-packages`, `umrah-cost-from-pakistan`, `what-is-included-in-umrah-package`
 - **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Budget / Self-Dining: Makkah and Madinah are filled with clean, economical Pakistani, Indian, and Arabic cafeterias offering wholesome chicken biryani, lentils (daal), fresh tandoori roti, and vegetable dishes. Budgeting SAR 35 – SAR 60 per day per person is generally sufficient for economy daily meals [VERIFY]."
+  - **[`what-is-included-in-umrah-package`]** "Daily Meals (Lunch & Dinner): Unless explicitly booked as full-board, standard packages are sold on a room-only or breakfast-inclusive basis. Budgeting approximately SAR 35 – SAR 60 per day per person is typical for meals at local eateries [VERIFY]."
   - **[`10-days-umrah-package`]** "Daily Sustenance: Budget approximately SAR 35 – SAR 60 per person per day [VERIFY] for meals and drinks."
   - **[`10-days-umrah-package`]** "Food & Incidentals: Averaging SAR 35 – SAR 60 per person per day [VERIFY] over 10 days, amounting to approximately SAR 1,400 to SAR 2,000 for the family group [VERIFY]."
   - **[`15-days-umrah-package`]** "Daily Subsistence: Plan approximately SAR 35 to SAR 60 per person per day [VERIFY] for wholesome meals at local dining establishments."
@@ -141,6 +165,15 @@
   - **[`7-days-umrah-package`]** "Daily Meals: Budget approximately SAR 35 to SAR 60 per person per day [VERIFY] for dining at local eateries."
   - **[`economy-umrah-packages`]** "Economy packages are typically sold on a room-only basis, giving travelers freedom to select meals matching their taste and budget. Districts such as Misfalah and Kudai feature numerous affordable cafeterias and Pakistani restaurants serving traditional lentils, rice, flatbreads, and chicken dishes. Pilgrims typically budget between SAR 35 and SAR 60 per person per day for meals [VERIFY]. Bottled water is readily available, and cool Zamzam dispensers are distributed abundantly throughout both Holy Mosques free of charge."
   - **[`economy-umrah-packages`]** "Daily Sustenance: Budget approximately SAR 35 – SAR 60 per person per day [VERIFY] for meals and incidental refreshments."
+
+### F-MEAL-BUDGET-STANDARD: Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day)
+- **Authority / Portal:** `Owner's own supplier quote / contract (no public authority)`
+- **Total Tags in Content:** 3 across 2 pages
+- **Appears In Pages:** `4-star-umrah-packages`, `umrah-cost-from-pakistan`
+- **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Mid-Range Dining: Family-style restaurants and fast-food chains (such as Al-Baik, broast, or shawarma outlets) typically cost standard dining rates of SAR 70 – SAR 120 per person daily [VERIFY]."
+  - **[`umrah-cost-from-pakistan`]** "Hotel Buffet Inclusions: Adding a daily international breakfast buffet at a 4-star or 5-star hotel typically adds approximately SAR 70 to SAR 120 per person per day to your package cost [VERIFY]."
+  - **[`4-star-umrah-packages`]** "Daily Incidentals: Plan approximately SAR 70 – SAR 120 per person per day [VERIFY] for lunch, dinner, and personal shopping."
 
 ### F-RAWDAH-PERMIT-NUSUK: Rawdah ash-Sharifah Visitation Permit Quotas (One Booking per 365 Days via Nusuk)
 - **Authority / Portal:** `General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)`
@@ -178,9 +211,10 @@
 
 ### F-TRANS-TRAIN-FARE: Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two)
 - **Authority / Portal:** `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)`
-- **Total Tags in Content:** 9 across 6 pages
-- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `3-star-umrah-packages`, `4-star-umrah-packages`, `7-days-umrah-package`
+- **Total Tags in Content:** 10 across 7 pages
+- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `3-star-umrah-packages`, `4-star-umrah-packages`, `7-days-umrah-package`, `umrah-cost-from-pakistan`
 - **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Haramain High-Speed Bullet Train: The modern electric train connects Jeddah Airport to Makkah in 54 minutes, and Makkah to Madinah in 2 hours and 20 minutes. Economy tickets typically cost approximately SAR 150 – SAR 250 per seat on the Haramain High-Speed Railway [VERIFY]. It offers world-class comfort, punctuality, and luggage handling."
   - **[`10-days-umrah-package`]** "Intercity High-Speed Train: Upgrading highway coach transit to the bullet train typically costs SAR 150 to SAR 250 per seat [VERIFY]."
   - **[`10-days-umrah-package`]** "Intercity High-Speed Train: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat [VERIFY] (approx. SAR 600 to SAR 1,000 total for 4 passengers [VERIFY])."
   - **[`15-days-umrah-package`]** "Optional Rail Upgrade: Bullet train tickets between Makkah and Madinah cost approximately SAR 150 to SAR 250 per seat [VERIFY]."
@@ -252,9 +286,10 @@
 
 ### F-VISA-FEE-STATUTORY: Official Baseline Government Visa Tariff (~SAR 300 Statutory Fee)
 - **Authority / Portal:** `Saudi Ministry of Hajj & Umrah / Nusuk (https://www.nusuk.sa)`
-- **Total Tags in Content:** 5 across 3 pages
-- **Appears In Pages:** `umrah-visa-fee-pakistan`, `umrah-visa-from-pakistan`, `visa-assistance`
+- **Total Tags in Content:** 6 across 4 pages
+- **Appears In Pages:** `umrah-cost-from-pakistan`, `umrah-visa-fee-pakistan`, `umrah-visa-from-pakistan`, `visa-assistance`
 - **Distinct Claims / Full Sentences:**
+  - **[`umrah-cost-from-pakistan`]** "Government Visa Fee: SAR 300 baseline tariff for standard electronic visa processing [VERIFY]."
   - **[`umrah-visa-fee-pakistan`]** "Baseline statutory fee: to be confirmed at booking [VERIFY]"
   - **[`umrah-visa-fee-pakistan`]** "Standard statutory entry tariff established by the Saudi Ministry of Foreign Affairs (MOFA). Verify current rate on official Nusuk portal [VERIFY]."
   - **[`umrah-visa-fee-pakistan`]** "The baseline statutory fee for an electronic Umrah visa is established by Saudi authorities at approximately SAR 300 (verify current schedule on the official Nusuk portal [VERIFY]). This fee grants single-entry permission to enter the Kingdom of Saudi Arabia, authorizes travel across all Saudi provinces, and allows a continuous stay of up to 90 days from the date of arrival. A multiple-entry 1-year Umrah visa option (365 days validity, cumulative 90 days stay) is also available through Nusuk package bookings [VERIFY]."
@@ -395,9 +430,6 @@
 The following items appear on only one page and represent page-specific operational details or local advisories:
 
 ### Page: `10-days-umrah-package`
-- **F-EXPENSE-POCKET-MONEY**: Incidentals: Recommended On-Ground Spending Cash (~SAR 2,000–3,000 for 10–15 Days)
-  - **Authority:** `Owner's own supplier quote / contract (no public authority)`
-  - **Claim:** "Total Estimated Outlay: Base package in Pakistani Rupees (Rs. ___) plus approximately SAR 2,000 to SAR 3,000 [VERIFY] in local living expenses converted at prevailing bank rates."
 - **F-MOSQUE-JUMMAH-TIMING**: Friday Congregational Arrival Advisory (Arrive by 9:30 AM – 10:00 AM Before Shaded Courtyards Fill)
   - **Authority:** `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)`
   - **Claim:** "With careful flight coordination, a 10-day trip can be scheduled to include a Friday congregational prayer (Jummah) in either Masjid al-Haram or Masjid an-Nabawi. Attending Jummah in the Holy Mosques is an unforgettable spiritual experience. Because courtyards fill to capacity hours before the Friday sermon, pilgrims should plan to arrive at the mosque by 9:30 AM or 10:00 AM [VERIFY] to secure prayer space inside the shade."
@@ -411,11 +443,6 @@ The following items appear on only one page and represent page-specific operatio
 - **F-TRANS-LOCAL-TAXI-BUDGET**: Incidentals: Occasional Local Taxi Spending Budget (~SAR 150–300 for Itinerary)
   - **Authority:** `Owner's own supplier quote / contract (no public authority)`
   - **Claim:** "Local Neighborhood Transport: Budgeting a cumulative total of SAR 150 to SAR 300 [VERIFY] across the 21 days for occasional local taxi rides (at typical fares of SAR 20 to SAR 40 per short trip) for clinic visits or visiting grocery markets."
-
-### Page: `4-star-umrah-packages`
-- **F-MEAL-BUDGET-STANDARD**: Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day)
-  - **Authority:** `Owner's own supplier quote / contract (no public authority)`
-  - **Claim:** "Daily Incidentals: Plan approximately SAR 70 – SAR 120 per person per day [VERIFY] for lunch, dinner, and personal shopping."
 
 ### Page: `air-ticketing`
 - **F-AIRLINE-OPERATORS-PAK**: Operating Direct & Transit Carriers on Pakistan-Saudi Arabia Flight Corridors
@@ -476,6 +503,11 @@ The following items appear on only one page and represent page-specific operatio
 - **F-VISA-NATIONWIDE-TRAVEL**: Unrestricted Domestic Travel Rights Under Umrah Visas (Access to All Saudi Cities)
   - **Authority:** `Saudi Ministry of Interior / Ministry of Hajj & Umrah`
   - **Claim:** "Yes. Under modern Saudi immigration directives, an electronic Umrah visa permits domestic travel across all provinces throughout the authorized stay period [VERIFY]."
+
+### Page: `umrah-cost-from-pakistan`
+- **F-TRANS-ZIYARAT-TAXI**: Private Ziyarat Holy Site Excursion Taxi (~SAR 150–250 per Vehicle)
+  - **Authority:** `Owner's own supplier quote / contract (no public authority)`
+  - **Claim:** "Ziyarat Guide Gratuities: Private taxi drivers taking you to historical sites generally charge approximately SAR 150 – SAR 250 per vehicle tour [VERIFY]."
 
 ### Page: `umrah-for-women`
 - **F-RAWDAH-WOMEN-TIMINGS**: Rawdah ash-Sharifah Designated Female Visitation Hours (Morning & Evening Intervals)

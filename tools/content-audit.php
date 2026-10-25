@@ -753,7 +753,7 @@ $allBodyFiles = array_merge(
     glob($root . '/public_html/storage/content/bodies/guides/*.html')
 );
 
-$rangePattern = '/\b(?:between\s+)?(?:SAR|SR)\s*[0-9,]+(?:\s*(?:–|-|to|and)\s*(?:SAR\s*|SR\s*)?[0-9,]+)?\b/i';
+$rangePattern = '/\b(?:between\s+)?(?:SAR|SR|PKR|USD|\$|Rs\.?)\s*[0-9,]+(?:\s*(?:–|-|to|and)\s*(?:SAR\s*|SR\s*|PKR\s*|USD\s*|\$\s*|Rs\.?\s*)?[0-9,]+)?\b/i';
 $sarAuditRows = [];
 
 foreach ($allBodyFiles as $bf) {
@@ -768,6 +768,9 @@ foreach ($allBodyFiles as $bf) {
 
         if (preg_match_all($rangePattern, $cleanBlock, $matches)) {
             foreach ($matches[0] as $raw) {
+                if (stripos($raw, 'Rs. ___') !== false || stripos($raw, 'Rs.___') !== false) {
+                    continue;
+                }
                 $amt = trim(preg_replace('/\s+/', ' ', $raw));
                 $normAmt = preg_replace('/^between\s+/i', '', $amt);
                 $cleanLower = strtolower($cleanBlock);
@@ -838,8 +841,6 @@ foreach ($allBodyFiles as $bf) {
                 }
 
                 if ($matchedSource) {
-                    // Check tagging or illustrative requirement:
-                    // If matched from allowlist, check if illustrative
                     $isIllustrative = false;
                     if ($allowlist) {
                         foreach ($allowlist as $alEntry) {
@@ -852,18 +853,21 @@ foreach ($allBodyFiles as $bf) {
                         }
                     }
 
-                    // Check illustrative wording in cleanBlock
-                    $hasIllustrativeWording = (bool)preg_match('/\b(illustrative|suppose|for example|calculation example)\b/i', $cleanBlock);
-
-                    $tagValid = false;
-                    if ($hasVerify === 'yes') {
-                        $tagValid = true;
-                    } elseif ($isIllustrative && $hasIllustrativeWording) {
-                        $tagValid = true;
+                    // Check exact illustrative wording matched in the block
+                    $wordingMatched = 'none';
+                    if (preg_match('/\b(illustrative|suppose|for example)\b/i', $cleanBlock, $wMatch)) {
+                        $wordingMatched = strtolower($wMatch[1]);
                     }
 
-                    if (!$tagValid) {
-                        $errors[] = "Estimate Tagging Violation [{$relFile}]: Amount '{$amt}' is untagged and missing verified illustrative wording ('illustrative', 'for example', 'suppose').";
+                    $verdict = 'FAIL';
+                    if ($hasVerify === 'yes') {
+                        $verdict = 'PASS';
+                    } elseif ($isIllustrative && $wordingMatched !== 'none') {
+                        $verdict = 'PASS';
+                    }
+
+                    if ($verdict === 'FAIL') {
+                        $errors[] = "Estimate Tagging Violation [{$relFile}]: Amount '{$amt}' failed audit (tagged='{$hasVerify}', illustrative=" . ($isIllustrative ? 'true' : 'false') . ", wording='{$wordingMatched}'). Verdict: FAIL.";
                     }
 
                     $sarAuditRows[] = [
@@ -871,7 +875,9 @@ foreach ($allBodyFiles as $bf) {
                         'amount' => $amt,
                         'matched' => $matchedSource,
                         'tagged' => $hasVerify,
-                        'status' => $tagValid ? 'MATCHED' : 'UNTAGGED_VIOLATION'
+                        'illustrative' => $isIllustrative ? 'yes' : 'no',
+                        'wording' => $wordingMatched,
+                        'verdict' => $verdict
                     ];
                 } else {
                     $sarAuditRows[] = [
@@ -879,7 +885,9 @@ foreach ($allBodyFiles as $bf) {
                         'amount' => $amt,
                         'matched' => 'UNMATCHED',
                         'tagged' => $hasVerify,
-                        'status' => 'UNMATCHED'
+                        'illustrative' => 'no',
+                        'wording' => 'none',
+                        'verdict' => 'FAIL'
                     ];
                     $errors[] = "Estimate Inconsistency [{$relFile}]: Amount '{$amt}' is UNMATCHED in canonical registry §2 and estimates-allowlist.json";
                 }
@@ -888,11 +896,11 @@ foreach ($allBodyFiles as $bf) {
     }
 }
 
-echo "\n=== SAR / SR AUDIT TABLE ===\n";
-printf("%-35s | %-24s | %-8s | %s\n", "Page", "Amount", "Tagged", "Matched Row / Allowlist");
-echo str_repeat("-", 120) . "\n";
+echo "\n=== SAR / CURRENCY AUDIT TABLE ===\n";
+printf("%-35s | %-22s | %-6s | %-12s | %-15s | %-7s | %s\n", "Page", "Amount", "Tagged", "Illustrative", "Wording Matched", "Verdict", "Matched Row / Allowlist");
+echo str_repeat("-", 140) . "\n";
 foreach ($sarAuditRows as $row) {
-    printf("%-35s | %-24s | %-8s | %s\n", $row['page'], $row['amount'], $row['tagged'], $row['matched']);
+    printf("%-35s | %-22s | %-6s | %-12s | %-15s | %-7s | %s\n", $row['page'], $row['amount'], $row['tagged'], $row['illustrative'], $row['wording'], $row['verdict'], $row['matched']);
 }
 echo "\n";
 
@@ -916,11 +924,11 @@ foreach ($guideAudits as $slug => $g) {
     $md .= "| `{$slug}` | {$g['type']} | {$g['keyword']} | {$g['words']} | {$g['target']} | {$g['status']} | {$g['has_service_link']} | {$g['has_sources']} | {$g['verify_count']} | {$g['scholar_count']} |\n";
 }
 
-$md .= "\n## SAR / SR Estimate Consistency Audit\n\n";
-$md .= "| Page | Amount | Tagged [VERIFY] | Matched Canonical Row / Allowlist |\n";
-$md .= "|---|---|---|---|\n";
+$md .= "\n## SAR / Currency Estimate Consistency Audit\n\n";
+$md .= "| Page | Amount | Tagged [VERIFY] | Illustrative | Wording Matched | Verdict | Matched Canonical Row / Allowlist |\n";
+$md .= "|---|---|---|---|---|---|---|\n";
 foreach ($sarAuditRows as $row) {
-    $md .= "| `{$row['page']}` | `{$row['amount']}` | `{$row['tagged']}` | {$row['matched']} |\n";
+    $md .= "| `{$row['page']}` | `{$row['amount']}` | `{$row['tagged']}` | `{$row['illustrative']}` | `{$row['wording']}` | **{$row['verdict']}** | {$row['matched']} |\n";
 }
 
 if (!empty($errors)) {

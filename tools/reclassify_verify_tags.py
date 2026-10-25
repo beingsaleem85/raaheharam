@@ -58,6 +58,12 @@ FACT_CATEGORIES = {
         'subject_nouns': ['pocket money', 'spending cash', 'incidentals', 'incidental spending', 'living expenses', 'cash reserves', 'outlay', 'incidental expenses'],
         'kws': ['sar 2,000 to sar 3,000', 'sar 2,000 – sar 3,000', 'pocket money', 'contingency reserve', 'spending money', 'outlay']
     },
+        'F-EXPENSE-SIM-CARD': {
+        'name': 'Incidentals: Saudi Tourist Mobile SIM Card & Data Package (~SAR 60–100 for 10GB–25GB)',
+        'portal': "Saudi Communications, Space & Technology Commission (CST) / Telecom Operators (STC, Mobily, Zain)",
+        'subject_nouns': ['sim card', 'sim cards', 'sim', 'mobile data', 'stc', 'mobily', 'zain', 'data package', 'local sim', 'telecom'],
+        'kws': ['sar 60 – sar 100', 'sar 60 to sar 100', 'sim card', 'mobile data', 'stc', 'mobily', 'zain']
+    },
     'F-FLIGHT-DURATION-PAK-KSA': {
         'name': 'Air Flight Durations (Direct ~4.5–5.5 Hours, Connecting ~8–14 Hours)',
         'portal': 'Operating Airlines (PIA, Saudia, Airblue, Serene)',
@@ -109,7 +115,7 @@ FACT_CATEGORIES = {
     'F-MEAL-BUDGET-STANDARD': {
         'name': 'Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day)',
         'portal': "Owner's own supplier quote / contract (no public authority)",
-        'subject_nouns': ['meal', 'meals', 'dining', 'food', 'restaurant', 'restaurants', 'sit-down', 'standard meals', 'lunch', 'dinner', 'daily incidentals'],
+        'subject_nouns': ['meal', 'meals', 'dining', 'food', 'restaurant', 'restaurants', 'sit-down', 'standard meals', 'lunch', 'dinner', 'breakfast', 'buffet', 'buffets', 'daily incidentals'],
         'kws': ['sar 70 – sar 120', 'sar 70 to sar 120', 'sit-down restaurants', 'family dining establishments']
     },
     'F-MEAL-BUDGET-PREMIUM': {
