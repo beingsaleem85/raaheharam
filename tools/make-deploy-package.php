@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * Marvelous Travel Services — Safe Production Deployment Package Builder
  * 
@@ -101,22 +102,65 @@ $emptyJson = json_encode([], JSON_PRETTY_PRINT) . "\n";
 $emptyCounters = json_encode(['lucky_draw' => 0, 'contact' => 0], JSON_PRETTY_PRINT) . "\n";
 
 $prebuiltAdminFile = $root . '/dist/prebuilt-admin-users.json';
-$opts = getopt('', ['with-admin', 'fresh-admin']);
-$adminJsonToEmbed = $emptyJson;
+$opts = getopt('', ['with-admin', 'confirm']);
+$adminJsonToEmbed = "[]\n";
 $isPrebuiltAdminActive = false;
+$embeddedUsername = null;
 
-if (isset($opts['with-admin']) || (file_exists($prebuiltAdminFile) && !isset($opts['fresh-admin']))) {
-    if (file_exists($prebuiltAdminFile)) {
-        $parsedAdmin = json_decode(file_get_contents($prebuiltAdminFile), true);
-        if (is_array($parsedAdmin) && !empty($parsedAdmin) && !empty($parsedAdmin[0]['password_hash'])) {
-            $hash = $parsedAdmin[0]['password_hash'];
-            if (str_starts_with($hash, '$2') || str_starts_with($hash, '$argon')) {
-                $adminJsonToEmbed = file_get_contents($prebuiltAdminFile);
-                $isPrebuiltAdminActive = true;
-                echo "Notice: Embedding prebuilt admin hash from dist/prebuilt-admin-users.json\n";
+if (isset($opts['with-admin'])) {
+    if (!isset($opts['confirm'])) {
+        echo "ERROR: --with-admin requires explicit --confirm flag to embed credentials into production archive.\n";
+        exit(1);
+    }
+    if (!file_exists($prebuiltAdminFile)) {
+        echo "ERROR: dist/prebuilt-admin-users.json does not exist. Run tools/make-admin-file.php first.\n";
+        exit(1);
+    }
+    $prebuiltContent = file_get_contents($prebuiltAdminFile);
+    $parsedAdmin = json_decode($prebuiltContent, true);
+    if (!is_array($parsedAdmin) || empty($parsedAdmin) || empty($parsedAdmin[0]['password_hash']) || empty($parsedAdmin[0]['username'])) {
+        echo "ERROR: dist/prebuilt-admin-users.json contains invalid or malformed admin record.\n";
+        exit(1);
+    }
+
+    $candidateUser = trim($parsedAdmin[0]['username']);
+    $candidateHash = trim($parsedAdmin[0]['password_hash']);
+
+    // (c) Refuse if username is admin, test, administrator, root, or user
+    $bannedUsernames = ['admin', 'test', 'administrator', 'root', 'user'];
+    if (in_array(strtolower($candidateUser), $bannedUsernames, true)) {
+        echo "ERROR: Username '{$candidateUser}' is prohibited for production packaging. Choose a distinct administrative username.\n";
+        exit(1);
+    }
+
+    // Refuse if hash equals any hash in local storage/data/admin_users.json
+    $localAdminFile = $root . '/public_html/storage/data/admin_users.json';
+    if (file_exists($localAdminFile)) {
+        $localAdmins = json_decode(file_get_contents($localAdminFile), true) ?: [];
+        foreach ($localAdmins as $localUser) {
+            if (!empty($localUser['password_hash']) && $localUser['password_hash'] === $candidateHash) {
+                echo "ERROR: Candidate password hash matches an active local development account! Local dev credentials must not be packaged.\n";
+                exit(1);
             }
         }
     }
+
+    // Check valid hash format
+    if (!str_starts_with($candidateHash, '$2') && !str_starts_with($candidateHash, '$argon')) {
+        echo "ERROR: Candidate password hash is not a valid bcrypt or argon2 hash.\n";
+        exit(1);
+    }
+
+    $adminJsonToEmbed = $prebuiltContent;
+    $isPrebuiltAdminActive = true;
+    $embeddedUsername = $candidateUser;
+    // (b) Print username only (never print hashes)
+    echo "Notice: Validated and embedding prebuilt admin record for username: {$candidateUser} (hash concealed)\n";
+} else {
+    // Default build MUST write [] and assert it
+    $adminJsonToEmbed = "[]\n";
+    assert(trim($adminJsonToEmbed) === '[]', "Default packaging must produce strictly empty admin_users.json array.");
+    echo "Packaging mode: Clean release (admin_users.json = [])\n";
 }
 
 $addFromStringToZip('public_html/storage/data/admin_users.json', $adminJsonToEmbed);
@@ -165,13 +209,23 @@ for ($i = 0; $i < $verifyZip->numFiles; $i++) {
         $content = trim($verifyZip->getFromIndex($i));
         if ($isPrebuiltAdminActive) {
             $parsed = json_decode($content, true);
-            if (!is_array($parsed) || empty($parsed[0]['password_hash']) || !str_starts_with($parsed[0]['password_hash'], '$2')) {
+            if (!is_array($parsed) || empty($parsed[0]['password_hash']) || (!str_starts_with($parsed[0]['password_hash'], '$2') && !str_starts_with($parsed[0]['password_hash'], '$argon'))) {
                 $securityViolations[] = "ADMIN AUTH ERROR: prebuilt admin_users.json contains invalid hash structure!";
             }
         } else {
             if ($content !== '[]') {
                 $securityViolations[] = "DATA LEAK: admin_users.json is NOT empty! Content: " . substr($content, 0, 50);
             }
+        }
+    }
+
+    // Scan every file for leaked password hashes ($2y$ or $argon2)
+    $entryContent = $verifyZip->getFromIndex($i);
+    if (preg_match('/(\$2y\$|\$argon2)/', $entryContent)) {
+        if ($entryName !== 'public_html/storage/data/admin_users.json') {
+            $securityViolations[] = "UNEXPECTED HASH: Found password hash in unauthorized entry '{$entryName}'";
+        } elseif (!$isPrebuiltAdminActive) {
+            $securityViolations[] = "UNEXPECTED HASH: Found password hash in admin_users.json during default clean build!";
         }
     }
 }
@@ -204,5 +258,9 @@ echo "  - Zero .git/, docs/, backups/, tests/, or *.py files\n";
 echo "  - Clean config/config.example.php and tools/create-admin.php included\n\n";
 
 echo "Package is ready for production upload.\n";
+if ($isPrebuiltAdminActive && file_exists($prebuiltAdminFile)) {
+    @unlink($prebuiltAdminFile);
+    echo "✓ Cleaned up temporary source file dist/prebuilt-admin-users.json\n";
+}
 $verifyZip->close();
 exit(0);

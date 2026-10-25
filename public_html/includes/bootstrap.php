@@ -17,7 +17,8 @@ if (is_dir(APP_ROOT . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'c
 define('INCLUDES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'includes');
 define('TEMPLATES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'templates');
 
-// Error reporting settings
+// Timezone and error reporting settings
+date_default_timezone_set('Asia/Karachi');
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');

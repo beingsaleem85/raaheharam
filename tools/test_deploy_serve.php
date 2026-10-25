@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * Marvelous Travel Services — Deployment Unzip & Serve Verification Test
  * 
@@ -28,6 +29,50 @@ if ($zip->open($zipFile) !== true) {
     echo "ERROR: Could not open zip archive.\n";
     exit(1);
 }
+
+// Security Audit on the ZIP before running
+echo "Auditing zip contents for credentials and hash leaks...\n";
+$adminContent = $zip->getFromName('public_html/storage/data/admin_users.json');
+if ($adminContent === false) {
+    echo "ERROR: public_html/storage/data/admin_users.json missing from zip!\n";
+    exit(1);
+}
+
+$trimmedAdmin = trim($adminContent);
+$isDefaultEmpty = ($trimmedAdmin === '[]');
+
+// Check every file in zip for leaked password hashes
+$hashHits = [];
+for ($i = 0; $i < $zip->numFiles; $i++) {
+    $stat = $zip->statIndex($i);
+    $entryName = $stat['name'];
+    $content = $zip->getFromIndex($i);
+    if (preg_match('/(\$2y\$|\$argon2)/', $content)) {
+        if ($entryName !== 'public_html/storage/data/admin_users.json') {
+            $hashHits[] = "Unauthorized entry contains password hash: {$entryName}";
+        } elseif ($isDefaultEmpty) {
+            $hashHits[] = "Default build admin_users.json contains unauthorized password hash!";
+        }
+    }
+}
+
+if (!empty($hashHits)) {
+    echo "❌ SECURITY AUDIT FAILED on zip archive:\n";
+    foreach ($hashHits as $hit) {
+        echo "  - {$hit}\n";
+    }
+    exit(1);
+}
+
+if (!$isDefaultEmpty) {
+    $parsedAdmins = json_decode($trimmedAdmin, true);
+    $usernameList = array_map(fn($u) => $u['username'] ?? 'unknown', $parsedAdmins ?: []);
+    echo "Notice: Zip contains prebuilt admin account(s): " . implode(', ', $usernameList) . " (hash concealed)\n";
+} else {
+    echo "✓ Verified: Default package contains strictly empty admin_users.json ([]).\n";
+}
+echo "✓ Verified: Zero unauthorized password hashes detected across {$zip->numFiles} archive entries.\n";
+
 $zip->extractTo($tempDir);
 $zip->close();
 

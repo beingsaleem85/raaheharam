@@ -13,6 +13,8 @@
  * Plaintext passwords are never stored or logged anywhere.
  */
 
+require_once __DIR__ . '/tool-bootstrap.php';
+
 $root = dirname(__DIR__);
 $distDir = $root . '/dist';
 if (!is_dir($distDir)) {
@@ -35,9 +37,9 @@ echo "This tool generates a cryptographically hashed admin record locally\n";
 echo "for deployment to cPanel / shared hosts without SSH server access.\n\n";
 
 if ($username === null) {
-    echo "Enter Administrator Username [default: admin]: ";
+    echo "Enter Administrator Username (e.g. mts_director): ";
     $line = trim(fgets(STDIN));
-    $username = !empty($line) ? $line : 'admin';
+    $username = !empty($line) ? $line : '';
 }
 
 if ($fullName === null) {
@@ -47,7 +49,7 @@ if ($fullName === null) {
 }
 
 if ($password === null) {
-    echo "Enter Strong Production Password (min 10 chars): ";
+    echo "Enter Strong Production Password (min 14 chars): ";
     $password = trim(fgets(STDIN));
     
     echo "Confirm Production Password: ";
@@ -65,8 +67,14 @@ if (strlen($username) < 3) {
     exit(1);
 }
 
-if (strlen($password) < 10) {
-    echo "ERROR: Production password must be at least 10 characters long.\n";
+$bannedUsernames = ['admin', 'test', 'administrator', 'root', 'user'];
+if (in_array(strtolower($username), $bannedUsernames, true)) {
+    echo "ERROR: Username '{$username}' is prohibited for security. Choose a distinct username (e.g. mts_ops, director_ali).\n";
+    exit(1);
+}
+
+if (strlen($password) < 14) {
+    echo "ERROR: Production password must be at least 14 characters long.\n";
     exit(1);
 }
 
