@@ -90,19 +90,13 @@ if ($untaggedVerify > 0) {
 }
 
 if ($totalVerify > 0) {
-    $factCount = count($distinctFacts);
-    $pageCount = count($verifyFiles);
-    $sentenceCount = $totalVerify;
-
     $countsFile = $root . '/docs/verify-audit-counts.json';
-    if (file_exists($countsFile)) {
-        $countsData = json_decode(file_get_contents($countsFile), true);
-        $sharedCount = $countsData['shared_facts_count'] ?? 28;
-        $singleCount = $countsData['single_page_count'] ?? 30;
-        $blockers[] = "Found {$sharedCount} shared facts (+ {$singleCount} page-specific) / {$totalVerify} tags / {$sentenceCount} sentences to confirm (across {$pageCount} pages). See docs/owner-verify-list.md.";
-    } else {
-        $blockers[] = "Found {$factCount} distinct facts / {$totalVerify} tags / {$sentenceCount} sentences to confirm (across {$pageCount} pages). See docs/owner-verify-list.md.";
-    }
+    $countsData = file_exists($countsFile) ? json_decode(file_get_contents($countsFile), true) : [];
+    $totalTags = $countsData['total_tags'] ?? $totalVerify;
+    $distinctSentences = $countsData['distinct_sentences'] ?? $totalVerify;
+    $distinctFactsCount = $countsData['distinct_facts'] ?? count($distinctFacts);
+    $pageCount = count($verifyFiles);
+    $blockers[] = "Found {$totalTags} tags / {$distinctSentences} distinct sentences / {$distinctFactsCount} facts across {$pageCount} pages to confirm. See docs/owner-verify-list.md.";
 }
 
 // 2. Check for Rs. ___ pricing placeholders in content
