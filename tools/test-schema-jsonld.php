@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * Test JSON-LD Schema Validity and Compliance across all page types
  */

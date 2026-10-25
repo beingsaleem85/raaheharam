@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 $root = dirname(__DIR__);
 $allowlistFile = $root . '/tools/estimates-allowlist.json';
 $allowlist = json_decode(file_get_contents($allowlistFile), true);

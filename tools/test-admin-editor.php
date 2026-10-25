@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * Marvelous Travel Services — Admin Editor Automated Test Suite
  * Uses ephemeral random credentials and guarantees test user deletion.

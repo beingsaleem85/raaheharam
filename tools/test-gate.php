@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * Marvelous Travel Services — Pre-Launch Gate Test Harness
  * 

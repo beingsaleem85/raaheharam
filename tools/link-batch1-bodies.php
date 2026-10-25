@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 $contentFile = __DIR__ . '/../public_html/storage/content/site-content.json';
 $data = json_decode(file_get_contents($contentFile), true);
 

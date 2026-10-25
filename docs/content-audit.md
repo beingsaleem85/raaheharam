@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-25 15:04:30 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-25 20:13:35 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -10,15 +10,15 @@
 | Slug | Type | Primary Keyword | Words | Target Range | Status | Pillar Link | Guide Cross-Link | [VERIFY] |
 |---|---|---|---|---|---|---|---|---|
 | `umrah-packages` | pillar | umrah packages from Pakistan {{seo_year}} | 2201 | 2000–3500 | PASS | Yes | Yes | 5 |
-| `economy-umrah-packages` | cluster | economy umrah packages from Pakistan | 1060 | 800–1800 | PASS | Yes | Yes | 10 |
-| `3-star-umrah-packages` | cluster | 3 star umrah packages Pakistan | 886 | 800–1800 | PASS | Yes | Yes | 7 |
+| `economy-umrah-packages` | cluster | economy umrah packages from Pakistan | 1077 | 800–1800 | PASS | Yes | Yes | 10 |
+| `3-star-umrah-packages` | cluster | 3 star umrah packages Pakistan | 887 | 800–1800 | PASS | Yes | Yes | 8 |
 | `4-star-umrah-packages` | cluster | 4 star umrah packages Pakistan | 813 | 800–1800 | PASS | Yes | Yes | 8 |
 | `5-star-vip-umrah-packages` | cluster | 5 star umrah packages from Pakistan | 851 | 800–1800 | PASS | Yes | Yes | 5 |
-| `7-days-umrah-package` | cluster | 7 days umrah package from Pakistan | 928 | 800–1800 | PASS | Yes | Yes | 6 |
+| `7-days-umrah-package` | cluster | 7 days umrah package from Pakistan | 942 | 800–1800 | PASS | Yes | Yes | 6 |
 | `10-days-umrah-package` | cluster | 10 days umrah package from Pakistan | 867 | 800–1800 | PASS | Yes | Yes | 10 |
 | `15-days-umrah-package` | cluster | 15 days umrah package from Pakistan | 862 | 800–1800 | PASS | Yes | Yes | 8 |
 | `21-days-umrah-package` | cluster | 21 days umrah package from Pakistan | 857 | 800–1800 | PASS | Yes | Yes | 8 |
-| `ramadan-umrah-packages` | cluster | Ramadan umrah packages from Pakistan | 842 | 800–1800 | PASS | Yes | Yes | 7 |
+| `ramadan-umrah-packages` | cluster | Ramadan umrah packages from Pakistan | 851 | 800–1800 | PASS | Yes | Yes | 7 |
 | `family-umrah-packages` | cluster | family umrah packages from Pakistan | 813 | 800–1800 | PASS | Yes | Yes | 4 |
 | `visa-assistance` | standard | umrah visa assistance Pakistan | 807 | 700–1500 | PASS | Yes | Yes | 12 |
 | `air-ticketing` | standard | air tickets Pakistan to Jeddah | 839 | 700–1500 | PASS | Yes | Yes | 9 |

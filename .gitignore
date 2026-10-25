@@ -22,6 +22,7 @@ docs/screenshots/
 # System & OS Files
 *.log
 *.py
+!tools/*.py
 tools/oneoff/
 .env
 .DS_Store

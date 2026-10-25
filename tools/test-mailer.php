@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 require_once __DIR__ . '/../public_html/includes/bootstrap.php';
 
 echo "Testing Mailer Service...\n";

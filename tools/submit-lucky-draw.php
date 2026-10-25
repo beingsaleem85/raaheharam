@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * CLI Helper to submit lucky draw entry for testing rate limits
  */

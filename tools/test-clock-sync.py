@@ -3,8 +3,11 @@
 Marvelous Travel Services — Clock & Timezone Synchronization Test Tool
 Ensures:
 1. PHP CLI configured with tool-bootstrap.php returns timezone 'Asia/Karachi' (+05:00).
-2. Generated documentation timestamps (docs/content-audit.md, docs/repetition-report.md)
-   are synchronized with the system clock within a 2-minute margin.
+2. Latest backup zip in backups/ (if any) and latest deploy zip in dist/ (if any)
+   have filename timestamps that reflect Asia/Karachi time and match their filesystem mtime
+   within 2 minutes.
+3. Generated documentation timestamps (docs/content-audit.md, docs/repetition-report.md)
+   are synchronized with the system clock / file modification within a 2-minute margin.
 """
 
 import os
@@ -12,6 +15,7 @@ import sys
 import subprocess
 import re
 from datetime import datetime
+import glob
 
 def check_clock_sync():
     sys.stdout.reconfigure(encoding='utf-8')
@@ -32,6 +36,7 @@ def check_clock_sync():
             violations.append(f"PHP tool-bootstrap timezone error: got tz='{tz}', offset='{offset}'; expected Asia/Karachi and +05:00")
     except Exception as e:
         violations.append(f"Failed to execute PHP timezone check: {e}")
+        tz, offset = "Unknown", "Unknown"
 
     now = datetime.now()
 
@@ -42,8 +47,10 @@ def check_clock_sync():
         m = re.search(r'\*\*Execution Timestamp:\*\*\s*([0-9]{4}-[0-9]{2}-[0-9]{2}\s+[0-9]{2}:[0-9]{2}:[0-9]{2})', content)
         if m:
             doc_time = datetime.strptime(m.group(1), '%Y-%m-%d %H:%M:%S')
-            diff_secs = abs((now - doc_time).total_seconds())
-            # If doc is generated as part of test, it should be within 120s; if checking stored, verify valid format
+            file_mtime = datetime.fromtimestamp(os.path.getmtime(audit_file))
+            diff_secs = abs((doc_time - file_mtime).total_seconds())
+            if diff_secs > 120:
+                violations.append(f"docs/content-audit.md timestamp ({doc_time}) drifts from file mtime ({file_mtime}) by {diff_secs:.1f}s (>120s)")
             if 'PKT / UTC+05:00' not in content:
                 violations.append("docs/content-audit.md missing '(PKT / UTC+05:00)' timezone indicator")
         else:
@@ -58,12 +65,40 @@ def check_clock_sync():
         m = re.search(r'\*\*Execution Timestamp:\*\*\s*([0-9]{4}-[0-9]{2}-[0-9]{2}\s+[0-9]{2}:[0-9]{2}:[0-9]{2})', content)
         if m:
             doc_time = datetime.strptime(m.group(1), '%Y-%m-%d %H:%M:%S')
+            file_mtime = datetime.fromtimestamp(os.path.getmtime(rep_file))
+            diff_secs = abs((doc_time - file_mtime).total_seconds())
+            if diff_secs > 120:
+                violations.append(f"docs/repetition-report.md timestamp ({doc_time}) drifts from file mtime ({file_mtime}) by {diff_secs:.1f}s (>120s)")
             if 'PKT / UTC+05:00' not in content:
                 violations.append("docs/repetition-report.md missing '(PKT / UTC+05:00)' timezone indicator")
         else:
             violations.append("docs/repetition-report.md missing '**Execution Timestamp:**' header")
     else:
         violations.append("Missing docs/repetition-report.md")
+
+    # 4. Check latest backup zip filename timestamp vs its mtime
+    backup_zips = sorted(glob.glob(os.path.join(root, 'backups', 'pre_reset_storage_backup_*.zip')), key=os.path.getmtime, reverse=True)
+    if backup_zips:
+        latest_backup = backup_zips[0]
+        bm = re.search(r'pre_reset_storage_backup_([0-9]{8}_[0-9]{6})\.zip', os.path.basename(latest_backup))
+        if bm:
+            b_time = datetime.strptime(bm.group(1), '%Y%m%d_%H%M%S')
+            f_mtime = datetime.fromtimestamp(os.path.getmtime(latest_backup))
+            b_diff = abs((b_time - f_mtime).total_seconds())
+            if b_diff > 120:
+                violations.append(f"Latest backup zip name ({os.path.basename(latest_backup)}) timestamp {b_time} drifts from file mtime ({f_mtime}) by {b_diff:.1f}s (>120s)")
+
+    # 5. Check latest deploy zip filename timestamp vs its mtime
+    deploy_zips = sorted(glob.glob(os.path.join(root, 'dist', 'mts-deploy-*.zip')), key=os.path.getmtime, reverse=True)
+    if deploy_zips:
+        latest_deploy = deploy_zips[0]
+        dm = re.search(r'mts-deploy-([0-9]{8}_[0-9]{6})\.zip', os.path.basename(latest_deploy))
+        if dm:
+            d_time = datetime.strptime(dm.group(1), '%Y%m%d_%H%M%S')
+            f_mtime = datetime.fromtimestamp(os.path.getmtime(latest_deploy))
+            d_diff = abs((d_time - f_mtime).total_seconds())
+            if d_diff > 120:
+                violations.append(f"Latest deploy zip name ({os.path.basename(latest_deploy)}) timestamp {d_time} drifts from file mtime ({f_mtime}) by {d_diff:.1f}s (>120s)")
 
     print("======================================================================")
     print("  MARVELOUS TRAVEL SERVICES — CLOCK & TIMEZONE AUDIT")
@@ -79,7 +114,7 @@ def check_clock_sync():
             print(f"  • {v}")
         sys.exit(1)
     else:
-        print("✓ PASS: 0 violations. PHP CLI, system clock, and doc timestamps strictly synchronized to Asia/Karachi (UTC+05:00).")
+        print("✓ PASS: 0 violations. PHP CLI, system clock, zip names, backup names, and doc timestamps strictly synchronized to Asia/Karachi (UTC+05:00).")
 
 if __name__ == '__main__':
     check_clock_sync()

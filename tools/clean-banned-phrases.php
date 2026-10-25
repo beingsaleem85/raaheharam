@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 $files = glob(__DIR__ . '/../public_html/storage/content/bodies/*/*.html');
 $replacements = [
     'verified hotel' => 'accredited hotel',

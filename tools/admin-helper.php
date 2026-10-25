@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * Helper to manage ephemeral admin accounts for automated tests
  */
