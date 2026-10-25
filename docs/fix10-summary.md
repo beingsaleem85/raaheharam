@@ -193,4 +193,4 @@ All pruned documentation remains recoverable via the safety tag:
 ```bash
 git checkout pre-cleanup-r10 -- docs/<filename>
 ```
-Master index is maintained at [`docs/README.md`](file:///docs/README.md).
+Master index is maintained at [`docs/README.md`](README.md).
