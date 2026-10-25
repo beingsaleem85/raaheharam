@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-25 14:42:59 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-25 15:04:30 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -31,17 +31,17 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `umrah-visa-from-pakistan` | pillar | umrah visa from Pakistan | 2492 | 2000–3500 | PASS | Yes | Yes | 30 | 0 |
 | `umrah-visa-documents-required` | cluster | umrah visa documents required | 1123 | 800–1800 | PASS | Yes | Yes | 12 | 0 |
-| `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1139 | 800–1800 | PASS | Yes | Yes | 20 | 0 |
+| `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1116 | 800–1800 | PASS | Yes | Yes | 19 | 0 |
 | `umrah-vaccination-requirements` | cluster | umrah vaccination requirements Pakistan | 1161 | 800–1800 | PASS | Yes | Yes | 6 | 0 |
 | `how-to-perform-umrah` | pillar | how to perform umrah step by step | 2478 | 2000–3500 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-ka-tareeqa` | cluster | umrah ka tareeqa | 1354 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `umrah-for-women` | cluster | umrah for women | 1343 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
 | `ihram-rules` | cluster | ihram rules for umrah | 1277 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1186 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
-| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2197 | 2000–3500 | PASS | Yes | Yes | 5 | 0 |
+| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2247 | 2000–3500 | PASS | Yes | Yes | 5 | 0 |
 | `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1307 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
-| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1191 | 800–1800 | PASS | Yes | Yes | 4 | 0 |
-| `umrah-packing-checklist` | cluster | umrah packing checklist | 1488 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
+| `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1212 | 800–1800 | PASS | Yes | Yes | 4 | 0 |
+| `umrah-packing-checklist` | cluster | umrah packing checklist | 1494 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
 | `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2071 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
 
 ## SAR / SR Estimate Consistency Audit
@@ -80,7 +80,7 @@
 | `services/economy-umrah-packages.html` | `between SAR 20 and SAR 40` | `yes` | Short Local Taxi: SAR 20–40/trip (Registry §2) |
 | `services/family-umrah-packages.html` | `SAR 600 to SAR 1,200` | `yes` | Allowlist: Private family van charter intercity transfer quote |
 | `services/visa-assistance.html` | `SR 87` | `yes` | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
-| `guides/umrah-cost-from-pakistan.html` | `SAR 300` | `no` | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
+| `guides/umrah-cost-from-pakistan.html` | `SAR 300` | `yes` | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
 | `guides/umrah-cost-from-pakistan.html` | `SR 235` | `yes` | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
 | `guides/umrah-cost-from-pakistan.html` | `SR 87` | `yes` | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
 | `guides/umrah-cost-from-pakistan.html` | `SAR 400` | `no` | Allowlist: Illustrative calculation example of hotel room nightly base rate |
@@ -98,12 +98,11 @@
 | `guides/umrah-cost-from-pakistan.html` | `SAR 150 – SAR 250` | `no` | Ziyarat Taxi: SAR 150–250/vehicle (Registry §2) |
 | `guides/umrah-cost-from-pakistan.html` | `SAR 100 to SAR 200` | `no` | Allowlist: Illustrative calculation example of emergency outpatient clinic consultation contingency |
 | `guides/umrah-cost-from-pakistan.html` | `SAR 2,000 to SAR 3,000` | `no` | Recommended Pocket Money: SAR 2,000–3,000 (Registry §2) |
-| `guides/umrah-packing-checklist.html` | `SAR 300 to SAR 500` | `no` | Allowlist: Immediate arrival cash reserve for airport transport and SIM upon landing |
+| `guides/umrah-packing-checklist.html` | `SAR 300 to SAR 500` | `no` | Allowlist: Illustrative example arrival cash reserve for airport transport and SIM upon landing |
 | `guides/umrah-packing-checklist.html` | `SAR 60 – SAR 100` | `no` | Tourist SIM Card: SAR 60–100 (Registry §2) |
 | `guides/umrah-visa-fee-pakistan.html` | `SAR 300` | `yes` | Allowlist: Statutory baseline Umrah Visa government fee established by Saudi authorities |
 | `guides/umrah-visa-fee-pakistan.html` | `SR 235` | `yes` | Allowlist: Historical pre-reduction insurance fee benchmark cited before 63% cost reduction |
 | `guides/umrah-visa-fee-pakistan.html` | `SR 87` | `yes` | Allowlist: Reported post-reduction insurance fee benchmark under official CHI decrees |
-| `guides/umrah-visa-fee-pakistan.html` | `SAR 2,000` | `yes` | Allowlist: Historical repeat-Umrah surcharge inquiry cited neutrally |
 | `guides/umrah-visa-from-pakistan.html` | `SR 235 to SR 87` | `yes` | Allowlist: Reported historical insurance fee benchmark reduction span |
 | `guides/what-is-included-in-umrah-package.html` | `SAR 35 – SAR 60` | `no` | Economy Meals: SAR 35–60/day/person (Registry §2) |
 | `guides/what-is-included-in-umrah-package.html` | `SAR 60 – SAR 100` | `no` | Tourist SIM Card: SAR 60–100 (Registry §2) |

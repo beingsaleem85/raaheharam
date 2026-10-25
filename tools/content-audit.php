@@ -838,12 +838,40 @@ foreach ($allBodyFiles as $bf) {
                 }
 
                 if ($matchedSource) {
+                    // Check tagging or illustrative requirement:
+                    // If matched from allowlist, check if illustrative
+                    $isIllustrative = false;
+                    if ($allowlist) {
+                        foreach ($allowlist as $alEntry) {
+                            if ($alEntry['page'] === $relFile && ($alEntry['amount'] === $amt || $alEntry['amount'] === $normAmt)) {
+                                if (!empty($alEntry['illustrative'])) {
+                                    $isIllustrative = true;
+                                }
+                                break;
+                            }
+                        }
+                    }
+
+                    // Check illustrative wording in cleanBlock
+                    $hasIllustrativeWording = (bool)preg_match('/\b(illustrative|suppose|for example|calculation example)\b/i', $cleanBlock);
+
+                    $tagValid = false;
+                    if ($hasVerify === 'yes') {
+                        $tagValid = true;
+                    } elseif ($isIllustrative && $hasIllustrativeWording) {
+                        $tagValid = true;
+                    }
+
+                    if (!$tagValid) {
+                        $errors[] = "Estimate Tagging Violation [{$relFile}]: Amount '{$amt}' is untagged and missing verified illustrative wording ('illustrative', 'for example', 'suppose').";
+                    }
+
                     $sarAuditRows[] = [
                         'page' => $relFile,
                         'amount' => $amt,
                         'matched' => $matchedSource,
                         'tagged' => $hasVerify,
-                        'status' => 'MATCHED'
+                        'status' => $tagValid ? 'MATCHED' : 'UNTAGGED_VIOLATION'
                     ];
                 } else {
                     $sarAuditRows[] = [
