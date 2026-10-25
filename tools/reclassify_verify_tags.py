@@ -131,7 +131,7 @@ FACT_CATEGORIES = {
         'kws': ['stroller', 'baby stroller', 'wheelchair access', 'ground-floor mataf area', 'prams are restricted']
     },
     'F-MOSQUE-TAHAJJUD-TIMING': {
-        'name': 'Ramadan Night Prayer & Qiyam Congregational Timelines',
+        'name': 'Voluntary Night Prayer (Tahajjud) & Late-Night Tawaf Timing Parameters',
         'portal': 'General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)',
         'subject_nouns': ['tahajjud', 'qiyam', 'tarawih', 'night prayer', 'last ten nights', 'congregation', 'voluntary tawaf during late night'],
         'kws': ['tahajjud', 'qiyam al-layl', 'tarawih', 'last ten nights of ramadan', 'night prayer schedules', 'between 1:00 am and 3:30 am']
@@ -206,6 +206,7 @@ FACT_CATEGORIES = {
         'name': 'Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two)',
         'portal': 'Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)',
         'subject_nouns': ['bullet train', 'train ticket', 'train tickets', 'rail upgrade', 'train fare', 'seat', 'intercity train', 'high-speed rail upgrade', 'high-speed rail option'],
+        'forbidden': ['taxi', 'cab', 'uber'],
         'kws': ['bullet train tickets', 'train tickets between makkah and madinah', 'rail upgrade', 'sar 150 to sar 250 per seat', 'sar 300 to sar 500 total for two passengers', 'sar 300 to sar 500 for the pair', 'sar 600 to sar 1,000 total for 4 passengers', 'high-speed rail option']
     },
     'F-TRANS-TRAIN-HARAMAIN': {
@@ -457,8 +458,11 @@ def main():
     single_page_facts = sorted([fid for fid, pages in pages_per_fact.items() if len(pages) == 1 and fid != ''])
 
     # Write verify-audit-counts.json
+    distinct_sentences_count = len(set(clean_sentence_typography(item['sentence']) for items in fact_assignments.values() for item in items))
     counts_data = {
         "total_tags": total_tags,
+        "distinct_sentences": distinct_sentences_count,
+        "distinct_facts": len([fid for fid in pages_per_fact.keys() if fid != '']),
         "shared_facts_count": len(shared_facts),
         "single_page_count": len(single_page_facts),
         "blanks": blank_tags,

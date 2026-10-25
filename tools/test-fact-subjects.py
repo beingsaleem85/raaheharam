@@ -106,6 +106,18 @@ def check_fact_subjects():
                         'reason': "Missing word-bounded subject noun (numbers alone never decide fact)"
                     })
 
+                # Check forbidden words (negative constraint)
+                forbidden_words = FACT_CATEGORIES[fact_id].get('forbidden', [])
+                for fw in forbidden_words:
+                    if re.search(r'\b' + re.escape(fw.lower()) + r'\b', clean_lower):
+                        violations.append({
+                            'file': rel_path,
+                            'fact_id': fact_id,
+                            'sentence': clean_sentence,
+                            'forbidden_word': fw,
+                            'reason': f"Contains forbidden term '{fw}' for fact '{fact_id}'"
+                        })
+
                 # Rail context requirement for F-TRANS-TRAIN-HARAMAIN
                 if fact_id == 'F-TRANS-TRAIN-HARAMAIN':
                     if not re.search(r'\b(railway|train|bullet|rail)\b', clean_lower):
@@ -200,6 +212,33 @@ def check_fact_subjects():
         sys.exit(1)
     else:
         print("✓ PASS: 0 violations. Every verified sentence contains designated word-bounded subject nouns, and counts strictly match canonical JSON.")
+
+    # Built-in Negative Self-Test
+    print("\n>>> Running Negative Self-Test Harness...")
+    test_cases = [
+        ("The visa application costs SAR 300.", "F-TRANS-TRAIN-FARE", False, "Missing train subject noun"),
+        ("Bullet train ticket costs SAR 150.", "F-TRANS-TRAIN-FARE", True, "Valid train sentence"),
+        ("Bullet train taxi ride costs SAR 150.", "F-TRANS-TRAIN-FARE", False, "Forbidden term taxi")
+    ]
+    self_test_passed = True
+    for sent, fid, expected_valid, desc in test_cases:
+        cats = FACT_CATEGORIES.get(fid, {})
+        subj = cats.get('subject_nouns', [])
+        forb = cats.get('forbidden', [])
+        has_sub = any(re.search(r'\b' + re.escape(sn.lower()) + r'\b', sent.lower()) for sn in subj)
+        has_forb = any(re.search(r'\b' + re.escape(fw.lower()) + r'\b', sent.lower()) for fw in forb)
+        valid = has_sub and not has_forb
+        if valid != expected_valid:
+            print(f"  ❌ Self-test failed on '{sent}' for fact {fid} (expected valid={expected_valid}, got {valid}): {desc}")
+            self_test_passed = False
+        else:
+            print(f"  ✓ Self-test passed: {desc}")
+
+    if not self_test_passed:
+        print("❌ Negative self-test harness failed!")
+        sys.exit(1)
+    else:
+        print("✓ Negative self-test harness passed completely!")
 
 if __name__ == '__main__':
     check_fact_subjects()

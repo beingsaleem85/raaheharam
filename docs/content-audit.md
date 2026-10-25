@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-25 09:44:05 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-25 14:42:59 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -9,7 +9,7 @@
 
 | Slug | Type | Primary Keyword | Words | Target Range | Status | Pillar Link | Guide Cross-Link | [VERIFY] |
 |---|---|---|---|---|---|---|---|---|
-| `umrah-packages` | pillar | umrah packages from Pakistan {{seo_year}} | 2198 | 2000–3500 | PASS | Yes | Yes | 5 |
+| `umrah-packages` | pillar | umrah packages from Pakistan {{seo_year}} | 2201 | 2000–3500 | PASS | Yes | Yes | 5 |
 | `economy-umrah-packages` | cluster | economy umrah packages from Pakistan | 1060 | 800–1800 | PASS | Yes | Yes | 10 |
 | `3-star-umrah-packages` | cluster | 3 star umrah packages Pakistan | 886 | 800–1800 | PASS | Yes | Yes | 7 |
 | `4-star-umrah-packages` | cluster | 4 star umrah packages Pakistan | 813 | 800–1800 | PASS | Yes | Yes | 8 |

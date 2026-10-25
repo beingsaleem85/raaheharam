@@ -15,8 +15,8 @@
 
 | Fact ID | Category Name | Total Tags | Unique Pages | Official Verification Portal / Authority |
 | :--- | :--- | :---: | :---: | :--- |
-| **F-AIRLINE-BAGGAGE-ALLOWANCE** | Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin) | 6 | 4 | `Operating Airlines (PIA, Saudia, Airblue, Serene)` |
-| **F-AIRLINE-CABIN-PROHIBITIONS** | Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited) | 3 | 2 | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` |
+| **F-AIRLINE-BAGGAGE-ALLOWANCE** | Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin) | 5 | 4 | `Operating Airlines (PIA, Saudia, Airblue, Serene)` |
+| **F-AIRLINE-CABIN-PROHIBITIONS** | Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited) | 4 | 2 | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` |
 | **F-AIRLINE-INFANT-FARE** | Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat) | 2 | 2 | `IATA Passenger Tariff Standards / Operating Airlines` |
 | **F-EXPENSE-LAUNDRY** | Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget) | 4 | 3 | `Owner's own supplier quote / contract (no public authority)` |
 | **F-HOTEL-DIST-FRONTAGE** | Front-Row Luxury Accommodations (Direct Haram Courtyard Step-Out Access 0m–150m) | 5 | 3 | `Measure per actual hotel on Google Maps; owner's contracted hotel list` |
@@ -26,8 +26,8 @@
 | **F-RAWDAH-PERMIT-NUSUK** | Rawdah ash-Sharifah Visitation Permit Quotas (One Booking per 365 Days via Nusuk) | 9 | 7 | `General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)` |
 | **F-SEASON-HAJJ-PAUSE** | Pre-Hajj Umrah Operational Pause & Border Closure Directives (Shawwal/Dhul Qadah Cutoff) | 4 | 2 | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` |
 | **F-TRANS-POLICE-CORDON** | Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times | 3 | 2 | `Saudi Traffic Police & Makkah Transport Authority` |
-| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | 8 | 5 | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` |
-| **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | 6 | 6 | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` |
+| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | 9 | 6 | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` |
+| **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | 5 | 5 | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | 4 | 3 | `Owner's own supplier quote / contract (no public authority)` |
 | **F-VISA-BIOMETRICS-APP** | Digital Biometric Enrollment via Smartphone App (Saudi Visa Bio) | 14 | 3 | `Saudi Ministry of Foreign Affairs (https://visa.mofa.gov.sa)` |
 | **F-VISA-ELIGIBILITY-ROUTES** | Nusuk Application Channels & Approved Umrah Company Submissions | 5 | 3 | `Saudi Ministry of Hajj & Umrah (https://www.haj.gov.sa)` |
@@ -50,22 +50,22 @@
 
 ### F-AIRLINE-BAGGAGE-ALLOWANCE: Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin)
 - **Authority / Portal:** `Operating Airlines (PIA, Saudia, Airblue, Serene)`
-- **Total Tags in Content:** 6 across 4 pages
+- **Total Tags in Content:** 5 across 4 pages
 - **Appears In Pages:** `air-ticketing`, `umrah-cost-from-pakistan`, `umrah-packing-checklist`, `what-is-included-in-umrah-package`
 - **Distinct Claims / Full Sentences:**
   - **[`umrah-cost-from-pakistan`]** "Standard economy tickets generally include 30kg to 40kg of checked baggage allowance plus 7kg of cabin hand luggage (subject to individual airline ticket rules [VERIFY]). Under Saudi civil aviation (GACA) directives, pilgrims departing on Umrah visas are permitted to purchase one 5-liter factory-sealed bottle of official Zamzam water at King Abdulaziz International Airport (Jeddah) or Prince Mohammad bin Abdulaziz Airport (Madinah), checked as a dedicated separate item (never inside suitcases). Note that whether the 5L bottle is complimentary or deducted from your ticketed weight depends entirely on your airline's specific policy [VERIFY]."
   - **[`umrah-packing-checklist`]** "Understand the Zamzam Policy: GACA permits one official, factory-sealed 5-liter bottle of Zamzam purchased at Jeddah/Madinah airport as a dedicated separate checked item. Never pack liquids inside normal suitcases. Check whether your specific airline includes this complimentary or counts it against your baggage allowance [VERIFY]."
-  - **[`umrah-packing-checklist`]** "No. Aviation security regulations strictly prohibit scissors, nail clippers, and razors (check-in baggage only [VERIFY]) in cabin hand luggage. All sharp cutting tools must be packed securely inside checked suitcases."
   - **[`what-is-included-in-umrah-package`]** "Excess Airline Baggage: Any luggage exceeding your ticketed allowance (typically 30kg or 40kg, depending on carrier [VERIFY]) will incur hefty airline excess baggage fees at the airport counter."
   - **[`air-ticketing`]** "Checked Baggage: Economy class tickets typically allow 30kg to 40kg of checked baggage (often structured as two 23kg pieces on international carriers [VERIFY]). Hand luggage is generally limited to one piece up to 7kg [VERIFY]."
 
 ### F-AIRLINE-CABIN-PROHIBITIONS: Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited)
 - **Authority / Portal:** `Pakistan Civil Aviation Authority (CAA) / Operating Airlines`
-- **Total Tags in Content:** 3 across 2 pages
+- **Total Tags in Content:** 4 across 2 pages
 - **Appears In Pages:** `air-ticketing`, `umrah-packing-checklist`
 - **Distinct Claims / Full Sentences:**
   - **[`umrah-packing-checklist`]** "Nail Clippers and Small Hair Scissors (check-in baggage only [VERIFY]): Required to perform Halq/Taqseer (hair cutting) after completing Sa'i. (Pack in checked luggage only, never in cabin baggage)."
   - **[`umrah-packing-checklist`]** "Are scissors (check-in baggage only) [VERIFY] permitted in hand luggage for cutting hair after Umrah?"
+  - **[`umrah-packing-checklist`]** "No. Aviation security regulations strictly prohibit scissors, nail clippers, and razors (check-in baggage only [VERIFY]) in cabin hand luggage. All sharp cutting tools must be packed securely inside checked suitcases."
   - **[`air-ticketing`]** "Cabin Bag Restrictions: Sharp objects such as scissors, razors, or certain metal tools are restricted in cabin luggage [VERIFY]; pack them securely in checked bags."
 
 ### F-AIRLINE-INFANT-FARE: Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat)
@@ -176,24 +176,24 @@
 
 ### F-TRANS-TRAIN-FARE: Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two)
 - **Authority / Portal:** `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)`
-- **Total Tags in Content:** 8 across 5 pages
-- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `4-star-umrah-packages`, `7-days-umrah-package`
+- **Total Tags in Content:** 9 across 6 pages
+- **Appears In Pages:** `10-days-umrah-package`, `15-days-umrah-package`, `21-days-umrah-package`, `3-star-umrah-packages`, `4-star-umrah-packages`, `7-days-umrah-package`
 - **Distinct Claims / Full Sentences:**
   - **[`10-days-umrah-package`]** "Intercity High-Speed Train: Upgrading highway coach transit to the bullet train typically costs SAR 150 to SAR 250 per seat [VERIFY]."
   - **[`10-days-umrah-package`]** "Intercity High-Speed Train: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat [VERIFY] (approx. SAR 600 to SAR 1,000 total for 4 passengers [VERIFY])."
   - **[`15-days-umrah-package`]** "Optional Rail Upgrade: Bullet train tickets between Makkah and Madinah cost approximately SAR 150 to SAR 250 per seat [VERIFY]."
   - **[`15-days-umrah-package`]** "Intercity High-Speed Rail Upgrade: Bullet train tickets between Makkah and Madinah at approximately SAR 150 to SAR 250 per seat (SAR 300 to SAR 500 total for two passengers [VERIFY])."
   - **[`21-days-umrah-package`]** "Train Travel Upgrade: Upgrading the intercity sector to the Haramain bullet train costs roughly SAR 150 to SAR 250 per seat [VERIFY]."
+  - **[`3-star-umrah-packages`]** "Intercity High-Speed Train: Upgrading the intercity journey between Makkah and Madinah to the Haramain High-Speed Railway typically costs between SAR 150 and SAR 250 per seat [VERIFY]."
   - **[`4-star-umrah-packages`]** "Intercity High-Speed Train: Pilgrims frequently choose to upgrade intercity transit to the Haramain bullet train, costing roughly SAR 150 to SAR 250 per seat [VERIFY]."
   - **[`7-days-umrah-package`]** "High-Speed Rail Option: Adding train tickets between Makkah and Madinah typically adds approximately SAR 150 to SAR 250 per seat [VERIFY]."
 
 ### F-TRANS-TRAIN-HARAMAIN: Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h)
 - **Authority / Portal:** `Saudi Railway Company (SAR) (https://sar.hhr.sa)`
-- **Total Tags in Content:** 6 across 6 pages
-- **Appears In Pages:** `3-star-umrah-packages`, `5-star-vip-umrah-packages`, `7-days-umrah-package`, `air-ticketing`, `umrah-packages`, `what-is-included-in-umrah-package`
+- **Total Tags in Content:** 5 across 5 pages
+- **Appears In Pages:** `5-star-vip-umrah-packages`, `7-days-umrah-package`, `air-ticketing`, `umrah-packages`, `what-is-included-in-umrah-package`
 - **Distinct Claims / Full Sentences:**
   - **[`what-is-included-in-umrah-package`]** "Standard packages include essential transit legs: Jeddah Airport to Makkah hotel, Makkah hotel to Madinah hotel, and Madinah hotel to airport. In economy and 3-star packages, transfers are conducted aboard modern, air-conditioned 49-seater tourist coaches. In 4-star and 5-star packages, transfers are frequently upgraded to private family sedans, luxury SUVs, or tickets aboard the Haramain High-Speed Railway (trains reach high speeds, commonly quoted as up to 300 km/h [VERIFY])."
-  - **[`3-star-umrah-packages`]** "Intercity High-Speed Train: Upgrading the intercity journey between Makkah and Madinah to the Haramain High-Speed Railway typically costs between SAR 150 and SAR 250 per seat [VERIFY]."
   - **[`5-star-vip-umrah-packages`]** "Haramain High-Speed Train First Class: Upgrading intercity rail travel to Business/First Class provides quiet lounges and spacious seating [VERIFY]."
   - **[`7-days-umrah-package`]** "Direct Rail Intercity Transit: Utilize the Haramain High-Speed Railway between Makkah and Madinah, which reduces intercity transit to roughly 2 hours and 20 minutes compared to 6 or 7 hours by road coach [VERIFY]."
   - **[`air-ticketing`]** "Landing at Jeddah (King Abdulaziz International Airport - JED): Convenient if your itinerary begins in Makkah. Terminal 1 features an on-site Haramain High-Speed Railway station, connecting passengers to Makkah in approximately 54 minutes [VERIFY]."
@@ -377,7 +377,7 @@
   - **[`umrah-packing-checklist`]** "Pakistan International Airlines (PIA) & Saudia — International passenger baggage rules and official Zamzam allowance [VERIFY] directives."
   - **[`what-is-included-in-umrah-package`]** "Is the Zamzam water bottle included in the airline baggage allowance? Confirm whether your ticket allows the standard 5-liter sealed Zamzam bottle as separate free baggage or counts it toward checked weight [VERIFY]."
   - **[`air-ticketing`]** "Zamzam Water Policy: Saudi civil aviation regulations permit departing Umrah pilgrims to transport one officially sealed 5-liter container of Zamzam water as a separate checked item, subject to individual airline baggage rules and airport handling fees [VERIFY]. Packing liquid Zamzam inside regular suitcases is strictly prohibited."
-  - **[`umrah-packages`]** "Airlines allow one 5L sealed bottle per passenger as separate free baggage on return [VERIFY]."
+  - **[`umrah-packages`]** "Airlines allow one 5L sealed bottle per passenger as dedicated checked baggage on return (airline policy dependent [VERIFY])."
 
 ---
 
@@ -394,7 +394,7 @@ The following items appear on only one page and represent page-specific operatio
   - **Claim:** "With careful flight coordination, a 10-day trip can be scheduled to include a Friday congregational prayer (Jummah) in either Masjid al-Haram or Masjid an-Nabawi. Attending Jummah in the Holy Mosques is an unforgettable spiritual experience. Because courtyards fill to capacity hours before the Friday sermon, pilgrims should plan to arrive at the mosque by 9:30 AM or 10:00 AM [VERIFY] to secure prayer space inside the shade."
 
 ### Page: `15-days-umrah-package`
-- **F-MOSQUE-TAHAJJUD-TIMING**: Ramadan Night Prayer & Qiyam Congregational Timelines
+- **F-MOSQUE-TAHAJJUD-TIMING**: Voluntary Night Prayer (Tahajjud) & Late-Night Tawaf Timing Parameters
   - **Authority:** `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)`
   - **Claim:** "With eight days in Makkah, worshippers are not pressured to perform multiple Tawafs in the heat of midday. Experienced pilgrims schedule their voluntary circumambulations during the hours between midnight and early dawn (Tahajjud time [VERIFY]), when the white marble flooring of the central courtyard is cool and crowds are thinner. This mindful scheduling prevents foot blistering and dehydration."
 

@@ -11,8 +11,8 @@
 
 | Fact ID | Category / Claim Specification | Authority / Reference Portal | Total Tags | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| **F-AIRLINE-BAGGAGE-ALLOWANCE** | Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin) | `Operating Airlines (PIA, Saudia, Airblue, Serene)` | 6 | `verify` |
-| **F-AIRLINE-CABIN-PROHIBITIONS** | Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited) | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` | 3 | `verify` |
+| **F-AIRLINE-BAGGAGE-ALLOWANCE** | Standard Airline Economy Baggage Allowance (30kg–40kg Checked, 7kg Cabin) | `Operating Airlines (PIA, Saudia, Airblue, Serene)` | 5 | `verify` |
+| **F-AIRLINE-CABIN-PROHIBITIONS** | Aviation Cabin Security Directives (Sharp Objects & Liquids in Hand Carry Prohibited) | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` | 4 | `verify` |
 | **F-AIRLINE-INFANT-FARE** | Infant Airline Passenger Fare Parameters (~10% Base Fare without Seat) | `IATA Passenger Tariff Standards / Operating Airlines` | 2 | `verify` |
 | **F-AIRLINE-OPERATORS-PAK** | Operating Direct & Transit Carriers on Pakistan-Saudi Arabia Flight Corridors | `Pakistan Civil Aviation Authority (CAA) / Operating Airlines` | 1 | `verify` |
 | **F-EXPENSE-LAUNDRY** | Incidentals: Local Laundry Services (~SAR 15–30 per Wash/Bag or SAR 150–350 Itinerary Budget) | `Owner's own supplier quote / contract (no public authority)` | 4 | `verify` |
@@ -27,7 +27,7 @@
 | **F-MEAL-BUDGET-STANDARD** | Daily Sustenance: Standard Restaurant Allowance (~SAR 70–120 per Person per Day) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-MOSQUE-JUMMAH-TIMING** | Friday Congregational Arrival Advisory (Arrive by 9:30 AM – 10:00 AM Before Shaded Courtyards Fill) | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
 | **F-MOSQUE-STROLLER-POLICY** | Two Holy Mosques Stroller, Wheelchair, and Mataf Access Regulations | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
-| **F-MOSQUE-TAHAJJUD-TIMING** | Ramadan Night Prayer & Qiyam Congregational Timelines | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
+| **F-MOSQUE-TAHAJJUD-TIMING** | Voluntary Night Prayer (Tahajjud) & Late-Night Tawaf Timing Parameters | `General Authority for the Care of the Two Holy Mosques (https://gph.gov.sa)` | 1 | `verify` |
 | **F-RAMADAN-BOOKING-WINDOW** | Ramadan Booking Lead Time Advisory (Finalize Arrangements 8 to 12 Weeks in Advance Due to Peak Demand) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-RAMADAN-ITIKAF-NUSUK** | Two Holy Mosques Ramadan I'tikaf Registration Requirements via Nusuk Platform | `General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)` | 2 | `verify` |
 | **F-RAWDAH-PERMIT-NUSUK** | Rawdah ash-Sharifah Visitation Permit Quotas (One Booking per 365 Days via Nusuk) | `General Authority for the Care of the Two Holy Mosques / Nusuk (https://www.nusuk.sa)` | 9 | `verify` |
@@ -39,8 +39,8 @@
 | **F-TRANS-LOCAL-TAXI** | Short Urban Taxi Fares (~SAR 20–40 per Trip within Central Holy City Districts) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-TRANS-LOCAL-TAXI-BUDGET** | Incidentals: Occasional Local Taxi Spending Budget (~SAR 150–300 for Itinerary) | `Owner's own supplier quote / contract (no public authority)` | 1 | `verify` |
 | **F-TRANS-POLICE-CORDON** | Central Haram Vehicle Exclusion Zone & Traffic Police Diversions During Peak Prayer Times | `Saudi Traffic Police & Makkah Transport Authority` | 3 | `verify` |
-| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` | 8 | `verify` |
-| **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` | 6 | `verify` |
+| **F-TRANS-TRAIN-FARE** | Haramain High-Speed Railway Ticket Fare (~SAR 150–250 Economy Seat / SAR 300–500 for Two) | `Saudi Railway Company (SAR) / Haramain High Speed Railway (https://sar.hhr.sa)` | 9 | `verify` |
+| **F-TRANS-TRAIN-HARAMAIN** | Haramain High-Speed Railway Parameters (~2h 20m Makkah-Madinah Travel Time, 300 km/h) | `Saudi Railway Company (SAR) (https://sar.hhr.sa)` | 5 | `verify` |
 | **F-TRANS-VEHICLE-TYPE** | Ground Vehicle Classifications (Sedan, Private Van, Coaster, Coach) | `Owner's own supplier quote / contract (no public authority)` | 4 | `verify` |
 | **F-VACCINE-COVID** | COVID-19 Health Directives (Mandatory Certificate Requirement Lifted for Entry) | `Saudi Ministry of Health (https://www.moh.gov.sa)` | 1 | `verify` |
 | **F-VACCINE-ENTRY-REFUSAL** | Health Regulatory Compliance and Border Entry Enforcement (Entry Refusal for Non-Compliance) | `Saudi Ministry of Health / Saudi Border Authorities` | 1 | `verify` |
