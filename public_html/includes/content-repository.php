@@ -111,7 +111,7 @@ class ContentRepository {
      */
     public static function getBody(string $type, string $slug, bool $forPublic = true): string {
         $rootDir = dirname(__DIR__);
-        $bodyPath = "{$rootDir}/storage/content/bodies/{$type}/{$slug}.html";
+        $bodyPath = STORAGE_ROOT . "/content/bodies/{$type}/{$slug}.html";
 
         $html = '';
         if (file_exists($bodyPath)) {
@@ -121,7 +121,7 @@ class ContentRepository {
             $item = ($type === 'services') ? self::getService($slug) : self::getGuide($slug);
             if ($item) {
                 if (!empty($item['body_file'])) {
-                    $customPath = "{$rootDir}/storage/content/" . ltrim($item['body_file'], '/');
+                    $customPath = STORAGE_ROOT . "/content/" . ltrim($item['body_file'], '/');
                     if (file_exists($customPath)) {
                         $html = file_get_contents($customPath);
                     }
@@ -139,7 +139,7 @@ class ContentRepository {
      * Save body content to external body file
      */
     public static function saveBody(string $type, string $slug, string $html): bool {
-        $dir = dirname(__DIR__) . "/storage/content/bodies/{$type}";
+        $dir = STORAGE_ROOT . "/content/bodies/{$type}";
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
@@ -355,7 +355,7 @@ class ContentRepository {
      * Check if an active draft workspace exists
      */
     public static function hasDraft(): bool {
-        $draftFile = dirname(__DIR__) . '/storage/content/draft/site-content.json';
+        $draftFile = STORAGE_ROOT . '/content/draft/site-content.json';
         return file_exists($draftFile);
     }
 
@@ -363,7 +363,7 @@ class ContentRepository {
      * Get content from draft if present, otherwise live
      */
     public static function getDraftContent(): array {
-        $draftFile = dirname(__DIR__) . '/storage/content/draft/site-content.json';
+        $draftFile = STORAGE_ROOT . '/content/draft/site-content.json';
         if (file_exists($draftFile)) {
             $raw = file_get_contents($draftFile);
             return json_decode($raw, true) ?: [];
@@ -383,7 +383,7 @@ class ContentRepository {
             return false;
         }
 
-        $storageDir = dirname(__DIR__) . '/storage/content';
+        $storageDir = STORAGE_ROOT . '/content';
         $draftDir = "{$storageDir}/draft";
         $draftContentFile = "{$draftDir}/site-content.json";
 
@@ -496,7 +496,7 @@ class ContentRepository {
         }
         $slug = basename($slug);
 
-        $storageDir = dirname(__DIR__) . '/storage/content';
+        $storageDir = STORAGE_ROOT . '/content';
         $draftDir = "{$storageDir}/draft";
         $draftContentFile = "{$draftDir}/site-content.json";
 
@@ -575,7 +575,7 @@ class ContentRepository {
         }
 
         // Check bodies
-        $bodiesRoot = dirname(__DIR__) . '/storage/content/bodies';
+        $bodiesRoot = STORAGE_ROOT . '/content/bodies';
         if (is_dir($bodiesRoot)) {
             foreach (['services', 'guides'] as $type) {
                 $dir = "{$bodiesRoot}/{$type}";
@@ -684,7 +684,7 @@ class ContentRepository {
      * Publish draft workspace to live website with automatic version snapshot
      */
     public static function publishDraft(?string $username = 'admin'): array {
-        $storageDir = dirname(__DIR__) . '/storage/content';
+        $storageDir = STORAGE_ROOT . '/content';
         $draftDir = "{$storageDir}/draft";
         $draftContentFile = "{$draftDir}/site-content.json";
         $liveContentFile = self::getContentFilePath();
@@ -694,7 +694,7 @@ class ContentRepository {
         }
 
         // 1. Create timestamped version snapshot of the current LIVE site
-        $versionsDir = dirname(__DIR__) . '/storage/versions';
+        $versionsDir = STORAGE_ROOT . '/versions';
         if (!is_dir($versionsDir)) {
             @mkdir($versionsDir, 0755, true);
         }
@@ -743,7 +743,7 @@ class ContentRepository {
      * Discard draft changes and clean draft directory
      */
     public static function discardDraft(): bool {
-        $draftDir = dirname(__DIR__) . '/storage/content/draft';
+        $draftDir = STORAGE_ROOT . '/content/draft';
         if (!is_dir($draftDir)) return true;
 
         $it = new RecursiveDirectoryIterator($draftDir, RecursiveDirectoryIterator::SKIP_DOTS);
@@ -763,7 +763,7 @@ class ContentRepository {
      * Get list of historical versions
      */
     public static function getVersions(): array {
-        $versionsDir = dirname(__DIR__) . '/storage/versions';
+        $versionsDir = STORAGE_ROOT . '/versions';
         if (!is_dir($versionsDir)) return [];
 
         $versions = [];
@@ -784,7 +784,7 @@ class ContentRepository {
      * Revert live site to a previous version snapshot
      */
     public static function revertToVersion(string $versionFile, ?string $username = 'admin'): bool {
-        $versionsDir = dirname(__DIR__) . '/storage/versions';
+        $versionsDir = STORAGE_ROOT . '/versions';
         $targetFile = "{$versionsDir}/" . basename($versionFile);
         if (!file_exists($targetFile)) return false;
 

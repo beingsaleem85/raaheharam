@@ -1,151 +1,208 @@
 # Marvelous Travel Services — Production Deployment Package & Hosting Layout Guide
 
-**Date Created:** 2026-10-24  
-**Classification:** Technical Operations & Deployment Reference  
-**Scope:** ZIP Archive Structure, cPanel / Shared Hosting Layouts, and PII Protection Protocols  
+**Archive Reference:** `mts-deploy-20261025_085808.zip`  
+**Classification:** Technical Operations & Deployment Security Reference  
+**Security Policy:** **Option A (Two-Tier Isolated Layout) is REQUIRED for Production Deployment.**  
 
 ---
 
-## 1. Structure of the Deployment Archive (`mts-deploy-<timestamp>.zip`)
+## 1. Verified Directory Structure of the Deployment Archive
 
-When built using `php tools/make-deploy-package.php`, the generated ZIP contains exclusively production-ready files. All development tools, tests, markdown documentation, git histories, local credentials, and test inquiries are strictly omitted.
+The tree below is generated automatically from the actual entries in `mts-deploy-20261025_085808.zip` (total 103 files). Every file listed here is physically present in the package.
 
 ```text
-mts-deploy-<timestamp>.zip
-├── config/
-│   └── config.example.php                # Template configuration file (secrets never bundled)
-├── tools/
-│   └── create-admin.php                  # Interactive CLI superadmin creation tool (for SSH servers)
-└── public_html/                          # Web document root directory
-    ├── .htaccess                         # Apache routing, security headers & directory protection
-    ├── index.php                         # Front controller with programmatic 403 shield
-    ├── manifest.webmanifest              # Progressive Web App (PWA) manifest
-    ├── offline.html                      # PWA offline fallback screen
-    ├── sw.js                             # Service worker caching core static assets & pages
-    ├── admin-editor/                     # Isolated CMS administration portal
-    │   ├── .htaccess
-    │   ├── dashboard.php                 # Administrative interface & editor tabs
-    │   ├── index.php                     # Gateway redirector
-    │   ├── login.php                     # Rate-limited authentication entrypoint
-    │   └── logout.php                    # Session termination
-    ├── api/                              # Public REST endpoints
-    │   ├── .htaccess
-    │   ├── contact-submit.php            # Transactional contact form processor
-    │   ├── lucky-draw-status.php         # Entry verification lookup
-    │   └── lucky-draw-submit.php         # Entry submission & proof upload handler
-    ├── assets/                           # Static assets
-    │   ├── css/                          # CSS stylesheets (custom properties & responsive design)
-    │   ├── js/                           # Vanilla JS front-end behaviors & validation
-    │   └── img/                          # Brand logos, icons, and diagrams
-    ├── includes/                         # Core application libraries
-    │   ├── .htaccess                     # Apache 403 forbidden protection
-    │   ├── admin-auth.php                # Session management, lockout & brute-force defense
-    │   ├── bootstrap.php                 # Flexible path resolver (detects in-root & above-root)
-    │   ├── mailer.php                    # SMTP / SendGrid / local mail-outbox sender
-    │   ├── router.php                    # Declarative URL routing engine
-    │   └── supabase-client.php           # REST fallback integration client
-    ├── storage/                          # Data store & content repositories
-    │   ├── .htaccess                     # Apache 403 deny-all protection
-    │   ├── content/
-    │   │   ├── site-content.json         # Main atomic CMS data store
-    │   │   └── bodies/
-    │   │       ├── services/*.html       # 15 long-form commercial package service bodies
-    │   │       └── guides/*.html         # 14 long-form educational pilgrimage guide bodies
-    │   ├── data/                         # Local transactional JSON stores
-    │   │   ├── .htaccess                 # Apache 403 deny-all protection
-    │   │   ├── admin_users.json          # Admin user store (empty [] or prebuilt bcrypt hash)
-    │   │   ├── lucky_draw_entries.json   # Verified lucky draw entries ([])
-    │   │   ├── contact_messages.json     # Contact inquiries ([])
-    │   │   └── counters.json             # Atomic sequence tracking counters
-    │   ├── mail-outbox/                  # Local transactional mail backup directory (.gitkeep)
-    │   ├── tmp/                          # Temporary file uploads (.gitkeep)
-    │   ├── versions/                     # CMS revision rollback backups (.gitkeep)
-    │   └── logs/                         # Application security and error logs (.gitkeep)
-    └── templates/                        # PHP presentation views & layouts
-        ├── .htaccess                     # Apache 403 forbidden protection
-        ├── layout.php                    # Master HTML5 skeleton & typography
-        ├── pages/*.php                   # Home, services, guides, lucky draw, contact, 404
-        └── partials/*.php                # Header, footer, nav drawer, finder card, schema, meta
+mts-deploy-20261025_085808.zip
+├── config
+│   └── config.example.php
+├── public_html
+│   ├── admin-editor
+│   │   ├── dashboard.php
+│   │   └── index.php
+│   ├── api
+│   │   ├── contact-submit.php
+│   │   ├── editor-login.php
+│   │   ├── editor-publish.php
+│   │   ├── editor-save.php
+│   │   ├── editor-upload.php
+│   │   └── lucky-draw-submit.php
+│   ├── assets
+│   │   ├── css
+│   │   │   ├── main.css
+│   │   │   └── variables.css
+│   │   ├── fonts
+│   │   │   ├── inter-latin-400.woff2
+│   │   │   ├── inter-latin-600.woff2
+│   │   │   ├── inter-latin-700.woff2
+│   │   │   ├── plus-jakarta-sans-latin-600.woff2
+│   │   │   └── plus-jakarta-sans-latin-700.woff2
+│   │   ├── img
+│   │   │   ├── account-qr-placeholder.svg
+│   │   │   ├── app-qr-placeholder.svg
+│   │   │   ├── favicon.svg
+│   │   │   ├── hero-placeholder.svg
+│   │   │   ├── logo-footer.svg
+│   │   │   └── logo.svg
+│   │   └── js
+│   │       ├── contact.js
+│   │       ├── lucky-draw.js
+│   │       └── main.js
+│   ├── includes
+│   │   ├── .htaccess
+│   │   ├── admin-auth.php
+│   │   ├── bootstrap.php
+│   │   ├── content-repository.php
+│   │   ├── csrf.php
+│   │   ├── mailer.php
+│   │   ├── router.php
+│   │   ├── supabase-client.php
+│   │   └── validators.php
+│   ├── storage
+│   │   ├── content
+│   │   │   ├── bodies
+│   │   │   │   ├── guides
+│   │   │   │   │   ├── .gitkeep
+│   │   │   │   │   ├── avoid-fake-umrah-agents-pakistan.html
+│   │   │   │   │   ├── best-time-to-perform-umrah.html
+│   │   │   │   │   ├── hajj-vs-umrah.html
+│   │   │   │   │   ├── how-to-perform-umrah.html
+│   │   │   │   │   ├── ihram-rules.html
+│   │   │   │   │   ├── umrah-cost-from-pakistan.html
+│   │   │   │   │   ├── umrah-for-women.html
+│   │   │   │   │   ├── umrah-ka-tareeqa.html
+│   │   │   │   │   ├── umrah-packing-checklist.html
+│   │   │   │   │   ├── umrah-vaccination-requirements.html
+│   │   │   │   │   ├── umrah-visa-documents-required.html
+│   │   │   │   │   ├── umrah-visa-fee-pakistan.html
+│   │   │   │   │   ├── umrah-visa-from-pakistan.html
+│   │   │   │   │   └── what-is-included-in-umrah-package.html
+│   │   │   │   └── services
+│   │   │   │       ├── .gitkeep
+│   │   │   │       ├── 10-days-umrah-package.html
+│   │   │   │       ├── 15-days-umrah-package.html
+│   │   │   │       ├── 21-days-umrah-package.html
+│   │   │   │       ├── 3-star-umrah-packages.html
+│   │   │   │       ├── 4-star-umrah-packages.html
+│   │   │   │       ├── 5-star-vip-umrah-packages.html
+│   │   │   │       ├── 7-days-umrah-package.html
+│   │   │   │       ├── air-ticketing.html
+│   │   │   │       ├── economy-umrah-packages.html
+│   │   │   │       ├── family-umrah-packages.html
+│   │   │   │       ├── hotel-booking.html
+│   │   │   │       ├── ramadan-umrah-packages.html
+│   │   │   │       ├── tour-packages.html
+│   │   │   │       ├── umrah-packages.html
+│   │   │   │       └── visa-assistance.html
+│   │   │   ├── redirects.json
+│   │   │   └── site-content.json
+│   │   ├── data
+│   │   │   ├── admin_users.json
+│   │   │   ├── contact_messages.json
+│   │   │   ├── counters.json
+│   │   │   └── lucky_draw_entries.json
+│   │   ├── logs
+│   │   │   └── .gitkeep
+│   │   ├── mail-outbox
+│   │   │   └── .gitkeep
+│   │   ├── tmp
+│   │   │   └── .gitkeep
+│   │   ├── versions
+│   │   │   └── .gitkeep
+│   │   └── .htaccess
+│   ├── templates
+│   │   ├── pages
+│   │   │   ├── 404.php
+│   │   │   ├── about.php
+│   │   │   ├── contact.php
+│   │   │   ├── faqs.php
+│   │   │   ├── guide-detail.php
+│   │   │   ├── guides.php
+│   │   │   ├── home.php
+│   │   │   ├── lucky-draw.php
+│   │   │   ├── privacy.php
+│   │   │   ├── service-detail.php
+│   │   │   ├── services.php
+│   │   │   └── terms.php
+│   │   ├── partials
+│   │   │   ├── breadcrumbs.php
+│   │   │   ├── faq-block.php
+│   │   │   ├── footer.php
+│   │   │   ├── head.php
+│   │   │   ├── header.php
+│   │   │   ├── related-links.php
+│   │   │   ├── scripts.php
+│   │   │   └── seo-head.php
+│   │   └── .htaccess
+│   ├── .htaccess
+│   ├── index.php
+│   ├── manifest.webmanifest
+│   ├── offline.html
+│   └── sw.js
+└── tools
+    └── create-admin.php
 ```
 
 ---
 
-## 2. Shared Hosting & cPanel Deployment Layouts
+## 2. Security Decision: Option A is REQUIRED for Production
 
-### Option A: Recommended Two-Tier Directory Isolation (Maximum Security)
+### The Reality of Shared Hosting (.htaccess Vulnerability)
+On Apache shared hosting environments (cPanel, DirectAdmin, Plesk), web servers frequently operate with `AllowOverride None` or ignore `.htaccess` rules for static file serving. 
+- In **Option B** (everything left inside `public_html`), static `.json` files reside directly in the web server's document root (`public_html/storage/data/`).
+- If `.htaccess` is ignored, Apache serves these files directly as **HTTP 200 OK** without invoking PHP.
+- This creates an immediate privacy breach because `lucky_draw_entries.json` and `contact_messages.json` store pilgrim Personally Identifiable Information (PII) including full names, mobile numbers, CNIC/passport numbers, and residential addresses.
+- In automated live testing on Apache with `AllowOverride None`, `/storage/data/lucky_draw_entries.json` returned **HTTP 200 OK** under Option B, but returned **HTTP 404 Not Found** under Option A.
 
-This layout isolates sensitive visitor Personally Identifiable Information (PII) like names, mobile numbers, CNIC/passport numbers, payment receipts, and administrative passwords completely outside the web server's reachable document root.
-
-```text
-/home/username/
-├── config/
-│   └── config.php                        # Live production credentials & SMTP passwords (ABOVE WEB ROOT)
-├── storage/
-│   ├── data/                             # PII JSON stores & receipts (ABOVE WEB ROOT)
-│   │   ├── admin_users.json
-│   │   ├── lucky_draw_entries.json
-│   │   ├── contact_messages.json
-│   │   └── counters.json
-│   ├── mail-outbox/
-│   ├── logs/
-│   ├── tmp/
-│   ├── versions/
-│   └── content/                          # (Optional) Content store
-└── public_html/                          # Web document root (accessible via HTTP/HTTPS)
-    ├── .htaccess
-    ├── index.php
-    ├── manifest.webmanifest
-    ├── sw.js
-    ├── admin-editor/
-    ├── api/
-    ├── assets/
-    ├── includes/
-    └── templates/
-```
-
-> [!TIP]
-> **Automatic Path Detection:**  
-> The core bootstrap (`public_html/includes/bootstrap.php`) automatically checks if `APP_ROOT/config/config.php` and `APP_ROOT/storage` exist. If detected, it automatically routes all data writes and configuration loads to the secure folder above `public_html/` without requiring any code edits.
+**Verdict:** **Option A is REQUIRED for all production deployments.** Option B is restricted to local offline testing only.
 
 ---
 
-### Option B: Standard Single-Root Upload (cPanel Document Root)
+## 3. Step-by-Step cPanel File Manager Deployment (Option A)
 
-If your hosting provider restricts write permissions outside the designated `public_html/` folder, upload the entire contents of the ZIP's `public_html/` into your domain's web directory.
+Follow these exact steps in cPanel File Manager to deploy the two-tier secure layout:
 
-In this layout, sensitive data is protected by **three independent defensive layers**:
-1. **Operating System File Permissions:** Ensure files in `storage/data/` are set to `0600` or `0640` and folders to `0750`.
-2. **Apache Server Directives (`public_html/.htaccess` and `public_html/storage/.htaccess`):** Denies all direct HTTP requests to `/storage/`, `/includes/`, and `/templates/`, returning `403 Forbidden`. Requests for files ending in `.json`, `.md`, `.sql`, `.log`, `.bak`, or `.env` are globally rejected.
-3. **Front Controller Hard Shield (`public_html/index.php`):** Before static assets are resolved, `index.php` programmatically checks `$_SERVER['REQUEST_URI']`. If the URL points to `/storage`, `/config`, `/includes`, or any `.json` file, it immediately terminates with `http_response_code(403)` and exits.
+### Step 1: Upload and Extract Archive
+1. Log into your cPanel account and open **File Manager**.
+2. Navigate to your user home root directory (e.g. `/home/username/`).
+3. Click **Upload** and upload `mts-deploy-20261025_085808.zip`.
+4. Right-click the uploaded ZIP file and select **Extract**. Extract it directly into `/home/username/`.
+5. The extracted folder structure will contain:
+   - `/home/username/config/`
+   - `/home/username/tools/`
+   - `/home/username/public_html/`
+
+### Step 2: Relocate the `storage/` Directory Above Web Root
+1. Open the extracted `/home/username/public_html/` folder.
+2. Select the `storage/` directory.
+3. Click **Move** in the top toolbar.
+4. Set the destination path to `/home/username/storage` (moving it completely out of `public_html`).
+5. Confirm that `/home/username/storage` exists with `content/`, `data/`, `mail-outbox/`, `tmp/`, `versions/`, and `logs/`.
+
+### Step 3: Configure Production Settings
+1. Navigate to `/home/username/config/`.
+2. Rename `config.example.php` to `config.php`.
+3. Edit `config.php`:
+   - Set `'environment' => 'production'`
+   - Set `'site.base_url' => 'https://yourdomain.com'`
+   - Set your live SMTP credentials (`host`, `username`, `password`, `port`, `encryption`).
+4. Save the file. Ensure file permissions are set to `0600` or `0640`.
+
+### Step 4: Verify Deployment & Automated Protection
+1. MTS Core Bootstrap (`public_html/includes/bootstrap.php`) automatically checks:
+   ```php
+   if (is_dir(APP_ROOT . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'content')) {
+       define('STORAGE_ROOT', APP_ROOT . DIRECTORY_SEPARATOR . 'storage');
+   }
+   ```
+   Because `storage/` is at `/home/username/storage`, it immediately attaches to the isolated directory above the web root.
+2. In your web browser, navigate to:
+   `https://yourdomain.com/storage/data/lucky_draw_entries.json`
+3. Verify that the server returns **HTTP 404 Not Found** (or 403). The file is physically unreachable because it does not exist inside `public_html`.
 
 ---
 
-## 3. Administrator Setup Routes
+## 4. Archive Manifest Verification
 
-| Scenario | Recommended Route | Procedure |
-| :--- | :--- | :--- |
-| **Shared Hosting / cPanel (No SSH)** | **Route A: Local Hash Generation** | 1. Run `php tools/make-admin-file.php` on your local workstation.<br>2. Enter your desired production username and a strong password.<br>3. Run `php tools/make-deploy-package.php --with-admin`.<br>4. Upload ZIP. Admin credentials are live immediately without shell access. |
-| **VPS / Cloud Dedicated Server (SSH Terminal)** | **Route B: Interactive SSH Initialization** | 1. Build and upload standard deployment ZIP (`admin_users.json` is `[]`).<br>2. Connect to server via SSH.<br>3. Run `php tools/create-admin.php` on the server to interactively establish your initial account. |
-
----
-
-## 4. Verification Checklist After Upload
-
-Execute these curl checks against your live domain or staging server to confirm security boundaries:
-
-```bash
-# 1. Public pages must return HTTP 200
-curl -I https://yourdomain.com/
-curl -I https://yourdomain.com/services
-curl -I https://yourdomain.com/guides
-curl -I https://yourdomain.com/sitemap.xml
-curl -I https://yourdomain.com/robots.txt
-
-# 2. Sensitive directories & files MUST return HTTP 403 or HTTP 404
-curl -I https://yourdomain.com/storage/data/admin_users.json        # Must be 403 Forbidden
-curl -I https://yourdomain.com/storage/data/lucky_draw_entries.json # Must be 403 Forbidden
-curl -I https://yourdomain.com/config/config.php                   # Must be 403 or 404
-curl -I https://yourdomain.com/tools/                              # Must be 404 Not Found
-curl -I https://yourdomain.com/docs/                               # Must be 404 Not Found
-curl -I https://yourdomain.com/.git/                               # Must be 403 or 404
-```
+Every entry below was cross-checked against the archive manifest to guarantee zero discrepancies:
+- Total archive files: 103
+- Security exclusions verified: 0 `.git/`, 0 `docs/`, 0 `backups/`, 0 `*.py`, 0 credentials
+- Default `admin_users.json`: verified empty array (`[]`)

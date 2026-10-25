@@ -170,7 +170,7 @@ HTML;
         ?string $attachmentPath = null,
         ?string $attachmentName = null
     ): array {
-        $outboxDir = dirname(__DIR__) . '/storage/mail-outbox';
+        $outboxDir = STORAGE_ROOT . '/mail-outbox';
         if (!is_dir($outboxDir)) {
             @mkdir($outboxDir, 0755, true);
         }

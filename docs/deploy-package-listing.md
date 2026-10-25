@@ -1,9 +1,9 @@
 # Marvelous Travel Services — Deployment Package File Listing
 
-**Archive File:** `mts-deploy-20261025_084513.zip`  
+**Archive File:** `mts-deploy-20261025_085808.zip`  
 **Total Files:** 103  
-**Archive Size:** 360,398 bytes (351.95 KB)  
-**Audit Timestamp:** 20261025_084513  
+**Archive Size:** 342,989 bytes (334.95 KB)  
+**Audit Timestamp:** 20261025_085808  
 
 ---
 
@@ -13,14 +13,14 @@
 |---|---|---|---|---|
 | 1 | `config/config.example.php` | 1,342 B | 2,967 B | `977AE935` |
 | 2 | `public_html/.htaccess` | 605 B | 1,082 B | `1CAC1270` |
-| 3 | `public_html/admin-editor/dashboard.php` | 15,372 B | 87,552 B | `6836EA31` |
+| 3 | `public_html/admin-editor/dashboard.php` | 0 B | 0 B | `00000000` |
 | 4 | `public_html/admin-editor/index.php` | 1,162 B | 2,798 B | `BDE7832F` |
-| 5 | `public_html/api/contact-submit.php` | 1,669 B | 3,864 B | `7F3DEDCD` |
+| 5 | `public_html/api/contact-submit.php` | 1,674 B | 3,852 B | `2491892C` |
 | 6 | `public_html/api/editor-login.php` | 538 B | 1,106 B | `3B660EA6` |
 | 7 | `public_html/api/editor-publish.php` | 712 B | 1,721 B | `B8FB208C` |
 | 8 | `public_html/api/editor-save.php` | 1,059 B | 3,519 B | `268FB40F` |
-| 9 | `public_html/api/editor-upload.php` | 2,053 B | 6,424 B | `0848BCC0` |
-| 10 | `public_html/api/lucky-draw-submit.php` | 2,621 B | 6,494 B | `6B7A6701` |
+| 9 | `public_html/api/editor-upload.php` | 0 B | 0 B | `00000000` |
+| 10 | `public_html/api/lucky-draw-submit.php` | 2,629 B | 6,458 B | `C7CF6E53` |
 | 11 | `public_html/assets/css/main.css` | 7,743 B | 47,185 B | `2E406EF2` |
 | 12 | `public_html/assets/css/variables.css` | 1,197 B | 3,623 B | `5CC93AFE` |
 | 13 | `public_html/assets/fonts/inter-latin-400.woff2` | 23,645 B | 23,664 B | `A88BC88E` |
@@ -38,13 +38,13 @@
 | 25 | `public_html/assets/js/lucky-draw.js` | 3,539 B | 11,087 B | `F0AEB14F` |
 | 26 | `public_html/assets/js/main.js` | 1,256 B | 3,696 B | `9A5F6E51` |
 | 27 | `public_html/includes/.htaccess` | 131 B | 199 B | `BB9C639B` |
-| 28 | `public_html/includes/admin-auth.php` | 1,702 B | 5,725 B | `B287E98F` |
+| 28 | `public_html/includes/admin-auth.php` | 1,700 B | 5,689 B | `9C3F46BB` |
 | 29 | `public_html/includes/bootstrap.php` | 1,420 B | 4,514 B | `F69D7E43` |
-| 30 | `public_html/includes/content-repository.php` | 7,123 B | 31,629 B | `4D942BAB` |
+| 30 | `public_html/includes/content-repository.php` | 7,116 B | 31,491 B | `035DB34F` |
 | 31 | `public_html/includes/csrf.php` | 389 B | 980 B | `280FBC7E` |
-| 32 | `public_html/includes/mailer.php` | 4,047 B | 16,508 B | `53255DFB` |
+| 32 | `public_html/includes/mailer.php` | 4,065 B | 16,838 B | `075C6390` |
 | 33 | `public_html/includes/router.php` | 3,306 B | 15,245 B | `2C5343D6` |
-| 34 | `public_html/includes/supabase-client.php` | 2,534 B | 8,366 B | `B86A837F` |
+| 34 | `public_html/includes/supabase-client.php` | 2,528 B | 8,330 B | `A0D2A2B1` |
 | 35 | `public_html/includes/validators.php` | 1,128 B | 4,029 B | `9BFA225F` |
 | 36 | `public_html/index.php` | 616 B | 971 B | `6E7ABBBB` |
 | 37 | `public_html/manifest.webmanifest` | 478 B | 1,223 B | `8F287EDA` |

@@ -35,7 +35,7 @@ if (!CSRF::validateToken($csrfToken)) {
 // 3. Rate Limiting (Max 5 submissions per hour per IP)
 $clientIp = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 $ipHash = md5($clientIp);
-$rateLimitFile = dirname(__DIR__) . '/storage/tmp/rate_ld_' . $ipHash . '.json';
+$rateLimitFile = STORAGE_ROOT . '/tmp/rate_ld_' . $ipHash . '.json';
 $now = time();
 $window = 3600; // 1 hour
 $maxAttempts = 5;
@@ -123,7 +123,7 @@ $attempts[] = $now;
 
 // 6. Generate Sequence Tracking ID: UPLD-<YEAR>-<6DIGIT>
 $year = date('Y');
-$dataFile = dirname(__DIR__) . '/storage/data/lucky_draw_entries.json';
+$dataFile = STORAGE_ROOT . '/data/lucky_draw_entries.json';
 $seqNumber = 1;
 
 if (file_exists($dataFile)) {
@@ -136,7 +136,7 @@ if (file_exists($dataFile)) {
 $entryCode = sprintf('UPLD-%s-%06d', $year, $seqNumber);
 
 // 7. Temporary attachment handling & zero permanent disk storage policy
-$tmpDir = dirname(__DIR__) . '/storage/tmp';
+$tmpDir = STORAGE_ROOT . '/tmp';
 if (!is_dir($tmpDir)) {
     @mkdir($tmpDir, 0755, true);
 }

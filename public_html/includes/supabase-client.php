@@ -122,7 +122,7 @@ class SupabaseClient {
      * Local JSON fallback: Insert with flock
      */
     private static function fallbackInsert(string $table, array $row): array {
-        $dir = dirname(__DIR__) . '/storage/data';
+        $dir = STORAGE_ROOT . '/data';
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
@@ -163,7 +163,7 @@ class SupabaseClient {
      * Local JSON fallback: Select with optional simple filters
      */
     private static function fallbackSelect(string $table, array $params = []): array {
-        $file = dirname(__DIR__) . "/storage/data/{$table}.json";
+        $file = STORAGE_ROOT . "/data/{$table}.json";
         if (!file_exists($file)) {
             return ['success' => true, 'data' => [], 'fallback_used' => true];
         }
@@ -232,7 +232,7 @@ class SupabaseClient {
     }
 
     private static function logWarning(string $message): void {
-        $logDir = dirname(__DIR__) . '/storage/logs';
+        $logDir = STORAGE_ROOT . '/logs';
         if (!is_dir($logDir)) {
             @mkdir($logDir, 0755, true);
         }

@@ -37,7 +37,7 @@ class AdminAuth {
 
         $clientIp = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
         $ipHash = md5($clientIp . '_' . strtolower($username));
-        $lockFile = dirname(__DIR__) . '/storage/tmp/admin_lock_' . $ipHash . '.json';
+        $lockFile = STORAGE_ROOT . '/tmp/admin_lock_' . $ipHash . '.json';
         $now = time();
 
         // 1. Check brute-force lockout
@@ -112,7 +112,7 @@ class AdminAuth {
      * Create or update an admin user in storage/data/admin_users.json
      */
     public static function createAdmin(string $username, string $email, string $password, string $role = 'super_admin'): array {
-        $dir = dirname(__DIR__) . '/storage/data';
+        $dir = STORAGE_ROOT . '/data';
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
@@ -147,7 +147,7 @@ class AdminAuth {
     }
 
     public static function getUsers(): array {
-        $file = dirname(__DIR__) . '/storage/data/admin_users.json';
+        $file = STORAGE_ROOT . '/data/admin_users.json';
         if (!file_exists($file)) return [];
         $content = @file_get_contents($file);
         $data = json_decode($content, true);
