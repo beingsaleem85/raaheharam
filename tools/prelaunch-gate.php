@@ -95,8 +95,9 @@ if ($totalVerify > 0) {
     $totalTags = $countsData['total_tags'] ?? $totalVerify;
     $distinctSentences = $countsData['distinct_sentences'] ?? $totalVerify;
     $distinctFactsCount = $countsData['distinct_facts'] ?? count($distinctFacts);
-    $pageCount = count($verifyFiles);
-    $blockers[] = "Found {$totalTags} tags / {$distinctSentences} distinct sentences / {$distinctFactsCount} facts across {$pageCount} pages to confirm. See docs/owner-verify-list.md.";
+    $pagesWithTags = $countsData['pages_with_tags'] ?? count($verifyFiles);
+    $pagesAudited = $countsData['pages_audited'] ?? 29;
+    $blockers[] = "Found {$totalTags} tags / {$distinctSentences} distinct sentences / {$distinctFactsCount} facts across {$pagesWithTags} pages with tags ({$pagesAudited} pages audited) to confirm. See docs/owner-verify-list.md.";
 }
 
 // 2. Check for Rs. ___ pricing placeholders in content

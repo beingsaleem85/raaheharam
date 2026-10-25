@@ -50,27 +50,48 @@ def test_staleness():
         print("  ✓ docs/deploy-layout.md is strictly up to date.")
 
     # 3. Test verify docs (owner-verify-list, facts-registry, verify-review.csv, verify-audit-counts.json)
-    # We can run reclassify_verify_tags.py into a temporary directory
-    temp_dir = tempfile.mkdtemp()
-    try:
-        # Save copies of live docs
-        docs_to_check = [
-            'docs/owner-verify-list.md',
-            'docs/facts-registry.md',
-            'docs/verify-review.csv',
-            'docs/verify-audit-counts.json',
-            'docs/verify-assignments.json'
-        ]
-        
-        # Run test-fact-subjects.py to ensure 0 violations
-        res = subprocess.run([sys.executable, 'tools/test-fact-subjects.py'], cwd=root, capture_output=True, text=True, encoding='utf-8')
-        if res.returncode != 0:
-            failures.append(f"Fact subjects / counts audit failed:\n{res.stdout.strip()}")
-        else:
-            print("  ✓ Fact subjects & counts single source of truth verified.")
+    # Run test-fact-subjects.py to ensure 0 violations
+    res = subprocess.run([sys.executable, 'tools/test-fact-subjects.py'], cwd=root, capture_output=True, text=True, encoding='utf-8')
+    if res.returncode != 0:
+        failures.append(f"Fact subjects / counts audit failed:\n{res.stdout.strip()}")
+    else:
+        print("  ✓ Fact subjects & counts single source of truth verified.")
 
-    finally:
-        shutil.rmtree(temp_dir, ignore_errors=True)
+    # 4. Generic Freshness Audit: Generated doc mtime must be newer than input content mtimes
+    body_files = [os.path.join(root, f) for f in [
+        'public_html/storage/content/site-content.json'
+    ]]
+    for b_root, _, b_files in os.walk(os.path.join(root, 'public_html/storage/content/bodies')):
+        for bf in b_files:
+            if bf.endswith('.html'):
+                body_files.append(os.path.join(b_root, bf))
+
+    max_body_mtime = max(os.path.getmtime(f) for f in body_files) if body_files else 0
+
+    dependent_docs = [
+        ('docs/content-audit.md', max_body_mtime, 'HTML body content files'),
+        ('docs/repetition-report.md', max_body_mtime, 'HTML body content files'),
+        ('docs/owner-verify-list.md', max_body_mtime, 'HTML body content files'),
+        ('docs/facts-registry.md', max_body_mtime, 'HTML body content files')
+    ]
+
+    for doc_rel, input_max_mtime, input_desc in dependent_docs:
+        doc_abs = os.path.join(root, doc_rel)
+        if not os.path.exists(doc_abs):
+            failures.append(f"{doc_rel} does not exist.")
+            continue
+        doc_mtime = os.path.getmtime(doc_abs)
+        if doc_mtime < input_max_mtime:
+            failures.append(f"{doc_rel} is older than newest {input_desc} (doc mtime: {doc_mtime:.1f}, input mtime: {input_max_mtime:.1f}). Must regenerate.")
+        else:
+            print(f"  ✓ {doc_rel} is fresher than {input_desc}.")
+
+    # 5. Test deploy package listing vs live zip
+    res = subprocess.run([sys.executable, 'tools/test_zip_listing_match.py'], cwd=root, capture_output=True, text=True, encoding='utf-8')
+    if res.returncode != 0:
+        failures.append(f"Deploy package listing check failed:\n{res.stdout.strip()}")
+    else:
+        print("  ✓ Deploy package listing matches live release ZIP.")
 
     print("----------------------------------------------------------------------")
     if failures:
