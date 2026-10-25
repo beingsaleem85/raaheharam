@@ -14,7 +14,7 @@ flowchart TD
     Step1["1. Confirm Real Facts & Placeholders<br>(Owner, Scholar & Pre-Launch Gate)"] --> Step2["2. Run Local Verification & Tests<br>(run-checks.ps1 locally)"]
     Step2 --> Step3["3. Reset Test & Mock Data<br>(reset-test-data.php --confirm)"]
     Step3 --> Step4["4. Build & Upload Deploy Package<br>(make-deploy-package -> upload ZIP)"]
-    Step4 --> Step5["5. Set Up Production config.php<br>& Always Run create-admin.php"]
+    Step4 --> Step5["5. Set Up Production config.php<br>& Configure Admin Account (Route A or B)"]
     Step5 --> Step6["6. Perform Live Production Smoke-Tests<br>(Forms, Mail, SSL, HTTP headers)"]
 ```
 
@@ -32,9 +32,11 @@ flowchart TD
    > **SERVER ENVIRONMENT SAFETY WARNING:** Never execute `tools/run-checks.ps1` or `php tools/reset-test-data.php` on the live production server. The test suites inject mock records and the reset tool wipes database tables/outbox logs.
 3. **Step 3: Reset Test Data (Locally Before Packaging):** Run `php tools/reset-test-data.php --confirm`.
    - **Admin User Persistence:** Note that `tools/reset-test-data.php` wipes `lucky_draw_entries.json`, `contact_messages.json`, `counters.json`, `mail-outbox/`, and temporary sessions. It **strictly preserves** `storage/data/admin_users.json`. Any established admin credentials remain intact.
-4. **Step 4: Build & Upload Deploy Package:** Run `powershell -File tools/make-deploy-package.ps1` (or `php tools/make-deploy-package.php`) to generate a clean, hermetic `dist/mts-deploy-<timestamp>.zip`. Upload **only the ZIP contents** to the server. The builder automatically guarantees that zero local admin credentials, zero test entries, zero local configs, zero git history, and zero dev tools enter production.
+4. **Step 4: Build & Upload Deploy Package:** Run `powershell -File tools/make-deploy-package.ps1` (or `php tools/make-deploy-package.php`) to generate a clean, hermetic `dist/mts-deploy-<timestamp>.zip`. Upload **only the ZIP contents** to the server following the layout specified in [deploy-layout.md](file:///d:/AntiGravity/umrah/docs/deploy-layout.md).
+   - **Default Clean Build:** By default, the package writes an empty `admin_users.json` (`[]`), guaranteeing zero local admin credentials leak to production.
+   - **Prebuilt Hash Option:** If opting for Route A (cPanel without terminal), running `make-deploy-package.php --with-admin --confirm` embeds your prebuilt hash directly.
 5. **Step 5: Configure Production Credentials & Administrator Account:** Copy `config/config.example.php` to `config/config.php` on the server and populate real production secrets (`csrf_secret`, production base URL, Supabase keys, production SMTP credentials). For setting up the production administrator, choose one of two routes:
-   - **Route A (Recommended for Shared Hosting / cPanel without SSH):** Run `php tools/make-admin-file.php` LOCALLY before building the package. Enter your desired production username and a strong password (min 10 characters). This writes a secure bcrypt hash into `dist/prebuilt-admin-users.json`. Then run `php tools/make-deploy-package.php --with-admin`. The generated ZIP embeds the hashed credential into `storage/data/admin_users.json` (zero plaintext anywhere), allowing immediate login at `/admin-editor` upon upload without needing terminal or SSH access.
+   - **Route A (Recommended for Shared Hosting / cPanel without SSH):** Run `php tools/make-admin-file.php` LOCALLY before building the package. Enter your desired production username and a strong password (minimum 14+ characters). This writes a secure bcrypt hash into `dist/prebuilt-admin-users.json`. Then run `php tools/make-deploy-package.php --with-admin --confirm`. The generated ZIP embeds the hashed credential into `storage/data/admin_users.json` (zero plaintext anywhere), allowing immediate login at `/admin-editor` upon upload without needing terminal or SSH access.
    - **Route B (VPS / Dedicated Server with SSH Terminal):** Upload the default deploy package (where `admin_users.json` is empty `[]`). Connect via SSH and run `php tools/create-admin.php` on the server to interactively establish your initial superadmin account.
 6. **Step 6: Live Smoke Test:** Send a test inquiry through the contact form to confirm real transactional SMTP delivery to your inbox; test live HTTPS redirection and verify that `site.base_url` matches your custom production domain.
 
@@ -46,15 +48,25 @@ Review and replace the following items in `public_html/storage/content/site-cont
 
 | Field | Current Placeholder in Store | Action Required |
 | :--- | :--- | :--- |
-| **Physical Address** | `[Office Address, Pakistan]` | Enter registered commercial address or leave blank if operating purely online. |
-| **Phone / WhatsApp** | `03XX-XXXXXXX` | Provide dedicated customer support phone and active WhatsApp number. |
-| **Official Email** | `info@example.com` | Provide active business domain mailboxes (e.g., `info@marveloustravelservices.com`). |
-| **Operating Hours** | `[Working Hours]` | Define actual client support hours and time zone. |
-| **Bank Name** | `[Bank Name]` | Set official collection bank for lucky draw entry verification. |
-| **Account Title** | `[Account Title / MTS]` | Set official bank account title. |
-| **Account Number & IBAN** | `PK00XXXX0000000000000000` | Set official commercial IBAN and account number. |
-| **Package Prices** | `Rs. ___` (34 instances) | Replace placeholders with seasonal calculated package quotations. |
-| **Scholar Review** | 7 Unsigned Pages | Obtain signed review from qualified scholar for ritual guides. |
+| **Physical Address** | _[empty]_ | Enter registered commercial office address or leave empty if operating purely online. |
+| **Customer Support Phone** | _[empty]_ | Provide primary customer support phone number for call inquiries. |
+| **WhatsApp Number** | _[empty]_ | Provide dedicated business WhatsApp number with country code (e.g. 923001234567). |
+| **Official Business Email** | _[empty]_ | Provide active domain mailbox (e.g. info@marveloustravelservices.com). |
+| **Operating Working Hours** | _[empty]_ | Define official inquiry consultation hours (e.g. Mon–Sat 9:00 AM – 7:00 PM PKT). |
+| **Lucky Draw Bank Name** | _[empty]_ | Set authorized collection bank (e.g. Meezan Bank, Faysal Bank). |
+| **Lucky Draw Account Title** | _[empty]_ | Set official bank account title matching commercial entity. |
+| **Lucky Draw Account Number** | _[empty]_ | Set official collection account number. |
+| **Lucky Draw IBAN** | _[empty]_ | Set official 24-character commercial IBAN for digital interbank transfers. |
+| **Lucky Draw QR Code Image** | _[empty]_ | Upload verified Raast / bank QR code payment graphic to assets/img/. |
+| **Lucky Draw Scheme Details** | _[empty]_ | Provide complete promotional terms, draw frequency, and regulatory disclosure. |
+| **Header Logo** | _[empty]_ | Upload official vector SVG or high-res PNG agency logo. |
+| **Footer Logo** | _[empty]_ | Upload official footer logo graphic. |
+| **Hero / OG Social Image** | _[empty]_ | Provide high-quality photographic hero banner (1200x630 px) for social sharing. |
+| **GA4 Measurement ID** | `empty` | Configure Google Analytics 4 stream ID (G-XXXXXXXXXX) in site settings. |
+| **GSC Verification Token** | `empty` | Configure Google Search Console HTML tag verification token in site settings. |
+| **Social Media Links** | `Unconfigured (Facebook, Instagram, YouTube, LinkedIn, Twitter empty)` | Add official verified social media profile URLs. |
+| **Package Pricing Placeholders** | `Rs. ___ (34 instances across service bodies)` | Replace pricing placeholders with current calculated package rates. |
+| **Religious Scholar Review** | `7 Unsigned Religious Pages` | Obtain review and recorded approval from qualified scholar for ritual guides. |
 
 ---
 

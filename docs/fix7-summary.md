@@ -159,7 +159,7 @@ The site is configured with live vendor data and ready for production deployment
 ✓ TEST B PASSED: The pre-launch gate exited with code 0 on a fully verified production fixture!
 
 ======================================================================
-  SUMMARY: Pre-Launch Gate Test Harness 100% Verified
+  SUMMARY: Pre-Launch Gate Test Harness Verified
 ======================================================================
 ```
 
@@ -348,7 +348,7 @@ Peak H2 Pattern: 9.09%
 ## 4. Disclosures & Scope Clarifications
 
 ### 4.1 Items Categorized as "Could Not Verify"
-1. **Live Saudi MoH Nusuk API / Raw Regulatory Portal Feed:** While regulatory facts (ACYW vaccination validities, Polio OPV requirements from Pakistan, 15-day pre-arrival cutoff) were verified against official Saudi Ministry of Health Umrah guidance PDFs, no real-time streaming API or authenticated portal connection was integrated.
+1. **Live Saudi MoH Nusuk API / Raw Regulatory Portal Feed:** While regulatory facts (ACYW vaccination validities, Polio OPV requirements from Pakistan, at least 10 days pre-arrival cutoff) were reviewer-verified earlier; not independently verified by the agent, no real-time streaming API or authenticated portal connection was integrated.
 2. **Third-Party Airline Baggage & Schedule Feeds:** Intercity and international baggage allowances (e.g., 2x23kg vs 1x30kg + 5L Zamzam) vary by booking class, ticketing contract, and airline operational changes. These remain general guidelines subject to owner confirmation per quotation.
 
 ### 4.2 Items Categorized as "Disagreed / Skipped"
@@ -367,9 +367,9 @@ nothing to commit, working tree clean
 ```
 
 ### Recent Commits (`git log --oneline -10`)
-- `fdfceb1` fix7-7: Complete Step 7 evidence audit, regenerate screenshots, pass all 7 test suites, reset test data, and author docs/fix7-summary.md
+- `002ec76` fix7-7: Complete Step 7 evidence audit, regenerate screenshots, pass all 7 test suites, reset test data, and author docs/fix7-summary.md
 - `e6394f1` fix7-6: Standardize single PKT timezone clock, fix docs/fix5-summary.md table format, update fix6 git status/log, diversify duration service H2s, and implement skeleton & H2 overlap metrics in generate_repetition_report.py
-- `ce44706` fix7-5: Add tools/make-admin-file.php for shared-hosting admin creation, document cPanel deployment in docs/deploy-layout.md, and verify archive unzip-and-serve test with 100% route pass
+- `ce44706` fix7-5: Add tools/make-admin-file.php for shared-hosting admin creation, document cPanel deployment in docs/deploy-layout.md, and verify archive unzip-and-serve test with full route pass
 - `9fdb99f` fix7-4: Harden pre-launch gate with 18 blockers including logos, lucky draw banking/qr/scheme, working hours, whatsapp, and hero image, and build automated dual-state test harness tools/test-gate.php
 - `747fec7` fix7-3: Fix Gregorian seasonal H2s and lunar shift disclaimers in best-time guide, update hajj-vs-umrah timing row with F-SEASON-HAJJ-PAUSE, attribute Hanafi fiqh rules in ihram-rules, and eliminate raw SAR blanks in cost guide
 - `0058b13` fix7-2: Enforce canonical estimate numbers table in tools/content-audit.php, add tools/estimates-allowlist.json, resolve taxi/train ambiguities, and calibrate pocket money as owner estimate
