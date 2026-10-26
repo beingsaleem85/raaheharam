@@ -896,6 +896,64 @@ foreach ($allBodyFiles as $bf) {
     }
 }
 
+
+// 8. Percentage and 'per cent' Claim Audit
+$percentPattern = '/(\d+\s*%|\b\d+\s*per\s*cent\b)/i';
+$percentAuditRows = [];
+
+foreach ($allBodyFiles as $bf) {
+    $bContent = file_get_contents($bf);
+    $relFile = basename(dirname($bf)) . '/' . basename($bf);
+
+    $blocks = preg_split('/<\/?(?:p|li|td|h[1-6]|details|summary|tr|div)[^>]*>/i', $bContent);
+    foreach ($blocks as $block) {
+        $cleanBlock = trim(strip_tags($block));
+        if (empty($cleanBlock)) continue;
+
+        if (preg_match_all($percentPattern, $cleanBlock, $matches)) {
+            foreach ($matches[0] as $rawPct) {
+                $pct = trim(preg_replace('/\s+/', ' ', $rawPct));
+                $hasVerify = (stripos($block, '[VERIFY]') !== false) ? 'yes' : 'no';
+                
+                // Check illustrative wording in block
+                $isIllustrative = (preg_match('/\b(illustrative|suppose|for example|example|sample)\b/i', $cleanBlock) === 1);
+                $wordingMatched = 'none';
+                if ($isIllustrative && preg_match('/\b(illustrative|suppose|for example|example|sample)\b/i', $cleanBlock, $wMatch)) {
+                    $wordingMatched = strtolower($wMatch[1]);
+                }
+
+                $verdict = 'FAIL';
+                if ($hasVerify === 'yes') {
+                    $verdict = 'PASS';
+                } elseif ($isIllustrative && $wordingMatched !== 'none') {
+                    $verdict = 'PASS';
+                }
+
+                if ($verdict === 'FAIL') {
+                    $errors[] = "Percentage Tagging Violation [{$relFile}]: Percentage claim '{$pct}' is untagged and lacks illustrative wording. Verdict: FAIL.";
+                }
+
+                $percentAuditRows[] = [
+                    'page' => $relFile,
+                    'percentage' => $pct,
+                    'tagged' => $hasVerify,
+                    'illustrative' => $isIllustrative ? 'yes' : 'no',
+                    'wording' => $wordingMatched,
+                    'verdict' => $verdict
+                ];
+            }
+        }
+    }
+}
+
+echo "\n=== PERCENTAGE / RATIO AUDIT TABLE ===\n";
+printf("%-45s | %-12s | %-6s | %-12s | %-15s | %-7s\n", "Page", "Percentage", "Tagged", "Illustrative", "Wording Matched", "Verdict");
+echo str_repeat("-", 105) . "\n";
+foreach ($percentAuditRows as $row) {
+    printf("%-45s | %-12s | %-6s | %-12s | %-15s | %-7s\n", $row['page'], $row['percentage'], $row['tagged'], $row['illustrative'], $row['wording'], $row['verdict']);
+}
+echo "\n";
+
 echo "\n=== SAR / CURRENCY AUDIT TABLE ===\n";
 printf("%-35s | %-22s | %-6s | %-12s | %-15s | %-7s | %s\n", "Page", "Amount", "Tagged", "Illustrative", "Wording Matched", "Verdict", "Matched Row / Allowlist");
 echo str_repeat("-", 140) . "\n";
@@ -929,6 +987,14 @@ $md .= "| Page | Amount | Tagged [VERIFY] | Illustrative | Wording Matched | Ver
 $md .= "|---|---|---|---|---|---|---|\n";
 foreach ($sarAuditRows as $row) {
     $md .= "| `{$row['page']}` | `{$row['amount']}` | `{$row['tagged']}` | `{$row['illustrative']}` | `{$row['wording']}` | **{$row['verdict']}** | {$row['matched']} |\n";
+}
+
+
+$md .= "\n## Percentage / Ratio Claim Audit\n\n";
+$md .= "| Page | Percentage Claim | Tagged [VERIFY] | Illustrative | Wording Matched | Verdict |\n";
+$md .= "|---|---|---|---|---|---|\n";
+foreach ($percentAuditRows as $row) {
+    $md .= "| `{$row['page']}` | `{$row['percentage']}` | `{$row['tagged']}` | `{$row['illustrative']}` | `{$row['wording']}` | **{$row['verdict']}** |\n";
 }
 
 if (!empty($errors)) {

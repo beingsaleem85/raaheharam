@@ -48,4 +48,21 @@ finally:
     with open(target_file, 'w', encoding='utf-8') as f:
         f.write(orig)
 
+# 3. Test case: inject an untagged, non-illustrative percentage claim
+broken_pct = orig + "\n<p>Early booking provides a 45% discount on all seasonal rates.</p>\n"
+try:
+    with open(target_file, 'w', encoding='utf-8') as f:
+        f.write(broken_pct)
+    
+    res = subprocess.run([php_bin, "tools/content-audit.php"], cwd=workspace, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    stdout_dec = res.stdout.decode('utf-8', errors='ignore')
+    if res.returncode != 0 or "Percentage Tagging Violation" in stdout_dec:
+        print(f"Negative test case 3: Untagged percentage 45% properly failed audit! (exit code: {res.returncode})")
+    else:
+        print("Negative test case 3 FAILED: audit did not fail on untagged percentage.")
+        sys.exit(1)
+finally:
+    with open(target_file, 'w', encoding='utf-8') as f:
+        f.write(orig)
+
 print("PASS: All content audit negative test assertions passed cleanly.")

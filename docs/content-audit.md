@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Comprehensive Content & SEO Audit Report
 
-**Execution Timestamp:** 2026-10-26 02:28:33 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-26 09:30:48 (PKT / UTC+05:00)
 **Timezone Standard:** Asia/Karachi (PKT / UTC+05:00)
 **Total Services:** 15 (15 Required)
 **Total Guides:** 14 (14 Required)
@@ -15,7 +15,7 @@
 | `4-star-umrah-packages` | cluster | 4 star umrah packages Pakistan | 815 | 800–1800 | PASS | Yes | Yes | 8 |
 | `5-star-vip-umrah-packages` | cluster | 5 star umrah packages from Pakistan | 851 | 800–1800 | PASS | Yes | Yes | 5 |
 | `7-days-umrah-package` | cluster | 7 days umrah package from Pakistan | 942 | 800–1800 | PASS | Yes | Yes | 6 |
-| `10-days-umrah-package` | cluster | 10 days umrah package from Pakistan | 867 | 800–1800 | PASS | Yes | Yes | 10 |
+| `10-days-umrah-package` | cluster | 10 days umrah package from Pakistan | 876 | 800–1800 | PASS | Yes | Yes | 10 |
 | `15-days-umrah-package` | cluster | 15 days umrah package from Pakistan | 862 | 800–1800 | PASS | Yes | Yes | 8 |
 | `21-days-umrah-package` | cluster | 21 days umrah package from Pakistan | 857 | 800–1800 | PASS | Yes | Yes | 8 |
 | `ramadan-umrah-packages` | cluster | Ramadan umrah packages from Pakistan | 851 | 800–1800 | PASS | Yes | Yes | 7 |
@@ -29,8 +29,8 @@
 
 | Slug | Type | Primary Keyword | Words | Target Range | Status | Service Cross-Link | Sources Block | [VERIFY] | [SCHOLAR-REVIEW] |
 |---|---|---|---|---|---|---|---|---|---|
-| `umrah-visa-from-pakistan` | pillar | umrah visa from Pakistan | 2491 | 2000–3500 | PASS | Yes | Yes | 30 | 0 |
-| `umrah-visa-documents-required` | cluster | umrah visa documents required | 1123 | 800–1800 | PASS | Yes | Yes | 12 | 0 |
+| `umrah-visa-from-pakistan` | pillar | umrah visa from Pakistan | 2492 | 2000–3500 | PASS | Yes | Yes | 31 | 0 |
+| `umrah-visa-documents-required` | cluster | umrah visa documents required | 1124 | 800–1800 | PASS | Yes | Yes | 13 | 0 |
 | `umrah-visa-fee-pakistan` | cluster | umrah visa fee Pakistan | 1116 | 800–1800 | PASS | Yes | Yes | 19 | 0 |
 | `umrah-vaccination-requirements` | cluster | umrah vaccination requirements Pakistan | 1161 | 800–1800 | PASS | Yes | Yes | 6 | 0 |
 | `how-to-perform-umrah` | pillar | how to perform umrah step by step | 2478 | 2000–3500 | PASS | Yes | Yes | 0 | 1 |
@@ -38,11 +38,11 @@
 | `umrah-for-women` | cluster | umrah for women | 1343 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
 | `ihram-rules` | cluster | ihram rules for umrah | 1277 | 800–1800 | PASS | Yes | Yes | 0 | 1 |
 | `hajj-vs-umrah` | cluster | difference between hajj and umrah | 1186 | 800–1800 | PASS | Yes | Yes | 3 | 1 |
-| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2221 | 2000–3500 | PASS | Yes | Yes | 22 | 0 |
+| `umrah-cost-from-pakistan` | pillar | umrah cost from Pakistan | 2220 | 2000–3500 | PASS | Yes | Yes | 22 | 0 |
 | `best-time-to-perform-umrah` | cluster | best time to perform umrah | 1307 | 800–1800 | PASS | Yes | Yes | 11 | 0 |
 | `what-is-included-in-umrah-package` | cluster | what is included in umrah package | 1208 | 800–1800 | PASS | Yes | Yes | 7 | 0 |
-| `umrah-packing-checklist` | cluster | umrah packing checklist | 1495 | 800–1800 | PASS | Yes | Yes | 8 | 0 |
-| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2076 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
+| `umrah-packing-checklist` | cluster | umrah packing checklist | 1498 | 800–1800 | PASS | Yes | Yes | 8 | 0 |
+| `avoid-fake-umrah-agents-pakistan` | pillar | fake umrah agents Pakistan | 2080 | 2000–3500 | PASS | Yes | Yes | 3 | 0 |
 
 ## SAR / Currency Estimate Consistency Audit
 
@@ -105,3 +105,27 @@
 | `guides/what-is-included-in-umrah-package.html` | `SAR 35 – SAR 60` | `yes` | `no` | `none` | **PASS** | Economy Meals: SAR 35–60/day/person (Registry §2) |
 | `guides/what-is-included-in-umrah-package.html` | `SAR 60 – SAR 100` | `yes` | `no` | `none` | **PASS** | Tourist SIM Card: SAR 60–100 (Registry §2) |
 | `guides/what-is-included-in-umrah-package.html` | `SAR 15 – SAR 30` | `yes` | `no` | `none` | **PASS** | Laundry Single: SAR 15–30/bag (Registry §2) |
+
+## Percentage / Ratio Claim Audit
+
+| Page | Percentage Claim | Tagged [VERIFY] | Illustrative | Wording Matched | Verdict |
+|---|---|---|---|---|---|
+| `services/10-days-umrah-package.html` | `45%` | `no` | `no` | `none` | **FAIL** |
+| `services/air-ticketing.html` | `10%` | `yes` | `no` | `none` | **PASS** |
+| `services/family-umrah-packages.html` | `10%` | `yes` | `no` | `none` | **PASS** |
+| `services/visa-assistance.html` | `70%` | `yes` | `no` | `none` | **PASS** |
+| `services/visa-assistance.html` | `80%` | `yes` | `no` | `none` | **PASS** |
+| `services/visa-assistance.html` | `63%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-cost-from-pakistan.html` | `63%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-documents-required.html` | `70%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-documents-required.html` | `80%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-documents-required.html` | `70%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-documents-required.html` | `80%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-fee-pakistan.html` | `63%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-from-pakistan.html` | `70%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-from-pakistan.html` | `80%` | `yes` | `no` | `none` | **PASS** |
+| `guides/umrah-visa-from-pakistan.html` | `63%` | `yes` | `no` | `none` | **PASS** |
+
+## Audit Errors (1)
+
+- ❌ Percentage Tagging Violation [services/10-days-umrah-package.html]: Percentage claim '45%' is untagged and lacks illustrative wording. Verdict: FAIL.

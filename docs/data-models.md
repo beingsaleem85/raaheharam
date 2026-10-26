@@ -36,7 +36,7 @@ Stores verified Lucky Draw participants. In local filesystem storage, entries ar
 | Field | Type | Nullable | Description / Rules |
 |---|---|---|---|
 | `id` | UUID / BIGSERIAL | No | Primary Key |
-| `entry_code` | VARCHAR(32) | No | Unique tracking code (e.g. `UPLD-2027-000123`) |
+| `entry_code` | VARCHAR(32) | No | Unique tracking code (e.g. `UPLD-2026-000123`) |
 | `full_name` | VARCHAR(120) | No | Participant full name (min 3 chars) |
 | `phone` | VARCHAR(24) | No | Mobile number (`03XXXXXXXXX` or `+923XXXXXXXXX`) |
 | `email` | VARCHAR(120) | No | Valid email address |
