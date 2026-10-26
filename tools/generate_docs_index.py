@@ -1,43 +1,37 @@
-#!/usr/bin/env python3
 """
-Generate Master Index docs/README.md
-
-Source hash inputs:
-- All other docs in docs/*.md (excluding README.md)
-- tools/run-checks.ps1
-- tools/prelaunch-gate.php
+Marvelous Travel Services — Documentation Index Generator
+Rewritten in Fix Round 14 with dynamic recovery pairs, header timestamps, and strict purpose descriptions.
 """
-
 import os
 import sys
 import re
-import subprocess
-import hashlib
 import glob
+import hashlib
+import subprocess
 from datetime import datetime, timezone, timedelta
 
-sys.stdout.reconfigure(encoding='utf-8')
-tz = timezone(timedelta(hours=5))
-now_str = datetime.now(tz).strftime('%Y-%m-%d %H:%M:%S PKT')
-
-workspace = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+workspace = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 docs_dir = os.path.join(workspace, "docs")
 readme_path = os.path.join(docs_dir, "README.md")
 
-# 1. Dynamically derive total suites count from tools/run-checks.ps1
+tz = timezone(timedelta(hours=5))
+now_dt = datetime.now(tz)
+now_str = now_dt.strftime('%Y-%m-%d %H:%M:%S PKT')
+
+# 1. Total suites count
 run_checks_file = os.path.join(workspace, "tools", "run-checks.ps1")
 total_suites_count = 16
 if os.path.exists(run_checks_file):
-    with open(run_checks_file, 'r', encoding='utf-8') as f:
+    with open(run_checks_file, "r", encoding="utf-8") as f:
         m = re.search(r'\$TOTAL_SUITES\s*=\s*(\d+)', f.read())
         if m:
             total_suites_count = int(m.group(1))
 
-# 2. Dynamically derive gate blockers count from tools/test-gate.php / prelaunch-gate.php
-gate_test_file = os.path.join(workspace, "tools", "test-gate.php")
+# 2. Total blockers count
 total_blockers_count = 18
-if os.path.exists(gate_test_file):
-    with open(gate_test_file, 'r', encoding='utf-8') as f:
+prelaunch_file = os.path.join(workspace, "tools", "prelaunch-gate.php")
+if os.path.exists(prelaunch_file):
+    with open(prelaunch_file, "r", encoding="utf-8") as f:
         matches = re.findall(r"'BLOCKER_[A-Z0-9_]+'\s*=>", f.read())
         if matches:
             total_blockers_count = len(matches)
@@ -45,16 +39,16 @@ if os.path.exists(gate_test_file):
 # 3. Dynamically collect pre-cleanup tags from git
 try:
     tag_proc = subprocess.run(['git', 'tag', '-l', 'pre-cleanup-r*'], cwd=workspace, capture_output=True, text=True, encoding='utf-8')
-    pre_tags = [t.strip() for t in tag_proc.stdout.splitlines() if t.strip()]
+    pre_tags = sorted([t.strip() for t in tag_proc.stdout.splitlines() if t.strip()])
     if not pre_tags:
-        pre_tags = ['pre-cleanup-r10', 'pre-cleanup-r11', 'pre-cleanup-r12']
+        pre_tags = ['pre-cleanup-r10', 'pre-cleanup-r11', 'pre-cleanup-r12', 'pre-cleanup-r13', 'pre-cleanup-r14']
 except Exception:
-    pre_tags = ['pre-cleanup-r10', 'pre-cleanup-r11', 'pre-cleanup-r12']
+    pre_tags = ['pre-cleanup-r10', 'pre-cleanup-r11', 'pre-cleanup-r12', 'pre-cleanup-r13', 'pre-cleanup-r14']
 
 pre_tags_str = ", ".join(f"`{t}`" for t in pre_tags)
 sample_recovery_tag = pre_tags[-1]
 
-# Static registry data with dynamic enrichment
+# 4. Static base documentation metadata
 doc_metadata = [
     {
         "file": "README.md",
@@ -79,18 +73,6 @@ doc_metadata = [
         "audience": "Data Auditors & Operations",
         "generator": "tools/reclassify_verify_tags.py",
         "purpose": "Tabular CSV export of all verify tags, sentences, page paths, facts, and review instructions."
-    },
-    {
-        "file": "verify-assignments.json",
-        "audience": "Automated Test Suites",
-        "generator": "tools/reclassify_verify_tags.py",
-        "purpose": "Machine-readable JSON dictionary mapping each tagged fact occurrence to sentence, action, and category."
-    },
-    {
-        "file": "verify-audit-counts.json",
-        "audience": "Pre-Launch Gate & Check Suites",
-        "generator": "tools/reclassify_verify_tags.py",
-        "purpose": "Canonical single-source-of-truth counts: total tags, distinct sentences, distinct facts, pages with tags, and pages audited."
     },
     {
         "file": "facts-registry.md",
@@ -132,7 +114,7 @@ doc_metadata = [
         "file": "content-sources.md",
         "audience": "Compliance & Regulatory Auditors",
         "generator": "Hand-authored / tested by tools/test_hand_docs.py",
-        "purpose": "Regulatory citations, Nusuk rules, Saudi Ministry decrees, 8 religious review pages, and regulatory references and unverified-fact register."
+        "purpose": "Regulatory citations, Nusuk rules, Saudi ministry decrees, the 8 religious-review pages, and the register of unverified facts."
     },
     {
         "file": "seo-keyword-map.md",
@@ -142,16 +124,16 @@ doc_metadata = [
     }
 ]
 
-# Check if summary files exist (fix12 or fix11)
-for sum_file in ["fix13-summary.md", "fix11-summary.md"]:
-    sum_path = os.path.join(docs_dir, sum_file)
-    if os.path.exists(sum_path):
-        round_num = "12" if "12" in sum_file else "11"
+# Check if active summary document exists in docs/
+for fname in sorted(os.listdir(docs_dir)):
+    m = re.match(r'fix(\d+)-summary\.md', fname)
+    if m:
+        rnum = m.group(1)
         doc_metadata.append({
-            "file": sum_file,
+            "file": fname,
             "audience": "Project Stakeholders & Code Reviewers",
             "generator": "hand-written (agent report)",
-            "purpose": f"Comprehensive report for Fix Round {round_num}: contradiction resolutions, raw command evidence, and git log history."
+            "purpose": f"Comprehensive report for Fix Round {rnum}: contradiction resolutions, raw command evidence, and git log history."
         })
         break
 
@@ -160,35 +142,63 @@ rows = []
 for item in doc_metadata:
     fpath = os.path.join(docs_dir, item["file"])
     generator_str = item["generator"]
+    time_str = ""
     
-    # Try reading file header for generator comment
-    if os.path.exists(fpath):
-        mtime = os.path.getmtime(fpath)
-        dt = datetime.fromtimestamp(mtime, tz)
-        time_str = dt.strftime('%Y-%m-%d %H:%M PKT')
-        
-        try:
-            with open(fpath, 'r', encoding='utf-8', errors='ignore') as f:
-                head = f.read(500)
-                gen_match = re.search(r'Generated by\s+([^\s]+)', head)
-                if gen_match and "generate_repetition_report" not in item["generator"]:
-                    generator_str = f"`{gen_match.group(1)}`"
-                elif not generator_str.startswith("`") and not generator_str.startswith("Hand") and not generator_str.startswith("hand"):
-                    generator_str = f"`{generator_str}`"
-        except Exception:
-            pass
+    if item["file"] == "README.md":
+        time_str = now_str[:16] + " PKT"
+    elif os.path.exists(fpath):
+        # Read header for generated timestamp
+        with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
+            head = f.read(600)
+        m_gen = re.search(r'Generated by\s+([^\s]+)\s+at\s+([0-9]{4}-[0-9]{2}-[0-9]{2}\s+[0-9]{2}:[0-9]{2})', head)
+        if m_gen:
+            gen_script = m_gen.group(1)
+            time_str = m_gen.group(2) + " PKT"
+            if "generate_repetition_report" not in item["generator"]:
+                generator_str = f"`{gen_script}`"
+            elif not generator_str.startswith("`") and not generator_str.startswith("Hand") and not generator_str.startswith("hand"):
+                generator_str = f"`{generator_str}`"
+        else:
+            # Hand-written: read git log -1 format=%cd
+            res = subprocess.run(['git', 'log', '-1', '--format=%cd', '--date=format:%Y-%m-%d %H:%M', fpath], cwd=workspace, capture_output=True, text=True, encoding='utf-8')
+            git_date = res.stdout.strip()
+            if git_date:
+                time_str = git_date + " PKT"
+            else:
+                mtime = os.path.getmtime(fpath)
+                dt = datetime.fromtimestamp(mtime, tz)
+                time_str = dt.strftime('%Y-%m-%d %H:%M PKT')
     else:
         time_str = now_str[:16] + " PKT"
-        if not generator_str.startswith("`") and not generator_str.startswith("Hand") and not generator_str.startswith("hand"):
-            generator_str = f"`{generator_str}`"
+        
+    if not generator_str.startswith("`") and not generator_str.startswith("Hand") and not generator_str.startswith("hand"):
+        generator_str = f"`{generator_str}`"
 
     rows.append(f"| [`{item['file']}`]({item['file']}) | {item['audience']} | {generator_str} | {time_str} | {item['purpose']} |")
 
 rows_block = "\n".join(rows)
 
+# Dynamic recovery pairs: for summaries that existed in an earlier tag but not in working tree
+existing_docs = set(os.listdir(docs_dir))
+recovery_pairs = []
+for r in range(10, 20):
+    sfile = f"fix{r}-summary.md"
+    if sfile in existing_docs:
+        continue
+    best_tag = None
+    for tag in reversed(pre_tags):
+        res = subprocess.run(['git', 'cat-file', '-e', f'{tag}:docs/{sfile}'], cwd=workspace, capture_output=True)
+        if res.returncode == 0:
+            best_tag = tag
+            break
+    if best_tag:
+        recovery_pairs.append((sfile, best_tag))
 
+recovery_lines = [f"- `docs/{sf}` -> `git checkout {tg} -- docs/{sf}`" for sf, tg in recovery_pairs]
+recovery_block = "\n".join(recovery_lines)
+
+# Compute README content hash
 h_idx = hashlib.sha256()
-# Exclude README.md itself and content-audit.md (which is re-generated dynamically with execution timestamp during Suite 3)
 for p in sorted(glob.glob(os.path.join(docs_dir, '*.md'))):
     if os.path.basename(p) not in ('README.md', 'content-audit.md'):
         with open(p, 'rb') as fp:
@@ -229,9 +239,7 @@ content = f"""<!-- Generated by tools/generate_docs_index.py at {now_str}. Do no
 > git checkout {sample_recovery_tag} -- docs/<filename>
 > ```
 > Archived summaries and their exact recovery tags:
-> - `docs/fix10-summary.md` -> `git checkout pre-cleanup-r11 -- docs/fix10-summary.md`
-> - `docs/fix11-summary.md` -> `git checkout pre-cleanup-r12 -- docs/fix11-summary.md`
-> - `docs/fix13-summary.md` -> `git checkout pre-cleanup-r13 -- docs/fix13-summary.md`
+{recovery_block}
 
 ---
 
@@ -248,4 +256,4 @@ All documentation and codebase assertions are continuously validated by our auto
 with open(readme_path, 'w', encoding='utf-8') as f:
     f.write(content)
 
-print(f"✓ Generated {readme_path} successfully.")
+print(f"Generated {readme_path} successfully.")
