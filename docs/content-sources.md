@@ -1,4 +1,4 @@
-# Marvelous Travel Services — Verified Content Sources & Regulatory References
+# Marvelous Travel Services — Content Sources & Regulatory References
 
 > **Audit & Fact Verification Record**  
 > **Last edited:** 2026-10-26T09:32:00+05:00 (Asia/Karachi / UTC+05:00)  

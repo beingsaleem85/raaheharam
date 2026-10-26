@@ -48,6 +48,8 @@ def test_hand_docs():
         # Check 'Last edited:' in header
         if 'Last edited:' not in cs_text:
             errors.append("docs/content-sources.md header is missing 'Last edited:'.")
+        if re.search(r'^#\s+.*Verified.*Content Sources', cs_text, re.MULTILINE):
+            errors.append("docs/content-sources.md title must not contain the word 'Verified'.")
 
         # Check stale phrase is absent
         if 'indicated as `Rs. ___` or `SAR ___`' in cs_text or 'indicated as Rs. ___ or SAR ___' in cs_text:
