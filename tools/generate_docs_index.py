@@ -188,8 +188,9 @@ rows_block = "\n".join(rows)
 
 
 h_idx = hashlib.sha256()
+# Exclude README.md itself and content-audit.md (which is re-generated dynamically with execution timestamp during Suite 3)
 for p in sorted(glob.glob(os.path.join(docs_dir, '*.md'))):
-    if os.path.basename(p) != 'README.md':
+    if os.path.basename(p) not in ('README.md', 'content-audit.md'):
         with open(p, 'rb') as fp:
             h_idx.update(fp.read())
 for p in [run_checks_file, os.path.join(workspace, "tools", "prelaunch-gate.php")]:
