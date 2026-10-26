@@ -1,6 +1,31 @@
 # Marvelous Travel Services — Master Automated Quality & Regression Runner
 $ErrorActionPreference = "Stop"
 
+# Guard: Refuse to start if another run-checks process or conflicting port listeners are active
+$conflictingPorts = @(8001, 8085, 8086, 8087)
+$activeListeners = @()
+$netstatOut = netstat -ano
+foreach ($port in $conflictingPorts) {
+    if ($netstatOut -match "127\.0\.0\.1:$port\s+.*LISTENING") {
+        $activeListeners += $port
+    }
+}
+if ($activeListeners.Count -gt 0) {
+    Write-Host ("ERROR: Conflicting port listener(s) active on port(s): " + ($activeListeners -join ', ') + ". Aborting run-checks.")
+    exit 1
+}
+
+$currentPid = $PID
+$myParentPid = (Get-CimInstance Win32_Process -Filter "ProcessId = $currentPid" -ErrorAction SilentlyContinue).ParentProcessId
+$otherRunners = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue | Where-Object {
+    $_.ProcessId -ne $currentPid -and $_.ProcessId -ne $myParentPid -and $_.CommandLine -match "run-checks\.ps1"
+}
+if ($otherRunners) {
+    $rPids = ($otherRunners | ForEach-Object { $_.ProcessId }) -join ', '
+    Write-Host ("ERROR: Another run-checks.ps1 process is already running (PID: " + $rPids + "). Aborting.")
+    exit 1
+}
+
 $phpPath = "D:\xamp\php\php.exe"
 if (!(Test-Path $phpPath)) {
     $phpPath = "php"
