@@ -50,6 +50,11 @@ def test_hand_docs():
             errors.append("docs/content-sources.md header is missing 'Last edited:'.")
         if re.search(r'^#\s+.*Verified.*Content Sources', cs_text, re.MULTILINE):
             errors.append("docs/content-sources.md title must not contain the word 'Verified'.")
+        # Check prohibited verified sources phrases (Finding K8)
+        if re.search(r'with\s+verified\s+sources', cs_text, re.IGNORECASE):
+            errors.append("docs/content-sources.md contains prohibited claim 'with verified sources'.")
+        if re.search(r'verified\s+sources', cs_text, re.IGNORECASE):
+            errors.append("docs/content-sources.md contains prohibited claim 'verified sources'.")
 
         # Check stale phrase is absent
         if 'indicated as `Rs. ___` or `SAR ___`' in cs_text or 'indicated as Rs. ___ or SAR ___' in cs_text:
