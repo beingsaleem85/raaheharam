@@ -210,9 +210,10 @@ There are **8 pages** containing fiqhi rulings tagged for scholarly alignment (`
 
 Complete and verify each item before or immediately upon switching domain DNS live:
 
-| Operational Check | Target / Command | Pass Criteria |
+| Operational Check | Target / Command | Suggested Targets / Pass Criteria |
 |---|---|---|
-| **Lighthouse Audit on Live Host** | Mobile & Desktop audit on live domain | Performance >= 90, Accessibility >= 95, Best Practices = 100, SEO = 100 |
+| **Lighthouse Audit on Live Host** | Mobile & Desktop audit on live domain | Suggested targets: Performance >= 90, Accessibility >= 95, Best Practices = 100, SEO = 100 |
+| **Internal & External Link Crawl** | Run `python tools/check_external_links.py` & crawl `sitemap.xml` | Confirm all sitemap routes and external regulatory links return HTTP 200 (zero broken links) |
 | **HTTP to HTTPS Redirection** | `curl -IL http://your-live-domain.com` | Strict 301 redirect to `https://` with valid SSL certificate |
 | **Storage & Admin Files Protection** | `curl -I https://your-live-domain.com/storage/data/admin_users.json` | Must return `403 Forbidden` or `404 Not Found` (never 200 OK) |
 | **Email Logo Absolute URL** | Inspect `logo_email` in `site-content.json` / welcome email test | Must be public HTTPS URL (`https://.../assets/img/logo.svg`), not `localhost` or `127.0.0.1` |

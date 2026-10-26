@@ -1,8 +1,8 @@
 # Marvelous Travel Services — Verified Content Sources & Regulatory References
 
 > **Audit & Fact Verification Record**  
-> **Verification Date:** 2026-10-26T02:15:00+05:00 (FIX ROUND 11 Reconciliation Pass)  
-> **Verification Method:** Hybrid Review — Official health rules confirmed by reviewer's verified analysis; secondary news and commercial reports ground-checked via search; no direct PDF or article GET fetching was logged in this session.
+> **Last edited:** 2026-10-26T09:32:00+05:00 (Asia/Karachi / UTC+05:00)  
+> **Facts last verified:** by the reviewer's own earlier fetch (not re-verified in this round). The owner must confirm every item before launch.
 
 ---
 
@@ -34,11 +34,11 @@ The following regulatory updates were reported across secondary news agencies, i
 - **Current Operational Reality:** Conflicting / Evolving across circulars. Pages must state: *"Entry window and stay length have changed more than once; recent reports indicate 30 days from issuance to enter and up to 90 days stay after entry `[VERIFY]` — check the dates printed on your visa."* Never assert flat "90 days from issuance" as an absolute fact. Status: `verify`.
 
 ### 2.2 Visa Health Insurance Fee Reduction & Tagged SAR Estimates
-All secondary SAR estimates (e.g. visa fee component estimates, transport estimates) are tagged with <span class="verify">[VERIFY]</span> in accordance with Registry Section 2.
+All secondary SAR estimates (e.g. visa fee component estimates, transport estimates) are tagged with `<span class="verify">[VERIFY]</span>` in accordance with Registry §2.
 
 - **Source:** *Gulf News (20 June 2024 — reporting Ministry of Hajj and Umrah announcements):* Reported that mandatory health insurance for foreign Umrah pilgrims was reduced by **63%** (reported from SR 235 down to SR 87).
 - **Status:** `verify` (Reported secondary figure; not official gazette text).
-- **Page Implementation:** Historical fixed totals ("SAR 80–110" and "SAR 390–425") are removed. Component names are preserved and tagged with `<span class="verify">[VERIFY]</span>` with amounts indicated as `Rs. ___` or `SAR ___`.
+- **Page Implementation:** Historical fixed totals ("SAR 80–110" and "SAR 390–425") are removed. Component names are preserved and tagged with `<span class="verify">[VERIFY]</span>` with amounts tagged as explicit verifiable estimates in accordance with Registry §2.
 
 ### 2.3 Multiple-Entry 1-Year Tourist / Umrah Visa
 - **Secondary Reports:** Gulf News & Saudi Ministry of Hajj & Umrah releases (July 2026).

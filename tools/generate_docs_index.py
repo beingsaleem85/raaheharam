@@ -2,12 +2,15 @@
 """
 Generate Master Index docs/README.md
 Dynamically inspects documents for header comments, generators, and PKT mtimes.
+Dynamically derives suite count from tools/run-checks.ps1, blockers count from tools/prelaunch-gate.php,
+and lists all pre-cleanup tags from git.
 Uses purely relative markdown links without file:///.
 """
 
 import os
 import sys
 import re
+import subprocess
 from datetime import datetime, timezone, timedelta
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -17,6 +20,36 @@ now_str = datetime.now(tz).strftime('%Y-%m-%d %H:%M:%S PKT')
 workspace = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 docs_dir = os.path.join(workspace, "docs")
 readme_path = os.path.join(docs_dir, "README.md")
+
+# 1. Dynamically derive total suites count from tools/run-checks.ps1
+run_checks_file = os.path.join(workspace, "tools", "run-checks.ps1")
+total_suites_count = 16
+if os.path.exists(run_checks_file):
+    with open(run_checks_file, 'r', encoding='utf-8') as f:
+        m = re.search(r'\$TOTAL_SUITES\s*=\s*(\d+)', f.read())
+        if m:
+            total_suites_count = int(m.group(1))
+
+# 2. Dynamically derive gate blockers count from tools/test-gate.php / prelaunch-gate.php
+gate_test_file = os.path.join(workspace, "tools", "test-gate.php")
+total_blockers_count = 18
+if os.path.exists(gate_test_file):
+    with open(gate_test_file, 'r', encoding='utf-8') as f:
+        matches = re.findall(r"'BLOCKER_[A-Z0-9_]+'\s*=>", f.read())
+        if matches:
+            total_blockers_count = len(matches)
+
+# 3. Dynamically collect pre-cleanup tags from git
+try:
+    tag_proc = subprocess.run(['git', 'tag', '-l', 'pre-cleanup-r*'], cwd=workspace, capture_output=True, text=True, encoding='utf-8')
+    pre_tags = [t.strip() for t in tag_proc.stdout.splitlines() if t.strip()]
+    if not pre_tags:
+        pre_tags = ['pre-cleanup-r10', 'pre-cleanup-r11', 'pre-cleanup-r12']
+except Exception:
+    pre_tags = ['pre-cleanup-r10', 'pre-cleanup-r11', 'pre-cleanup-r12']
+
+pre_tags_str = ", ".join(f"`{t}`" for t in pre_tags)
+sample_recovery_tag = pre_tags[-1]
 
 # Static registry data with dynamic enrichment
 doc_metadata = [
@@ -36,7 +69,7 @@ doc_metadata = [
         "file": "owner-verify-list.md",
         "audience": "Business Owner & Operations",
         "generator": "tools/reclassify_verify_tags.py",
-        "purpose": "Itemized human-review document grouping all 242 verify tags by canonical fact ID with >=8-word fact-specific verification actions."
+        "purpose": "Itemized human-review document grouping all verify tags by canonical fact ID with >=8-word fact-specific verification actions."
     },
     {
         "file": "verify-review.csv",
@@ -78,7 +111,7 @@ doc_metadata = [
         "file": "content-audit.md",
         "audience": "SEO & Content Quality Auditors",
         "generator": "tools/content-audit.php",
-        "purpose": "Complete metrics on all 29 public bodies: word counts, keyword densities, cross-links, readability, and SAR/currency audit table."
+        "purpose": "Complete metrics on all 29 public bodies: word counts, keyword densities, cross-links, readability, percentage audits, and SAR/currency audit table."
     },
     {
         "file": "repetition-report.md",
@@ -89,32 +122,32 @@ doc_metadata = [
     {
         "file": "data-models.md",
         "audience": "Developers & Architects",
-        "generator": "Hand-authored / tools/test_data_models_doc.py",
+        "generator": "Hand-authored / tested by tools/test_data_models_doc.py",
         "purpose": "Storage schema definitions for admin_users.json, lucky_draw_entries.json, contact_messages.json, counters.json, versions, bodies, and site-content.json."
     },
     {
         "file": "content-sources.md",
         "audience": "Compliance & Regulatory Auditors",
-        "generator": "Hand-authored / Verified",
+        "generator": "Hand-authored / tested by tools/test_hand_docs.py",
         "purpose": "Regulatory citations, Nusuk rules, Saudi Ministry decrees, 8 religious review pages, and verified baseline parameters."
     },
     {
         "file": "seo-keyword-map.md",
         "audience": "SEO Specialists & Marketing",
-        "generator": "Hand-authored / Verified",
+        "generator": "Hand-authored / tested by tools/test_hand_docs.py",
         "purpose": "Pakistan-level countrywide keyword architecture, target pillars, clusters, and search intent mappings synchronized with seo_year."
     }
 ]
 
-# Check if summary files exist (fix10 or fix11)
-for sum_file in ["fix11-summary.md", "fix10-summary.md"]:
+# Check if summary files exist (fix12 or fix11)
+for sum_file in ["fix12-summary.md", "fix11-summary.md"]:
     sum_path = os.path.join(docs_dir, sum_file)
     if os.path.exists(sum_path):
-        round_num = "11" if "11" in sum_file else "10"
+        round_num = "12" if "12" in sum_file else "11"
         doc_metadata.append({
             "file": sum_file,
             "audience": "Project Stakeholders & Code Reviewers",
-            "generator": f"docs/{sum_file}",
+            "generator": "hand-written (agent report)",
             "purpose": f"Comprehensive report for Fix Round {round_num}: contradiction resolutions, raw command evidence, and git log history."
         })
         break
@@ -137,13 +170,13 @@ for item in doc_metadata:
                 gen_match = re.search(r'Generated by\s+([^\s]+)', head)
                 if gen_match and "generate_repetition_report" not in item["generator"]:
                     generator_str = f"`{gen_match.group(1)}`"
-                elif not generator_str.startswith("`") and not generator_str.startswith("Hand"):
+                elif not generator_str.startswith("`") and not generator_str.startswith("Hand") and not generator_str.startswith("hand"):
                     generator_str = f"`{generator_str}`"
         except Exception:
             pass
     else:
         time_str = now_str[:16] + " PKT"
-        if not generator_str.startswith("`") and not generator_str.startswith("Hand"):
+        if not generator_str.startswith("`") and not generator_str.startswith("Hand") and not generator_str.startswith("hand"):
             generator_str = f"`{generator_str}`"
 
     rows.append(f"| [`{item['file']}`]({item['file']}) | {item['audience']} | {generator_str} | {time_str} | {item['purpose']} |")
@@ -170,22 +203,25 @@ content = f"""<!-- Generated by tools/generate_docs_index.py at {now_str}. Do no
 ## 2. Historical & Archived Documents Recovery Note
 
 > [!NOTE]
-> Older rounds' audit summaries (`fix2-summary.md` through `fix9-summary.md`), transitional checkpoint reports (`round9-checkpoint.md`), and historical phase milestone logs (`phase1-verification.md` through `phase6-verification.md`) were pruned from the active tree during Round 10 cleanup to ensure documentation integrity and prevent stale contradictory metrics.
+> Older rounds' audit summaries (`fix2-summary.md` through `fix10-summary.md`), transitional checkpoint reports (`round9-checkpoint.md`), and historical phase milestone logs (`phase1-verification.md` through `phase6-verification.md`) were pruned from the active tree during cleanup passes to ensure documentation integrity and prevent stale contradictory metrics.
+>
+> **Available Recovery Tags:** {pre_tags_str}
 >
 > **To recover any archived documentation file:**
 > ```bash
-> git checkout pre-cleanup-r10 -- docs/<filename>
+> git checkout {sample_recovery_tag} -- docs/<filename>
 > ```
-> For example: `git checkout pre-cleanup-r10 -- docs/fix9-summary.md`
+> For example: `git checkout {sample_recovery_tag} -- docs/fix10-summary.md`
 
 ---
 
 ## 3. Automated Check & Test Harness Entrypoints
 
 All documentation and codebase assertions are continuously validated by our automated test suites:
-- **Master Automated Check Suite:** `powershell -ExecutionPolicy Bypass -File tools/run-checks.ps1` (15 comprehensive suites).
-- **Pre-Launch Gate Enforcer:** `php tools/prelaunch-gate.php` (blocks release until all 18 launch actions are satisfied).
+- **Master Automated Check Suite:** `powershell -ExecutionPolicy Bypass -File tools/run-checks.ps1` ({total_suites_count} comprehensive suites).
+- **Pre-Launch Gate Enforcer:** `php tools/prelaunch-gate.php` (blocks release until all {total_blockers_count} launch actions are satisfied).
 - **Documentation Staleness Suite:** `python tools/test_generated_docs_staleness.py` (guarantees documentation matches content stores).
+- **Hand-Written Documentation Truth Suite:** `python tools/test_hand_docs.py` (guarantees hand-written docs match repository data).
 - **Admin Provisioning Suite:** `python tools/test_admin_provisioning_routes.py` (verifies Route A and Route B in isolated environments).
 """
 

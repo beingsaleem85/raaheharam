@@ -10,7 +10,7 @@ Write-Host "=========================================================="
 Write-Host "  MTS Autonomous Master Verification Runner"
 Write-Host "=========================================================="
 
-$TOTAL_SUITES = 15
+$TOTAL_SUITES = 16
 
 # 1. PHP Linting across all PHP files
 Write-Host "[1/$TOTAL_SUITES] Running PHP Syntax Check (php -l)..."
@@ -184,6 +184,14 @@ try {
     python tools/lint_docs.py
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Documentation linter failed."
+        exit 1
+    }
+
+    # 16. Hand-Written Documentation Truth & Store Synchronization Suite
+    Write-Host "[16/$TOTAL_SUITES] Running Hand-Written Documentation Truth Suite..."
+    python tools/test_hand_docs.py
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "Hand-written documentation truth suite failed."
         exit 1
     }
 } finally {

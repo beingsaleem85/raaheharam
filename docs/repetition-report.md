@@ -1,6 +1,6 @@
 # Marvelous Travel Services — Content Repetition & Structural Uniqueness Report
 
-**Execution Timestamp:** 2026-10-26 02:28:44 (PKT / UTC+05:00)
+**Execution Timestamp:** 2026-10-26 09:39:34 (PKT / UTC+05:00)
 **Total Content Files Analyzed:** 29 (15 Services + 14 Guides)
 **Peak 5-Gram Service Pair Similarity:** `3.29%` (services/10-days-umrah-package.html vs services/15-days-umrah-package.html)
 **Peak 5-Gram Guide Pair Similarity:** `2.75%` (guides/umrah-visa-fee-pakistan.html vs guides/umrah-visa-from-pakistan.html)
@@ -59,16 +59,16 @@
 
 | # | Pair 1 | Pair 2 | 5-Gram Similarity | Shared 5-Grams | Total Union |
 |---|---|---|:---:|:---:|:---:|
-| 1 | `guides/umrah-visa-fee-pakistan.html` | `guides/umrah-visa-from-pakistan.html` | **2.75%** | 99 | 3599 |
-| 2 | `guides/umrah-visa-documents-required.html` | `guides/umrah-visa-from-pakistan.html` | **2.68%** | 98 | 3650 |
-| 3 | `guides/umrah-vaccination-requirements.html` | `guides/umrah-visa-from-pakistan.html` | **1.54%** | 57 | 3703 |
+| 1 | `guides/umrah-visa-fee-pakistan.html` | `guides/umrah-visa-from-pakistan.html` | **2.75%** | 99 | 3602 |
+| 2 | `guides/umrah-visa-documents-required.html` | `guides/umrah-visa-from-pakistan.html` | **2.68%** | 98 | 3654 |
+| 3 | `guides/umrah-vaccination-requirements.html` | `guides/umrah-visa-from-pakistan.html` | **1.54%** | 57 | 3706 |
 | 4 | `guides/how-to-perform-umrah.html` | `guides/umrah-ka-tareeqa.html` | **1.18%** | 47 | 3970 |
-| 5 | `guides/umrah-cost-from-pakistan.html` | `guides/umrah-visa-fee-pakistan.html` | **1.17%** | 40 | 3413 |
-| 6 | `guides/hajj-vs-umrah.html` | `guides/umrah-visa-from-pakistan.html` | **1.07%** | 40 | 3752 |
-| 7 | `guides/umrah-cost-from-pakistan.html` | `guides/what-is-included-in-umrah-package.html` | **0.98%** | 35 | 3568 |
-| 8 | `guides/ihram-rules.html` | `guides/umrah-packing-checklist.html` | **0.85%** | 24 | 2839 |
+| 5 | `guides/umrah-cost-from-pakistan.html` | `guides/umrah-visa-fee-pakistan.html` | **1.17%** | 40 | 3409 |
+| 6 | `guides/hajj-vs-umrah.html` | `guides/umrah-visa-from-pakistan.html` | **1.07%** | 40 | 3755 |
+| 7 | `guides/umrah-cost-from-pakistan.html` | `guides/what-is-included-in-umrah-package.html` | **0.98%** | 35 | 3564 |
+| 8 | `guides/ihram-rules.html` | `guides/umrah-packing-checklist.html` | **0.84%** | 24 | 2842 |
 | 9 | `guides/how-to-perform-umrah.html` | `guides/ihram-rules.html` | **0.81%** | 31 | 3827 |
-| 10 | `guides/umrah-for-women.html` | `guides/umrah-visa-from-pakistan.html` | **0.76%** | 30 | 3922 |
+| 10 | `guides/umrah-for-women.html` | `guides/umrah-visa-from-pakistan.html` | **0.76%** | 30 | 3925 |
 
 ## 5. Top Repeated Sentences (>= 8 Words)
 

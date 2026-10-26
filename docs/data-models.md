@@ -2,6 +2,9 @@
 
 > This document defines all data structures, entity schemas, file stores, and storage conventions used across the website, API, and administrative system.
 
+> [!NOTE]
+> **Production layout:** storage/ sits at the zip root, outside public_html/. Paths below are written for local development (public_html/storage/).
+
 ---
 
 ## 1. Storage Overview & Filesystem Layout
