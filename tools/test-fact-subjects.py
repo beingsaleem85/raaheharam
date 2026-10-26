@@ -239,7 +239,7 @@ def check_fact_subjects():
                     'reason': f"Multiple facts share the exact same action text: {fids}"
                 })
 
-    # Verification of doc freshness (owner-verify-list.md must NOT be older than any body file)
+    # Verification of doc freshness (owner-verify-list.md source-hash must match current bodies)
     verify_list_path = os.path.join(root, 'docs/owner-verify-list.md')
     if not os.path.exists(verify_list_path):
         violations.append({
@@ -249,14 +249,38 @@ def check_fact_subjects():
             'reason': "Missing docs/owner-verify-list.md"
         })
     else:
-        list_mtime = os.path.getmtime(verify_list_path)
-        # Allow 2 second margin for filesystem resolution
-        if list_mtime < (newest_body_mtime - 2.0):
+        import hashlib
+        h = hashlib.sha256()
+        for p in sorted(glob.glob(os.path.join(root, 'public_html/storage/content/bodies/*/*.html'))):
+            with open(p, 'rb') as fp:
+                h.update(fp.read())
+        sc_p = os.path.join(root, 'public_html/storage/content/site-content.json')
+        if os.path.exists(sc_p):
+            with open(sc_p, 'rb') as fp:
+                h.update(fp.read())
+        expected_hash = h.hexdigest()
+        
+        with open(verify_list_path, 'r', encoding='utf-8') as fp:
+            head = [fp.readline() for _ in range(5)]
+        doc_hash = None
+        for line in head:
+            m = re.search(r'<!--\s*source-hash:\s*([a-fA-F0-9]{64})\s*-->', line)
+            if m:
+                doc_hash = m.group(1).lower()
+                break
+        if not doc_hash:
+            violations.append({
+                'file': 'docs/owner-verify-list.md',
+                'fact_id': 'NO_HASH',
+                'sentence': '',
+                'reason': "docs/owner-verify-list.md missing '<!-- source-hash: <sha256> -->'. Must regenerate."
+            })
+        elif doc_hash != expected_hash:
             violations.append({
                 'file': 'docs/owner-verify-list.md',
                 'fact_id': 'STALE_DOC',
                 'sentence': '',
-                'reason': f"docs/owner-verify-list.md is older than newest body file (list: {list_mtime}, body: {newest_body_mtime}). Must regenerate."
+                'reason': f"docs/owner-verify-list.md source-hash ({doc_hash[:12]}...) != expected ({expected_hash[:12]}...). Must regenerate."
             })
 
     print("======================================================================")
