@@ -1,5 +1,37 @@
 <?php
 require_once __DIR__ . '/tool-bootstrap.php';
+
+// Global process tree cleanup handler
+$activeProcs = [];
+register_shutdown_function(function() {
+    global $activeProcs, $baseTemp;
+    foreach ($activeProcs as $p) {
+        if (is_resource($p)) {
+            $st = proc_get_status($p);
+            if (!empty($st['pid']) && strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+                exec("taskkill /F /T /PID " . (int)$st['pid'] . " 2>&1");
+            }
+            @proc_terminate($p);
+            @proc_close($p);
+        }
+    }
+    if (!empty($baseTemp) && is_dir($baseTemp)) {
+        cleanDir($baseTemp);
+    }
+});
+
+function waitForPort(int $port, float $timeout = 20.0): bool {
+    $start = microtime(true);
+    while (microtime(true) - $start < $timeout) {
+        $fp = @fsockopen('127.0.0.1', $port, $errno, $errstr, 0.25);
+        if ($fp) {
+            fclose($fp);
+            return true;
+        }
+        usleep(250000);
+    }
+    return false;
+}
 /**
  * Marvelous Travel Services — Apache Option A Deployment & Layout Verification
  * 
@@ -160,7 +192,11 @@ echo "  TEST 2A: APACHE WITH AllowOverride All (port 8086)\n";
 echo "======================================================================\n";
 $procAll = proc_open("\"{$apacheExe}\" -f \"{$confAllPath}\"", [0 => ['pipe', 'r'], 1 => ['file', $baseTemp . '/apache_all.log', 'a'], 2 => ['file', $baseTemp . '/apache_all.log', 'a']], $pipesAll);
 if (isset($pipesAll[0])) fclose($pipesAll[0]);
-sleep(2);
+$activeProcs['all'] = $procAll;
+if (!waitForPort(8086, 20.0)) {
+    echo "ERROR: Apache on port 8086 failed to become ready within 20s.\n";
+    exit(1);
+}
 
 // (a) Public Routes Status
 $publicRoutes = [
@@ -379,9 +415,16 @@ echo "  Media Upload: HTTP {$codeUp} (Saved to public_html/assets/img/: " . ($up
 
 curl_close($chAdm);
 
-proc_terminate($procAll);
-proc_close($procAll);
-sleep(1);
+if (isset($procAll) && is_resource($procAll)) {
+    $st = proc_get_status($procAll);
+    if (!empty($st['pid']) && strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+        exec("taskkill /F /T /PID " . (int)$st['pid'] . " 2>&1");
+    }
+    proc_terminate($procAll);
+    proc_close($procAll);
+    unset($activeProcs['all']);
+}
+usleep(400000);
 
 // =====================================================================
 // TEST 2B: APACHE WITH AllowOverride None (port 8087) (.htaccess IGNORED)
@@ -395,7 +438,11 @@ echo "  TEST 2B: APACHE WITH AllowOverride None (port 8087) — .htaccess DISABL
 echo "======================================================================\n";
 $procNone = proc_open("\"{$apacheExe}\" -f \"{$confNonePath}\"", [0 => ['pipe', 'r'], 1 => ['file', $baseTemp . '/apache_none.log', 'a'], 2 => ['file', $baseTemp . '/apache_none.log', 'a']], $pipesNone);
 if (isset($pipesNone[0])) fclose($pipesNone[0]);
-sleep(2);
+$activeProcs['none'] = $procNone;
+if (!waitForPort(8087, 20.0)) {
+    echo "ERROR: Apache on port 8087 failed to become ready within 20s.\n";
+    exit(1);
+}
 
 // (a) Public Root Status
 $rootRes = curlGet("http://127.0.0.1:8087/");
@@ -432,9 +479,16 @@ foreach ($phpScripts as $path) {
     if ($hasSource) exit(1);
 }
 
-proc_terminate($procNone);
-proc_close($procNone);
-sleep(1);
+if (isset($procNone) && is_resource($procNone)) {
+    $st = proc_get_status($procNone);
+    if (!empty($st['pid']) && strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+        exec("taskkill /F /T /PID " . (int)$st['pid'] . " 2>&1");
+    }
+    proc_terminate($procNone);
+    proc_close($procNone);
+    unset($activeProcs['none']);
+}
+usleep(400000);
 
 cleanDir($baseTemp);
 

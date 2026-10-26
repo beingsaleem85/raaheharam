@@ -200,7 +200,7 @@ recovery_block = "\n".join(recovery_lines)
 # Compute README content hash
 h_idx = hashlib.sha256()
 for p in sorted(glob.glob(os.path.join(docs_dir, '*.md'))):
-    if os.path.basename(p) not in ('README.md', 'content-audit.md'):
+    if os.path.basename(p) not in ('README.md', 'content-audit.md', 'repetition-report.md'):
         with open(p, 'rb') as fp:
             h_idx.update(fp.read())
 for p in [run_checks_file, os.path.join(workspace, "tools", "prelaunch-gate.php")]:

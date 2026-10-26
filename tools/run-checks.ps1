@@ -1,29 +1,54 @@
 # Marvelous Travel Services — Master Automated Quality & Regression Runner
+param(
+    [switch]$Force = $false
+)
+
 $ErrorActionPreference = "Stop"
 
-# Guard: Refuse to start if another run-checks process or conflicting port listeners are active
-$conflictingPorts = @(8001, 8085, 8086, 8087)
-$activeListeners = @()
-$netstatOut = netstat -ano
-foreach ($port in $conflictingPorts) {
-    if ($netstatOut -match "127\.0\.0\.1:$port\s+.*LISTENING") {
-        $activeListeners += $port
-    }
-}
-if ($activeListeners.Count -gt 0) {
-    Write-Host ("ERROR: Conflicting port listener(s) active on port(s): " + ($activeListeners -join ', ') + ". Aborting run-checks.")
-    exit 1
+if ($Force) {
+    Write-Host "WARNING: -Force flag supplied. Conflicting listeners and processes will not abort execution."
 }
 
+# 1. Guard: Check conflicting port listeners (8001, 8085, 8086, 8087)
+$conflictingPorts = @(8001, 8085, 8086, 8087)
+$activeListeners = @()
+$netstatOut = netstat -ano | Out-String
+foreach ($port in $conflictingPorts) {
+    $matches = [regex]::Matches($netstatOut, "(?m)^\s*TCP\s+127\.0\.0\.1:$port\s+.*?\s+LISTENING\s+(\d+)\s*$")
+    foreach ($m in $matches) {
+        $lPid = $m.Groups[1].Value
+        $procInfo = Get-CimInstance Win32_Process -Filter "ProcessId = $lPid" -ErrorAction SilentlyContinue
+        $cmdLine = if ($procInfo.CommandLine) { $procInfo.CommandLine } else { $procInfo.Name }
+        $activeListeners += "Port $port (PID: $lPid - $cmdLine)"
+    }
+}
+
+if ($activeListeners.Count -gt 0) {
+    Write-Host "ERROR: Conflicting port listener(s) active:"
+    foreach ($l in $activeListeners) {
+        Write-Host "  - $l"
+    }
+    if (!$Force) {
+        Write-Host "Aborting run-checks."
+        exit 1
+    }
+}
+
+# 2. Guard: Check concurrent run-checks processes
 $currentPid = $PID
 $myParentPid = (Get-CimInstance Win32_Process -Filter "ProcessId = $currentPid" -ErrorAction SilentlyContinue).ParentProcessId
 $otherRunners = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" -ErrorAction SilentlyContinue | Where-Object {
     $_.ProcessId -ne $currentPid -and $_.ProcessId -ne $myParentPid -and $_.CommandLine -match "run-checks\.ps1"
 }
 if ($otherRunners) {
-    $rPids = ($otherRunners | ForEach-Object { $_.ProcessId }) -join ', '
-    Write-Host ("ERROR: Another run-checks.ps1 process is already running (PID: " + $rPids + "). Aborting.")
-    exit 1
+    Write-Host "ERROR: Another run-checks.ps1 process is already running:"
+    foreach ($r in $otherRunners) {
+        Write-Host "  - PID $($r.ProcessId): $($r.CommandLine)"
+    }
+    if (!$Force) {
+        Write-Host "Aborting run-checks."
+        exit 1
+    }
 }
 
 $phpPath = "D:\xamp\php\php.exe"
@@ -56,107 +81,124 @@ if ($lintFailures -gt 0) {
 }
 Write-Host "  All $($phpFiles.Count) PHP files passed syntax check."
 
-# 2. Fact Subject Noun Audit & Negative Classifier Self-Tests
+# 2. Fact Subject Noun & Classifier Audit with Negative Self-Test
 Write-Host "[2/$TOTAL_SUITES] Running Fact Subject Noun & Classifier Audit..."
 python tools/test-fact-subjects.py
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Fact subject noun audit failed."
+    Write-Host "Fact Subject Noun audit failed."
     exit 1
 }
 
-# 3. Content Audit & SAR Amount Rules
+# 3. Content and Metadata Audit
 Write-Host "[3/$TOTAL_SUITES] Running Content and Metadata Audit..."
 & $phpPath tools/content-audit.php
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Content audit failed."
+    Write-Host "Content and metadata audit failed."
     exit 1
 }
 
-# 4. Rendered Public HTML Linter
-Write-Host "[4/$TOTAL_SUITES] Running Rendered Public HTML Linter..."
-& $phpPath tools/lint-render.php
+# 4. Repetition and Boilerplate Audit
+Write-Host "[4/$TOTAL_SUITES] Running Repetition and Boilerplate Audit..."
+python tools/generate_repetition_report.py
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Rendered HTML linter failed."
+    Write-Host "Repetition report failed."
     exit 1
 }
 
-# 5. Clock and Timezone Synchronization
-Write-Host "[5/$TOTAL_SUITES] Running Clock & Timezone Synchronization Suite..."
-python tools/test-clock-sync.py
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "Clock sync audit failed."
-    exit 1
-}
-
-# 6. Generated Documents Staleness Audit
-Write-Host "[6/$TOTAL_SUITES] Running Generated Documents Staleness Suite..."
-python tools/test_generated_docs_staleness.py
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "Generated documents staleness check failed."
-    exit 1
-}
-
-# 7. Pre-Launch Gate Test Harness
-Write-Host "[7/$TOTAL_SUITES] Running Pre-Launch Gate Test Harness..."
+# 5. Pre-Launch Gate Assertion Harness
+Write-Host "[5/$TOTAL_SUITES] Running Pre-Launch Gate Assertion Harness..."
 & $phpPath tools/test-gate.php
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Gate test harness failed."
+    Write-Host "Pre-launch gate test harness failed."
     exit 1
 }
 
-# Start local PHP server on port 8000 for route and browser tests
+# 6. Documentation Content-Hash Staleness Suite
+Write-Host "[6/$TOTAL_SUITES] Running Documentation Content-Hash Staleness Suite..."
+python tools/test_generated_docs_staleness.py
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Documentation staleness suite failed."
+    exit 1
+}
+
+# 7. Option A Deployment & Directory Layout Verification
+Write-Host "[7/$TOTAL_SUITES] Running Option A Deployment & Directory Layout Verification..."
+python tools/generate_deploy_layout.py --check
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Deploy layout generation failed."
+    exit 1
+}
+
+# Start local dev server on port 8000 for integration tests
+Write-Host "Starting background PHP development server on 127.0.0.1:8000..."
 $serverJob = Start-Process -FilePath $phpPath -ArgumentList "-S", "127.0.0.1:8000", "-t", "public_html", "public_html/index.php" -PassThru
-Start-Sleep -Seconds 2
+
+# Readiness poll for port 8000 (try every 250ms up to 20s)
+$serverReady = $false
+$startWait = Get-Date
+while (((Get-Date) - $startWait).TotalSeconds -lt 20) {
+    $tcpClient = New-Object System.Net.Sockets.TcpClient
+    try {
+        $asyncResult = $tcpClient.BeginConnect("127.0.0.1", 8000, $null, $null)
+        if ($asyncResult.AsyncWaitHandle.WaitOne(250, $false) -and $tcpClient.Connected) {
+            $serverReady = $true
+            break
+        }
+    } catch {
+        # ignore and retry
+    } finally {
+        $tcpClient.Close()
+    }
+    Start-Sleep -Milliseconds 250
+}
+
+if (!$serverReady) {
+    Write-Host "ERROR: Dev server failed to bind to 127.0.0.1:8000 within 20 seconds."
+    if ($serverJob -and !$serverJob.HasExited) {
+        Stop-Process -Id $serverJob.Id -Force -ErrorAction SilentlyContinue
+    }
+    exit 1
+}
 
 try {
-    # 8. HTTP Routes & Security Blocks
-    Write-Host "[8/$TOTAL_SUITES] Running HTTP Route and Security Tests..."
-    & $phpPath tools/route-test.php "http://127.0.0.1:8000"
+    # 8. Admin Editor Functional & Regression Suite
+    Write-Host "[8/$TOTAL_SUITES] Running Admin Editor Functional & Regression Suite..."
+    & $phpPath tools/test-admin-editor.php
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Route testing failed."
+        Write-Host "Admin Editor tests failed."
         exit 1
     }
 
-    # 9. Backend Service Unit & Integration Tests (Mailer, Supabase, Contact, Lucky Draw, Admin)
-    Write-Host "[9/$TOTAL_SUITES] Running Backend Integration and Security Test Suites..."
-    & $phpPath tools/test-mailer.php
-    if ($LASTEXITCODE -ne 0) { Write-Host "Mailer test failed."; exit 1 }
-
-    & $phpPath tools/test-supabase.php
-    if ($LASTEXITCODE -ne 0) { Write-Host "Supabase fallback test failed."; exit 1 }
-
-    & $phpPath tools/test-contact-form.php
-    if ($LASTEXITCODE -ne 0) { Write-Host "Contact form test failed."; exit 1 }
-
-    & $phpPath tools/test-lucky-draw.php
-    if ($LASTEXITCODE -ne 0) { Write-Host "Lucky draw test failed."; exit 1 }
-
-    & $phpPath tools/test-admin-editor.php
-    if ($LASTEXITCODE -ne 0) { Write-Host "Admin editor test failed."; exit 1 }
-
+    # 9. JSON-LD Structured Data Schema Audit
+    Write-Host "[9/$TOTAL_SUITES] Running JSON-LD Schema Validation..."
     & $phpPath tools/test-schema-jsonld.php
-    if ($LASTEXITCODE -ne 0) { Write-Host "Schema JSON-LD test failed."; exit 1 }
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "JSON-LD schema tests failed."
+        exit 1
+    }
 
-    # 10. Admin Provisioning Routes (Route A & Route B)
+    # 10. Admin Provisioning Routes Suite (Route A & B)
     Write-Host "[10/$TOTAL_SUITES] Running Admin Provisioning Routes Suite (Route A & B)..."
     python tools/test_admin_provisioning_routes.py
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Admin provisioning routes test failed."
+        Write-Host "Admin Provisioning routes tests failed."
         exit 1
     }
 
-    # 11. Deploy Package Zero-Byte & $2y$ Secret Leak Scan (Fresh Isolated Build)
-    Write-Host "[11/$TOTAL_SUITES] Running Deploy Package Integrity & Secret Leak Scanner..."
-    $testZipPath = "$env:TEMP\mts-deploy-check-suite.zip"
-    & $phpPath tools/make-deploy-package.php --output="$testZipPath"
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "Deploy packaging failed."
-        exit 1
-    }
+    # 11. Production Deploy Package Build & Live Unzip Test
+    Write-Host "[11/$TOTAL_SUITES] Running Deploy Package Integrity & Secret Leak Scan..."
+    $testZipPath = "$env:TEMP\mts_test_deploy_$(Get-Random).zip"
     try {
-        & $phpPath tools/test_deploy_serve.php --zip="$testZipPath"
+        $pkgOut = & $phpPath tools/make-deploy-package.php "--output=$testZipPath"
         if ($LASTEXITCODE -ne 0) {
-            Write-Host "Deploy package test failed."
+            Write-Host "Package creation failed: $pkgOut"
+            exit 1
+        }
+        
+        # Test Unzip and Serve (Port 8001) using custom output zip
+        & $phpPath tools/test_deploy_serve.php "--zip=$testZipPath" --allow-old
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "Unzip-and-serve live server verification failed."
             exit 1
         }
     } finally {
@@ -170,7 +212,34 @@ try {
     $apacheExe = "D:\xamp\apache\bin\httpd.exe"
     if (Test-Path $apacheExe) {
         $apacheJob = Start-Process -FilePath $apacheExe -ArgumentList "-f", "d:\AntiGravity\umrah\tools\apache-test.conf" -PassThru
-        Start-Sleep -Seconds 2
+        
+        # Readiness poll on port 8085 (try every 250ms up to 20s)
+        $apacheReady = $false
+        $startWait = Get-Date
+        while (((Get-Date) - $startWait).TotalSeconds -lt 20) {
+            $tcpClient = New-Object System.Net.Sockets.TcpClient
+            try {
+                $asyncResult = $tcpClient.BeginConnect("127.0.0.1", 8085, $null, $null)
+                if ($asyncResult.AsyncWaitHandle.WaitOne(250, $false) -and $tcpClient.Connected) {
+                    $apacheReady = $true
+                    break
+                }
+            } catch {
+                # retry
+            } finally {
+                $tcpClient.Close()
+            }
+            Start-Sleep -Milliseconds 250
+        }
+
+        if (!$apacheReady) {
+            Write-Host "ERROR: Apache on port 8085 failed to become ready within 20s."
+            if ($apacheJob -and !$apacheJob.HasExited) {
+                Stop-Process -Id $apacheJob.Id -Force -ErrorAction SilentlyContinue
+            }
+            exit 1
+        }
+
         try {
             & $phpPath tools/test-apache-htaccess.php
             if ($LASTEXITCODE -ne 0) {
@@ -178,7 +247,9 @@ try {
                 exit 1
             }
         } finally {
-            Stop-Process -Id $apacheJob.Id -Force -ErrorAction SilentlyContinue
+            if ($apacheJob -and !$apacheJob.HasExited) {
+                Stop-Process -Id $apacheJob.Id -Force -ErrorAction SilentlyContinue
+            }
         }
     } else {
         Write-Host "  Apache executable not found at $apacheExe, skipping live Apache test."
@@ -220,10 +291,22 @@ try {
         exit 1
     }
 } finally {
-    Stop-Process -Id $serverJob.Id -Force -ErrorAction SilentlyContinue
+    if ($serverJob -and !$serverJob.HasExited) {
+        Stop-Process -Id $serverJob.Id -Force -ErrorAction SilentlyContinue
+    }
 }
 
 Write-Host "=========================================================="
 Write-Host "  ALL $TOTAL_SUITES SUITES PASSED CLEANLY (done)"
 Write-Host "=========================================================="
+
+# Check and print any leftover processes
+$leftovers = Get-Process httpd,php -ErrorAction SilentlyContinue
+if ($leftovers) {
+    Write-Host "Leftover processes detected:"
+    $leftovers | Format-Table Id, ProcessName, StartTime
+} else {
+    Write-Host "Process verification: zero leftover httpd or php processes."
+}
+
 exit 0

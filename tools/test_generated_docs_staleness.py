@@ -63,7 +63,7 @@ def compute_docs_index_hash(root_dir):
     h = hashlib.sha256()
     docs_dir = os.path.join(root_dir, 'docs')
     for p in sorted(glob.glob(os.path.join(docs_dir, '*.md'))):
-        if os.path.basename(p) not in ('README.md', 'content-audit.md'):
+        if os.path.basename(p) not in ('README.md', 'content-audit.md', 'repetition-report.md'):
             with open(p, 'rb') as f:
                 h.update(f.read())
     for p in [os.path.join(root_dir, 'tools/run-checks.ps1'), os.path.join(root_dir, 'tools/prelaunch-gate.php')]:

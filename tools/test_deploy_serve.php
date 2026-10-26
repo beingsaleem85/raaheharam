@@ -1,5 +1,18 @@
 <?php
 require_once __DIR__ . '/tool-bootstrap.php';
+
+// Register global shutdown handler to guarantee process tree cleanup
+register_shutdown_function(function() {
+    global $proc;
+    if (isset($proc) && is_resource($proc)) {
+        $st = proc_get_status($proc);
+        if (!empty($st['pid']) && strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+            exec("taskkill /F /T /PID " . (int)$st['pid'] . " 2>&1");
+        }
+        @proc_terminate($proc);
+        @proc_close($proc);
+    }
+});
 /**
  * Marvelous Travel Services — Deployment Unzip & Serve Verification Test
  * 
@@ -141,7 +154,30 @@ echo "Starting test server on 127.0.0.1:8001...\n";
 $proc = proc_open($cmd, $descriptors, $pipes, $docRoot);
 if (isset($pipes[0])) fclose($pipes[0]);
 
-usleep(800000); // 800ms for server socket to bind
+// Readiness poll on port 8001 (try every 250ms up to 20s)
+$ready = false;
+$startWait = microtime(true);
+while (microtime(true) - $startWait < 20.0) {
+    $fp = @fsockopen('127.0.0.1', 8001, $errno, $errstr, 0.25);
+    if ($fp) {
+        fclose($fp);
+        $ready = true;
+        break;
+    }
+    usleep(250000);
+}
+if (!$ready) {
+    echo "ERROR: Test server on port 8001 failed to become ready within 20 seconds.\n";
+    if (isset($proc) && is_resource($proc)) {
+        $st = proc_get_status($proc);
+        if (!empty($st['pid']) && strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+            exec("taskkill /F /T /PID " . (int)$st['pid'] . " 2>&1");
+        }
+        proc_terminate($proc);
+        proc_close($proc);
+    }
+    exit(1);
+}
 
 function getStatusCode(string $url): int {
     $ch = curl_init($url);
@@ -202,9 +238,15 @@ if ($routeExitCode !== 0) {
     echo "✓ route-test.php passed completely against unzipped deployment server!\n";
 }
 
-// Terminate test server
-proc_terminate($proc);
-proc_close($proc);
+// Terminate test server process tree
+if (isset($proc) && is_resource($proc)) {
+    $st = proc_get_status($proc);
+    if (!empty($st['pid']) && strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') {
+        exec("taskkill /F /T /PID " . (int)$st['pid'] . " 2>&1");
+    }
+    proc_terminate($proc);
+    proc_close($proc);
+}
 usleep(400000); // Allow Windows file locks to clear
 
 // Cleanup
