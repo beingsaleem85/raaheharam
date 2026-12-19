@@ -1,4 +1,6 @@
 <?php
+// Security: these utilities are command-line only. Refuse any web request.
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__ . '/tool-bootstrap.php';
 /**
  * CLI Helper to submit lucky draw entry for testing rate limits

@@ -13,6 +13,14 @@ Options +FollowSymLinks
     Header set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>
 
+# 2b. SVG hardening: uploaded/served SVGs are documents that can carry script.
+# Lock them down so they cannot run script or load anything when opened directly.
+<IfModule mod_headers.c>
+    <FilesMatch "\.svg$">
+        Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; sandbox"
+    </FilesMatch>
+</IfModule>
+
 # 3. Block Sensitive Files and Hidden Assets
 <FilesMatch "^\.">
     Require all denied

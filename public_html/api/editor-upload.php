@@ -64,14 +64,32 @@ $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mime = finfo_file($finfo, $file['tmp_name']);
 finfo_close($finfo);
 
-$allowedMimes = ['image/jpeg', 'image/png', 'image/svg+xml', 'image/webp'];
-$allowedExts = ['jpg', 'jpeg', 'png', 'svg', 'webp'];
+// The extension must match the real content type (e.g. a PNG cannot be saved as .svg,
+// and an SVG cannot be saved as .png), so the stored file is always what its name says.
+$extToMime = [
+    'jpg' => ['image/jpeg'],
+    'jpeg' => ['image/jpeg'],
+    'png' => ['image/png'],
+    'webp' => ['image/webp'],
+    'svg' => ['image/svg+xml', 'text/plain', 'text/xml', 'application/xml'],
+];
 $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
 
-if (!in_array($mime, $allowedMimes, true) || !in_array($ext, $allowedExts, true)) {
+// SVG is text, so finfo may report text/plain or text/xml for it; the sanitizer
+// below validates it as SVG (non-SVG input yields an empty string and is rejected).
+$matchesExt = isset($extToMime[$ext]) && in_array($mime, $extToMime[$ext], true);
+if (!$matchesExt) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Disallowed format. Only PNG, JPG, WebP, and SVG images allowed.']);
+    echo json_encode(['success' => false, 'message' => 'Disallowed format. Only PNG, JPG, WebP, and SVG images allowed, and the extension must match the file contents.']);
     exit;
+}
+if ($ext === 'svg') {
+    $rawSvgCheck = file_get_contents($file['tmp_name']);
+    if (stripos((string)$rawSvgCheck, '<svg') === false) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'File is not a valid SVG image.']);
+        exit;
+    }
 }
 
 $targetDir = dirname(__DIR__) . '/assets/img';
@@ -82,9 +100,14 @@ $finalName = "{$safeBaseName}_" . uniqid() . ".{$ext}";
 $targetPath = "{$targetDir}/{$finalName}";
 
 // SVG Sanitization
-if ($ext === 'svg' || $mime === 'image/svg+xml') {
+if ($ext === 'svg') {
     $rawSvg = file_get_contents($file['tmp_name']);
     $cleanSvg = ContentRepository::sanitizeSvg($rawSvg);
+    if ($cleanSvg === '') {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'SVG could not be parsed safely and was rejected.']);
+        exit;
+    }
     file_put_contents($targetPath, $cleanSvg);
 } else {
     // GD Resize / Optimization for raster images

@@ -247,9 +247,19 @@ class Router {
         header('Content-Type: application/json; charset=utf-8');
         header('X-Content-Type-Options: nosniff');
         
-        $origin = $_SERVER['HTTP_ORIGIN'] ?? '*';
-        $allowed = Config::get('security.allowed_origins', ['*']);
-        if (in_array('*', $allowed) || in_array($origin, $allowed)) {
+        // CORS: never reflect an arbitrary Origin. A wildcard config sends a literal '*';
+        // otherwise only exact-match origins from the allowlist are echoed back.
+        $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+        $allowed = Config::get('security.allowed_origins', []);
+        if (!is_array($allowed)) {
+            $allowed = [];
+        }
+        if (in_array('*', $allowed, true)) {
+            header('Access-Control-Allow-Origin: *');
+            header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+            header('Access-Control-Allow-Headers: Content-Type, Authorization, X-CSRF-Token');
+        } elseif ($origin !== '' && in_array($origin, $allowed, true)) {
+            header('Vary: Origin');
             header("Access-Control-Allow-Origin: {$origin}");
             header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
             header('Access-Control-Allow-Headers: Content-Type, Authorization, X-CSRF-Token');

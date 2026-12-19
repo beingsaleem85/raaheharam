@@ -311,14 +311,9 @@ class ContentRepository {
                                 continue;
                             }
 
-                            if ($attrName === 'href') {
-                                $valLower = strtolower(trim($attrVal));
-                                if (str_starts_with($valLower, 'javascript:') || 
-                                    str_starts_with($valLower, 'data:') || 
-                                    str_starts_with($valLower, 'vbscript:')) {
-                                    $attrsToRemove[] = $attr->name;
-                                    continue;
-                                }
+                            if ($attrName === 'href' && !Validators::isSafeUrl($attrVal)) {
+                                $attrsToRemove[] = $attr->name;
+                                continue;
                             }
                         }
                         foreach ($attrsToRemove as $an) {
@@ -344,11 +339,84 @@ class ContentRepository {
      * SVG Sanitizer stripping embedded scripts and event handlers
      */
     public static function sanitizeSvg(string $svg): string {
-        $svg = preg_replace('/<script\b[^>]*>(.*?)<\/script>/is', '', $svg);
-        $svg = preg_replace('/<!--(.*?)-->/s', '', $svg);
-        $svg = preg_replace('/\s+on[a-z]+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $svg);
-        $svg = preg_replace('/(href|xlink:href)\s*=\s*("|\')\s*javascript:[^"\']*("|\')/i', '', $svg);
-        return $svg;
+        // Allowlist of SVG elements. Anything else (script, foreignObject, iframe,
+        // embed, object, style, animate*, set, use, ...) is removed with its content.
+        $allowedTags = [
+            'svg', 'g', 'path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon',
+            'text', 'tspan', 'defs', 'lineargradient', 'radialgradient', 'stop', 'pattern',
+            'clippath', 'mask', 'title', 'desc', 'symbol', 'filter', 'fegaussianblur',
+            'feoffset', 'feblend', 'fecolormatrix', 'femerge', 'femergenode', 'feflood',
+            'fecomposite', 'fetile', 'feturbulence'
+        ];
+        $allowedAttrs = [
+            'id', 'class', 'd', 'x', 'y', 'x1', 'x2', 'y1', 'y2', 'cx', 'cy', 'r', 'rx', 'ry',
+            'width', 'height', 'viewbox', 'preserveaspectratio', 'points', 'transform', 'fill',
+            'fill-opacity', 'fill-rule', 'stroke', 'stroke-width', 'stroke-linecap',
+            'stroke-linejoin', 'stroke-opacity', 'stroke-dasharray', 'opacity', 'offset',
+            'stop-color', 'stop-opacity', 'gradientunits', 'gradienttransform', 'patternunits',
+            'patterntransform', 'clip-path', 'clippathunits', 'mask', 'filter', 'font-family',
+            'font-size', 'font-weight', 'text-anchor', 'dx', 'dy', 'dominant-baseline',
+            'xmlns', 'version', 'role', 'aria-label', 'aria-hidden', 'focusable', 'in', 'in2',
+            'result', 'stddeviation', 'values', 'mode', 'operator', 'k1', 'k2', 'k3', 'k4',
+            'flood-color', 'flood-opacity', 'type', 'baseprofile', 'href', 'xlink:href'
+        ];
+
+        $prev = libxml_use_internal_errors(true);
+        $dom = new DOMDocument('1.0', 'UTF-8');
+        $dom->preserveWhiteSpace = false;
+        // LIBXML_NONET blocks network fetches; no DTD/entity expansion is enabled.
+        $loaded = $dom->loadXML($svg, LIBXML_NONET);
+        libxml_clear_errors();
+        libxml_use_internal_errors($prev);
+        if (!$loaded || !$dom->documentElement || strtolower($dom->documentElement->localName) !== 'svg') {
+            return '';
+        }
+
+        // Attribute filter, applied to the root <svg> and every descendant element.
+        $filterAttrs = function (DOMElement $el) use ($allowedAttrs) {
+            $toRemove = [];
+            foreach ($el->attributes as $attr) {
+                $name = strtolower($attr->name);
+                $isNamespaceDecl = ($name === 'xmlns' || str_starts_with($name, 'xmlns:'));
+                $isHref = ($name === 'href' || $name === 'xlink:href');
+                // Links inside an SVG logo may only point to fragments (#id).
+                $unsafeHref = $isHref && !str_starts_with(ltrim($attr->value), '#');
+                if ((!$isNamespaceDecl && !in_array($name, $allowedAttrs, true))
+                    || str_starts_with($name, 'on')
+                    || $unsafeHref) {
+                    $toRemove[] = $attr;
+                }
+            }
+            foreach ($toRemove as $attr) {
+                $el->removeAttributeNode($attr);
+            }
+        };
+
+        $walk = function (DOMNode $node) use (&$walk, $allowedTags, $filterAttrs) {
+            $children = [];
+            foreach ($node->childNodes as $child) {
+                $children[] = $child;
+            }
+            foreach ($children as $child) {
+                if ($child->nodeType === XML_ELEMENT_NODE) {
+                    $tag = strtolower($child->localName ?? $child->nodeName);
+                    if (!in_array($tag, $allowedTags, true)) {
+                        $node->removeChild($child);
+                        continue;
+                    }
+                    $filterAttrs($child);
+                    $walk($child);
+                } elseif ($child->nodeType !== XML_TEXT_NODE && $child->nodeType !== XML_CDATA_SECTION_NODE) {
+                    // Comments, processing instructions, entity refs etc. are dropped.
+                    $node->removeChild($child);
+                }
+            }
+        };
+        $filterAttrs($dom->documentElement);
+        $walk($dom->documentElement);
+
+        $clean = $dom->saveXML($dom->documentElement);
+        return $clean === false ? '' : $clean;
     }
 
     /**
