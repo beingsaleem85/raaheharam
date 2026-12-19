@@ -31,7 +31,7 @@ $currentUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
         ?>
           <li>
             <a 
-              href="<?= htmlspecialchars($item['url'], ENT_QUOTES, 'UTF-8') ?>"
+              href="<?= Validators::safeHref($item['url']) ?>"
               <?= $isActive ? 'aria-current="page"' : '' ?>
             >
               <?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?>
@@ -62,7 +62,7 @@ $currentUri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
       ?>
         <li>
           <a 
-            href="<?= htmlspecialchars($item['url'], ENT_QUOTES, 'UTF-8') ?>"
+            href="<?= Validators::safeHref($item['url']) ?>"
             <?= $isActive ? 'aria-current="page"' : '' ?>
           >
             <?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?>

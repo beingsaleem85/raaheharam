@@ -108,4 +108,31 @@ class Validators {
     public static function validateMailingAddress(string $address): bool {
         return strlen(trim($address)) >= 10;
     }
+
+    /**
+     * Scheme allowlist for user/admin-supplied URLs (links, hrefs, src).
+     * Browsers ignore ASCII tabs/newlines/spaces/control chars inside a scheme
+     * ("java&#9;script:" is still javascript:), so strip them before checking.
+     * Relative URLs and fragments are allowed; any other scheme is rejected.
+     */
+    public static function isSafeUrl(string $url): bool {
+        $normalized = strtolower((string) preg_replace('/[\x00-\x20\x7F]+/', '', $url));
+        if ($normalized === '') {
+            return false;
+        }
+        // Anything with a colon before the first '/' or '?' is treated as a scheme,
+        // so malformed schemes such as "java&#9;script:" are rejected rather than assumed relative.
+        if (preg_match('/^([^\/?]*):/', $normalized, $m)) {
+            return in_array($m[1], ['http', 'https', 'mailto', 'tel'], true);
+        }
+        return true; // relative path, fragment, or protocol-relative URL
+    }
+
+    /**
+     * Escaped href value: unsafe schemes are replaced with '#'.
+     */
+    public static function safeHref(string $url): string {
+        $clean = self::isSafeUrl($url) ? $url : '#';
+        return htmlspecialchars($clean, ENT_QUOTES, 'UTF-8');
+    }
 }

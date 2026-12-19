@@ -79,9 +79,11 @@ class Config {
         if (!empty($configured) && !str_contains($configured, 'localhost') && !str_contains($configured, '127.0.0.1')) {
             return rtrim($configured, '/');
         }
-        if (!empty($_SERVER['HTTP_HOST'])) {
+        // Host is client-controlled: only use it when it is a plain hostname[:port].
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        if ($host !== '' && preg_match('/^[a-z0-9.-]+(:\d{1,5})?$/i', $host)) {
             $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-            return $scheme . '://' . $_SERVER['HTTP_HOST'];
+            return $scheme . '://' . $host;
         }
         return rtrim($configured ?: 'https://marveloustravelservices.com', '/');
     }

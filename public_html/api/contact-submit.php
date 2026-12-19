@@ -74,6 +74,13 @@ if (!empty($phone) && !Validators::validatePhone($phone)) {
 
 if (empty($message) || strlen($message) < 10) {
     $errors['message'] = 'Message must be at least 10 characters in length.';
+} elseif (strlen($message) > 5000) {
+    $errors['message'] = 'Message must be 5000 characters or fewer.';
+}
+
+// Bound free-text fields so the stored record and notification email stay sane.
+if (strlen($service) > 120) {
+    $service = substr($service, 0, 120);
 }
 
 if (!empty($errors)) {

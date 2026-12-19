@@ -1,4 +1,6 @@
 <?php
+// Security: these utilities are command-line only. Refuse any web request.
+if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 /**
  * Marvelous Travel Services — Local Pre-Deployment Admin Hash Generator
  * 

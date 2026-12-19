@@ -53,7 +53,7 @@ $socialIcons = [
             $platformKey = strtolower(trim((string)$platform));
             $svgIcon = $socialIcons[$platformKey] ?? strtoupper(substr($platformKey, 0, 1));
           ?>
-            <a href="<?= htmlspecialchars($cleanUrl, ENT_QUOTES, 'UTF-8') ?>" class="social-circle-btn" target="_blank" rel="noopener noreferrer" aria-label="<?= ucfirst(htmlspecialchars($platform, ENT_QUOTES, 'UTF-8')) ?>">
+            <a href="<?= Validators::safeHref($cleanUrl) ?>" class="social-circle-btn" target="_blank" rel="noopener noreferrer" aria-label="<?= ucfirst(htmlspecialchars($platform, ENT_QUOTES, 'UTF-8')) ?>">
               <?= $svgIcon ?>
             </a>
           <?php endforeach; ?>
@@ -66,7 +66,7 @@ $socialIcons = [
         <ul class="footer-links-list">
           <?php foreach ($footerLinks as $link): ?>
             <li>
-              <a href="<?= htmlspecialchars($link['url'], ENT_QUOTES, 'UTF-8') ?>">
+              <a href="<?= Validators::safeHref($link['url']) ?>">
                 <?= htmlspecialchars($link['title'], ENT_QUOTES, 'UTF-8') ?>
               </a>
             </li>
@@ -105,7 +105,7 @@ $socialIcons = [
               <div>
                 <p class="trust-note">Scan QR code or download for mobile.</p>
                 <?php if (!empty($appDownloadUrl) && $appDownloadUrl !== '#'): ?>
-                  <a href="<?= htmlspecialchars($appDownloadUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-app-download">
+                  <a href="<?= Validators::safeHref($appDownloadUrl) ?>" class="btn btn-app-download">
                     Download App
                   </a>
                 <?php else: ?>
@@ -117,10 +117,10 @@ $socialIcons = [
             </div>
             <div class="footer-store-row">
               <?php if (!empty($appPlayStoreUrl)): ?>
-                <a href="<?= htmlspecialchars($appPlayStoreUrl, ENT_QUOTES, 'UTF-8') ?>" class="footer-store-badge">Google Play</a>
+                <a href="<?= Validators::safeHref($appPlayStoreUrl) ?>" class="footer-store-badge">Google Play</a>
               <?php endif; ?>
               <?php if (!empty($appAppStoreUrl)): ?>
-                <a href="<?= htmlspecialchars($appAppStoreUrl, ENT_QUOTES, 'UTF-8') ?>" class="footer-store-badge">App Store</a>
+                <a href="<?= Validators::safeHref($appAppStoreUrl) ?>" class="footer-store-badge">App Store</a>
               <?php endif; ?>
             </div>
           </div>

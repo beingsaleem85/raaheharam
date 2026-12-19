@@ -10,7 +10,7 @@ if (!empty($relatedLinks) && is_array($relatedLinks)):
   </h3>
   <div class="related-links-grid">
     <?php foreach ($relatedLinks as $item): ?>
-      <a href="<?= htmlspecialchars($item['url'], ENT_QUOTES, 'UTF-8') ?>" class="related-link-card">
+      <a href="<?= Validators::safeHref($item['url']) ?>" class="related-link-card">
         <span><?= htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') ?></span>
         <span class="related-link-arrow">&rarr;</span>
       </a>

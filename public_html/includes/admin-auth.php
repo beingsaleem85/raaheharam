@@ -61,8 +61,11 @@ class AdminAuth {
             }
         }
 
-        // 3. Verify user and password hash
-        if (!$matchedUser || !password_verify($password, $matchedUser['password_hash'])) {
+        // 3. Verify user and password hash. The hash check runs even when the
+        // username is unknown, so response timing does not reveal valid usernames.
+        $hashToCheck = $matchedUser['password_hash'] ?? self::dummyHash();
+        $passwordOk = password_verify($password, (string)$hashToCheck);
+        if (!$matchedUser || !$passwordOk) {
             // Record failure
             $lockData['attempts']++;
             if ($lockData['attempts'] >= self::MAX_ATTEMPTS) {
@@ -152,6 +155,17 @@ class AdminAuth {
         $content = @file_get_contents($file);
         $data = json_decode($content, true);
         return is_array($data) ? $data : [];
+    }
+
+    /**
+     * A valid bcrypt hash of a random value, used so unknown usernames cost the same time.
+     */
+    private static function dummyHash(): string {
+        static $hash = null;
+        if ($hash === null) {
+            $hash = password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
+        }
+        return $hash;
     }
 
     private static function getLockData(string $file): array {

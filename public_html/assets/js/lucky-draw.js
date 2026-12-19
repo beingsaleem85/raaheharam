@@ -22,6 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
     previewContainer.style.display = 'none';
     fileInput.parentNode.insertBefore(previewContainer, fileInput.nextSibling);
 
+    // File names come from the user's disk and must never be injected as raw HTML.
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+
     fileInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) {
@@ -44,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         processedFile = file;
         previewContainer.style.display = 'block';
-        previewContainer.innerHTML = `<div style="padding: 0.5rem; background: #F1F5F9; border-radius: 6px; font-size: 0.9rem;"><strong>Selected PDF:</strong> ${file.name} (${(file.size / 1024).toFixed(1)} KB)</div>`;
+        previewContainer.innerHTML = `<div style="padding: 0.5rem; background: #F1F5F9; border-radius: 6px; font-size: 0.9rem;"><strong>Selected PDF:</strong> ${escapeHtml(file.name)} (${(file.size / 1024).toFixed(1)} KB)</div>`;
         return;
       }
 
@@ -83,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reader = new FileReader();
     reader.onload = (e) => {
       container.style.display = 'block';
-      let infoText = `Selected: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      let infoText = `Selected: ${escapeHtml(file.name)} (${(file.size / 1024).toFixed(1)} KB)`;
       if (wasCompressed) {
         infoText = `Auto-compressed: ${(origSize / (1024 * 1024)).toFixed(2)} MB &rarr; ${(newSize / 1024).toFixed(1)} KB (Ready for upload)`;
       }
