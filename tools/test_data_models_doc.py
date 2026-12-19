@@ -65,7 +65,8 @@ def run_tests():
     if os.path.exists(seo_map_file):
         with open(seo_map_file, 'r', encoding='utf-8') as f:
             seo_map_content = f.read()
-        seo_year_val = sc_data.get('settings', {}).get('seo_global', {}).get('seo_year', '2026')
+        settings_block = sc_data.get('settings', {})
+        seo_year_val = settings_block.get('seo_year') or settings_block.get('seo_global', {}).get('seo_year', '')
         if seo_year_val not in seo_map_content or 'seo_year' not in seo_map_content:
             errors.append(f"seo_year '{seo_year_val}' not referenced accurately in docs/seo-keyword-map.md")
 

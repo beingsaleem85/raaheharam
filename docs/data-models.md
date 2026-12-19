@@ -215,7 +215,7 @@ Stored in `site-content.json`:
     "whatsapp_number": "03XXXXXXXXX"
   },
   "seo_global": {
-    "seo_year": "2026",
+    "seo_year": "2027",
     "default_og_image": "/assets/img/hero-placeholder.svg",
     "gsc_verification": "",
     "ga4_id": ""
