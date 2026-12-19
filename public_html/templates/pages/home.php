@@ -393,6 +393,23 @@ require TEMPLATES_ROOT . '/partials/header.php';
     </div>
   </section>
 
+  <!-- Umrah Updates Banner (ui.jpg newsletter style). Links only: no subscribe form, since there is no backend for one. -->
+  <section class="section">
+    <div class="container">
+      <div class="updates-box">
+        <div class="updates-box-content">
+          <span class="badge-tagline">STAY INFORMED</span>
+          <h2 class="updates-box-title">Umrah Updates &amp; Lucky Draw News</h2>
+          <p class="updates-box-text">Package details, visa updates and lucky draw announcements, shared directly on WhatsApp.</p>
+        </div>
+        <div class="updates-box-actions">
+          <a href="https://wa.me/<?= htmlspecialchars(preg_replace('/\D/', '', (string)($settings['whatsapp_number'] ?? '')), ENT_QUOTES, 'UTF-8') ?>" class="btn btn-accent btn-lg" target="_blank" rel="noopener noreferrer">Chat on WhatsApp &rarr;</a>
+          <a href="/umrah-package-lucky-draw" class="btn btn-outline btn-lg">Lucky Draw (Rs. 500)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Final CTA -->
   <section class="section">
     <div class="container">
