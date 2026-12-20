@@ -62,6 +62,22 @@ create index if not exists contact_messages_created_idx on public.contact_messag
 alter table public.lucky_draw_entries enable row level security;
 alter table public.contact_messages   enable row level security;
 
+-- ---------------------------------------------------------------------------
+-- Admin users (editor login). Created by tools/create-admin.php run locally with
+-- the Supabase keys set. Passwords are stored as bcrypt hashes only.
+-- ---------------------------------------------------------------------------
+create table if not exists public.admin_users (
+  id            uuid primary key default gen_random_uuid(),
+  username      text not null unique,
+  email         text not null default '',
+  password_hash text not null,
+  role          text not null default 'super_admin',
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz
+);
+
+alter table public.admin_users enable row level security;
+
 -- Optional: a verification query after running the script
 -- select table_name from information_schema.tables where table_schema = 'public'
---   and table_name in ('lucky_draw_entries', 'contact_messages');
+--   and table_name in ('lucky_draw_entries', 'contact_messages', 'admin_users');

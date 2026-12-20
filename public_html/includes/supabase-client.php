@@ -63,6 +63,27 @@ class SupabaseClient {
     }
 
     /**
+     * Update the rows where $column equals $value (PATCH). Only used when Supabase is configured.
+     */
+    public static function update(string $table, string $column, string $value, array $data): array {
+        self::init();
+        if (!self::isConfigured()) {
+            return ['success' => false, 'error' => 'Supabase is not configured.'];
+        }
+        try {
+            $path = "/rest/v1/{$table}?" . http_build_query([$column => "eq.{$value}"]);
+            $response = self::request('PATCH', $path, $data, ['Prefer: return=representation']);
+            if ($response['status'] >= 200 && $response['status'] < 300) {
+                return ['success' => true];
+            }
+            self::logWarning("Supabase update to '{$table}' returned HTTP {$response['status']}");
+        } catch (\Throwable $e) {
+            self::logWarning("Supabase update exception: " . $e->getMessage());
+        }
+        return ['success' => false, 'error' => 'Supabase update failed.'];
+    }
+
+    /**
      * Select records with basic filtering
      */
     public static function select(string $table, array $params = []): array {

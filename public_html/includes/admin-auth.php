@@ -120,10 +120,24 @@ class AdminAuth {
             @mkdir($dir, 0755, true);
         }
         $file = "{$dir}/admin_users.json";
+        $table = Config::get('supabase.tables.admin_users', 'admin_users');
 
         $users = self::getUsers();
         foreach ($users as $k => $u) {
             if (strcasecmp($u['username'], $username) === 0) {
+                if (SupabaseClient::isConfigured()) {
+                    $patch = [
+                        'email' => trim($email),
+                        'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+                        'role' => $role,
+                        'updated_at' => date('c'),
+                    ];
+                    $res = SupabaseClient::update($table, 'username', (string)$u['username'], $patch);
+                    if (empty($res['success'])) {
+                        return ['success' => false, 'message' => 'Could not update the admin user in Supabase.'];
+                    }
+                    return ['success' => true, 'action' => 'updated', 'user' => array_merge($u, $patch)];
+                }
                 // Update existing user
                 $users[$k]['email'] = $email;
                 $users[$k]['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
@@ -136,13 +150,21 @@ class AdminAuth {
 
         // Create new user
         $newUser = [
-            'id' => uniqid('usr_', true),
             'username' => trim($username),
             'email' => trim($email),
             'password_hash' => password_hash($password, PASSWORD_DEFAULT),
             'role' => $role,
             'created_at' => date('c')
         ];
+        if (SupabaseClient::isConfigured()) {
+            // Supabase generates the uuid id itself.
+            $res = SupabaseClient::insert($table, $newUser);
+            if (empty($res['success'])) {
+                return ['success' => false, 'message' => 'Could not create the admin user in Supabase.'];
+            }
+            return ['success' => true, 'action' => 'created', 'user' => $res['data'] ?? $newUser];
+        }
+        $newUser['id'] = uniqid('usr_', true);
         $users[] = $newUser;
         file_put_contents($file, json_encode($users, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
@@ -150,6 +172,13 @@ class AdminAuth {
     }
 
     public static function getUsers(): array {
+        // Supabase is the source of truth when configured (needed on Vercel, where local files are read-only).
+        if (SupabaseClient::isConfigured()) {
+            $table = Config::get('supabase.tables.admin_users', 'admin_users');
+            $res = SupabaseClient::select($table, ['select' => '*', 'limit' => 100]);
+            return is_array($res['data'] ?? null) ? $res['data'] : [];
+        }
+
         $file = STORAGE_ROOT . '/data/admin_users.json';
         if (!file_exists($file)) return [];
         $content = @file_get_contents($file);
