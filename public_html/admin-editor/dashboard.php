@@ -452,7 +452,25 @@ $mediaList = ContentRepository::getMediaList();
                 </div>
               </div>
 
-              <button type="button" id="btn-save-page" class="btn btn-primary">Save Page to Draft</button>
+              <div class="page-preview-box" style="margin-top: 1.5rem;">
+                <div class="serp-toggle-bar" style="margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+                  <strong style="margin-right: 0.5rem;">Live preview</strong>
+                  <button type="button" class="serp-toggle-btn preview-device active" data-width="100%">Desktop</button>
+                  <button type="button" class="serp-toggle-btn preview-device" data-width="768px">Tablet</button>
+                  <button type="button" class="serp-toggle-btn preview-device" data-width="375px">Mobile</button>
+                  <button type="button" id="btn-preview-refresh" class="serp-toggle-btn">Refresh</button>
+                </div>
+                <p class="trust-note" style="margin: 0 0 0.5rem 0;">Shows the live page. Save to draft and publish to see your changes here.</p>
+                <div style="display: flex; justify-content: center; background: #f1f5f9; border-radius: 8px; padding: 0.75rem;">
+                  <iframe id="page-preview-frame" title="Page preview" style="width: 100%; height: 520px; max-width: 100%; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px;"></iframe>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <button type="button" id="btn-save-page" class="btn btn-primary">Save Page to Draft</button>
+                <span id="autosave-status" class="trust-note" aria-live="polite"></span>
+                <span class="trust-note">Ctrl+Z undo &middot; Ctrl+Y redo</span>
+              </div>
             </form>
           </div>
         </section>
@@ -1415,9 +1433,8 @@ $mediaList = ContentRepository::getMediaList();
     syncGuideForm();
 
     // Save Page Draft
-    document.getElementById('btn-save-page').addEventListener('click', async () => {
-      const pageKey = pSelect.value;
-      const data = {
+    function pageFormData() {
+      return {
         title: pTitle.value,
         h1: document.getElementById('p_h1').value,
         seo: {
@@ -1425,8 +1442,144 @@ $mediaList = ContentRepository::getMediaList();
           primary_keyword: pKw.value
         }
       };
-      await sendSave('pages', pageKey, data);
+    }
+
+    document.getElementById('btn-save-page').addEventListener('click', async () => {
+      await sendSave('pages', pSelect.value, pageFormData());
     });
+
+    // ---- Core page: live preview, device toggle, autosave, undo/redo ----
+    const pageForm = document.getElementById('form-edit-page');
+    const previewFrame = document.getElementById('page-preview-frame');
+    const autosaveStatus = document.getElementById('autosave-status');
+
+    function pagePreviewPath(key) {
+      return key === 'home' ? '/' : '/' + key;
+    }
+
+    function refreshPagePreview() {
+      // Query string busts the browser cache so the frame shows the newest published page.
+      previewFrame.src = pagePreviewPath(pSelect.value) + '?_preview=' + Date.now();
+    }
+
+    document.querySelectorAll('.preview-device').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preview-device').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        previewFrame.style.width = btn.dataset.width;
+      });
+    });
+    document.getElementById('btn-preview-refresh').addEventListener('click', refreshPagePreview);
+    pSelect.addEventListener('change', refreshPagePreview);
+    refreshPagePreview();
+
+    // Autosave: saves to DRAFT only (never publishes), 30 s after the last edit.
+    // The data and page key are captured at edit time, so switching pages cannot send them to the wrong page.
+    let pendingSave = null;
+    let autosaveTimer = null;
+
+    function markPageDirty() {
+      pendingSave = { key: pSelect.value, data: pageFormData() };
+      clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(autosavePage, 30000);
+    }
+
+    async function autosavePage() {
+      if (!pendingSave) return;
+      const job = pendingSave;
+      pendingSave = null;
+      const ok = await sendSave('pages', job.key, job.data, null, null, true);
+      if (ok) {
+        autosaveStatus.textContent = 'Draft auto-saved at ' + new Date().toLocaleTimeString();
+      } else {
+        autosaveStatus.textContent = 'Auto-save failed. Click Save Page to Draft.';
+        pendingSave = job;
+      }
+    }
+
+    // Undo/redo: snapshots of the four text fields, taken 400 ms after the last keystroke.
+    const undoStack = [];
+    const redoStack = [];
+    let lastSnapshot = null;
+    let snapshotTimer = null;
+
+    function currentPageSnapshot() {
+      return JSON.stringify([pTitle.value, document.getElementById('p_h1').value, pMeta.value, pKw.value]);
+    }
+
+    function resetPageHistory() {
+      // Drop any pending snapshot from the previous page so it cannot land in this page's history.
+      clearTimeout(snapshotTimer);
+      undoStack.length = 0;
+      redoStack.length = 0;
+      lastSnapshot = currentPageSnapshot();
+    }
+
+    function recordPageSnapshot() {
+      const snap = currentPageSnapshot();
+      if (snap === lastSnapshot) return;
+      if (lastSnapshot !== null) {
+        undoStack.push(lastSnapshot);
+        if (undoStack.length > 100) undoStack.shift();
+      }
+      redoStack.length = 0;
+      lastSnapshot = snap;
+    }
+
+    function applyPageSnapshot(snap) {
+      const [t, h, m, k] = JSON.parse(snap);
+      pTitle.value = t;
+      document.getElementById('p_h1').value = h;
+      pMeta.value = m;
+      pKw.value = k;
+      updateCharCounter(pTitle, document.getElementById('p_title_cnt'), 40, 60);
+      updateCharCounter(pMeta, document.getElementById('p_meta_cnt'), 120, 155);
+      updateSerpPreview('p', pTitle.value, pMeta.value, pSelect.value === 'home' ? '' : pSelect.value);
+      checkCannibalForPage();
+      lastSnapshot = snap;
+      markPageDirty();
+    }
+
+    function flushPageSnapshot() {
+      clearTimeout(snapshotTimer);
+      recordPageSnapshot();
+    }
+
+    function undoPageEdit() {
+      flushPageSnapshot();
+      if (!undoStack.length) return;
+      redoStack.push(lastSnapshot);
+      applyPageSnapshot(undoStack.pop());
+    }
+
+    function redoPageEdit() {
+      flushPageSnapshot();
+      if (!redoStack.length) return;
+      undoStack.push(lastSnapshot);
+      applyPageSnapshot(redoStack.pop());
+    }
+
+    pageForm.addEventListener('input', () => {
+      markPageDirty();
+      clearTimeout(snapshotTimer);
+      snapshotTimer = setTimeout(recordPageSnapshot, 400);
+    });
+
+    pageForm.addEventListener('keydown', (e) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (!mod) return;
+      const key = e.key.toLowerCase();
+      if (key === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        undoPageEdit();
+      } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+        e.preventDefault();
+        redoPageEdit();
+      }
+    });
+
+    pSelect.addEventListener('change', resetPageHistory);
+    resetPageHistory();
 
     // Save Service Draft
     document.getElementById('btn-save-service').addEventListener('click', async () => {
@@ -1670,7 +1823,8 @@ $mediaList = ContentRepository::getMediaList();
     }
 
     // Standard Save API Sender
-    async function sendSave(type, slug, data, bodyHtml = null, oldSlug = null) {
+    // silent: no alert popups (used by autosave). Resolves true when the draft was saved.
+    async function sendSave(type, slug, data, bodyHtml = null, oldSlug = null, silent = false) {
       const csrf = document.getElementById('admin_csrf_token').value;
       const fd = new FormData();
       fd.append('csrf_token', csrf);
@@ -1685,15 +1839,17 @@ $mediaList = ContentRepository::getMediaList();
         const resp = await fetch('/api/editor-save.php', { method: 'POST', body: fd });
         const res = await resp.json();
         if (res.success) {
-          alert('✓ ' + res.message);
+          if (!silent) alert('✓ ' + res.message);
           document.getElementById('draft-status-badge').style.display = 'inline-block';
           document.getElementById('draft-banner').style.display = 'flex';
           document.getElementById('btn-publish-all').disabled = false;
-        } else {
-          alert('Error: ' + res.message);
+          return true;
         }
+        if (!silent) alert('Error: ' + res.message);
+        return false;
       } catch (e) {
-        alert('Network error saving draft.');
+        if (!silent) alert('Network error saving draft.');
+        return false;
       }
     }
 
