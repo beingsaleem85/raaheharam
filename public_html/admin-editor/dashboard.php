@@ -20,6 +20,15 @@ $settings = $content['settings'] ?? [];
 $pages = $content['pages'] ?? [];
 $services = $content['services'] ?? [];
 $guides = $content['guides'] ?? [];
+// Body HTML is read here on the server. storage/ is blocked from the web (Apache and Vercel),
+// so the browser must never fetch these files itself.
+$bodies = ['services' => [], 'guides' => []];
+foreach ($services as $svc) {
+    if (!empty($svc['slug'])) $bodies['services'][$svc['slug']] = ContentRepository::getBody('services', $svc['slug'], false);
+}
+foreach ($guides as $gd) {
+    if (!empty($gd['slug'])) $bodies['guides'][$gd['slug']] = ContentRepository::getBody('guides', $gd['slug'], false);
+}
 $faqs = $content['pages']['faqs']['faq_list'] ?? [];
 $signoffs = $content['review_signoff'] ?? [];
 $redirects = ContentRepository::getRedirects();
@@ -394,7 +403,7 @@ $mediaList = ContentRepository::getMediaList();
                 <div>
                   <div class="form-group">
                     <label class="form-label">
-                      <span>Page Title (<title>)</span>
+                      <span>Page Title (&lt;title&gt;)</span>
                       <span id="p_title_cnt" class="char-counter optimal">0 / 60</span>
                     </label>
                     <input type="text" id="p_title" class="form-control" value="<?= htmlspecialchars($pages['home']['title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
@@ -1175,6 +1184,7 @@ $mediaList = ContentRepository::getMediaList();
     const allPages = <?= json_encode($pages) ?>;
     const allServices = <?= json_encode($services) ?>;
     const allGuides = <?= json_encode($guides) ?>;
+    const allBodies = <?= json_encode($bodies, JSON_HEX_TAG | JSON_HEX_AMP) ?>;
 
     // Tab Switching
     const tabLinks = document.querySelectorAll('.nav-tab-link');
@@ -1332,12 +1342,7 @@ $mediaList = ContentRepository::getMediaList();
       updateSerpPreview('s', sTitle.value, sMeta.value, 'services/' + slug);
 
       // Fetch body HTML
-      try {
-        const resp = await fetch(`/storage/content/bodies/services/${slug}.html?v=${Date.now()}`);
-        if (resp.ok) {
-          document.getElementById('s_body').value = await resp.text();
-        }
-      } catch(e) {}
+      document.getElementById('s_body').value = allBodies.services[slug] ?? '';
       checkCannibalForService();
     }
 
@@ -1391,12 +1396,7 @@ $mediaList = ContentRepository::getMediaList();
       updateCharCounter(gMeta, document.getElementById('g_meta_cnt'), 120, 155);
       updateSerpPreview('g', gTitle.value, gMeta.value, 'guides/' + slug);
 
-      try {
-        const resp = await fetch(`/storage/content/bodies/guides/${slug}.html?v=${Date.now()}`);
-        if (resp.ok) {
-          document.getElementById('g_body').value = await resp.text();
-        }
-      } catch(e) {}
+      document.getElementById('g_body').value = allBodies.guides[slug] ?? '';
       checkCannibalForGuide();
     }
 
