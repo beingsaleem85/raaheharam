@@ -64,5 +64,8 @@ try:
 finally:
     with open(target_file, 'w', encoding='utf-8') as f:
         f.write(orig)
+    # The failing audit runs above rewrite docs/content-audit.md with broken-state
+    # output. Regenerate it from the restored bodies so the docs match the source again.
+    subprocess.run([php_bin, "tools/content-audit.php"], cwd=workspace, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
 print("PASS: All content audit negative test assertions passed cleanly.")

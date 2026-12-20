@@ -31,7 +31,11 @@ class Router {
             exit;
         }
 
-        // 3. Sitemap & Robots
+        // 3. Sitemap, Robots & Web App Manifest
+        if ($uri === '/manifest.webmanifest') {
+            self::renderManifest();
+            exit;
+        }
         if ($uri === '/sitemap.xml') {
             self::renderSitemap();
             exit;
@@ -226,6 +230,44 @@ class Router {
 
         echo '</urlset>';
         exit;
+    }
+
+    /**
+     * Web app manifest built from settings, so a brand or logo change updates the PWA too.
+     */
+    private static function renderManifest(): void {
+        header('Content-Type: application/manifest+json; charset=utf-8');
+        $settings = ContentRepository::getSettings();
+        $version = rawurlencode((string)($settings['assets_version'] ?? ''));
+        $withVersion = static function (string $path) use ($version): string {
+            if ($path === '') return '';
+            return $version !== '' ? $path . '?v=' . $version : $path;
+        };
+        $logo = $withVersion((string)($settings['logo_header'] ?? ''));
+        $favicon = $withVersion((string)($settings['favicon'] ?? ''));
+
+        $manifest = [
+            'name' => $settings['site_name'] ?? '',
+            'short_name' => $settings['short_name'] ?? '',
+            'description' => $settings['tagline'] ?? '',
+            'start_url' => '/',
+            'scope' => '/',
+            'display' => 'standalone',
+            'orientation' => 'portrait-primary',
+            'background_color' => $settings['background_color'] ?? '#FFFFFF',
+            'theme_color' => $settings['theme_color'] ?? '#061D2F',
+            'icons' => array_values(array_filter([
+                $favicon !== '' ? ['src' => $favicon, 'sizes' => 'any', 'type' => 'image/svg+xml', 'purpose' => 'any maskable'] : null,
+                $logo !== '' ? ['src' => $logo, 'sizes' => '192x192', 'type' => 'image/svg+xml', 'purpose' => 'any'] : null,
+                $logo !== '' ? ['src' => $logo, 'sizes' => '512x512', 'type' => 'image/svg+xml', 'purpose' => 'any'] : null,
+            ])),
+            'shortcuts' => [
+                ['name' => 'Umrah Packages', 'url' => '/services/umrah-packages', 'description' => 'Browse economy to 5-star Umrah packages'],
+                ['name' => 'Lucky Draw', 'url' => '/umrah-package-lucky-draw', 'description' => 'Enter the Umrah package lucky draw'],
+                ['name' => 'Contact Us', 'url' => '/contact', 'description' => 'Reach our pilgrimage consultants'],
+            ],
+        ];
+        echo json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 
     private static function renderRobots(): void {
