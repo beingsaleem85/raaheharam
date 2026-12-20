@@ -186,14 +186,14 @@ require TEMPLATES_ROOT . '/partials/header.php';
             <div class="hero-actions">
               <!-- Bank Information Rows -->
               <div class="bank-info-col">
-                <div><strong>Bank Name:</strong> <span id="bank-name-val"><?= htmlspecialchars($pageData['bank_name'] ?? 'Meezan Bank Limited', ENT_QUOTES, 'UTF-8') ?></span></div>
+                <div><strong>Bank Name:</strong> <span id="bank-name-val"><?= htmlspecialchars($pageData['bank_name'] ?? '[Bank Name]', ENT_QUOTES, 'UTF-8') ?></span></div>
                 <div><strong>Account Title:</strong> <span id="account-title-val"><?= htmlspecialchars($pageData['account_title'] ?? ($settings['site_name'] ?? ''), ENT_QUOTES, 'UTF-8') ?></span></div>
                 <div>
-                  <strong>Account Number:</strong> <span id="account-num-val"><?= htmlspecialchars($pageData['account_number'] ?? '01020304050607', ENT_QUOTES, 'UTF-8') ?></span>
+                  <strong>Account Number:</strong> <span id="account-num-val"><?= htmlspecialchars($pageData['account_number'] ?? '00000000000000', ENT_QUOTES, 'UTF-8') ?></span>
                   <button type="button" class="btn-copy" data-target="account-num-val">Copy</button>
                 </div>
                 <div>
-                  <strong>IBAN:</strong> <span id="iban-val"><?= htmlspecialchars($pageData['iban'] ?? 'PK00MEZN0001020304050607', ENT_QUOTES, 'UTF-8') ?></span>
+                  <strong>IBAN:</strong> <span id="iban-val"><?= htmlspecialchars($pageData['iban'] ?? 'PK00XXXX0000000000000000', ENT_QUOTES, 'UTF-8') ?></span>
                   <button type="button" class="btn-copy" data-target="iban-val">Copy</button>
                 </div>
               </div>
