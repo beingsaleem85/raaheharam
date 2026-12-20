@@ -31,7 +31,7 @@ if (!CSRF::validateToken($csrfToken)) {
 // 3. IP Rate Limiting (Max 5 requests per 15 minutes)
 $clientIp = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 $ipHash = md5($clientIp);
-$rateLimitFile = STORAGE_ROOT . '/tmp/rate_contact_' . $ipHash . '.json';
+$rateLimitFile = TMP_ROOT . '/rate_contact_' . $ipHash . '.json';
 $now = time();
 $window = 900; // 15 minutes
 $maxAttempts = 5;

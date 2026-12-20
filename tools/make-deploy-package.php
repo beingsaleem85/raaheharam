@@ -225,7 +225,8 @@ for ($i = 0; $i < $verifyZip->numFiles; $i++) {
     }
 
     // Ensure no JSON file exists inside public_html/
-    if (str_starts_with($entryName, 'public_html/') && str_ends_with($entryName, '.json')) {
+    // vercel.json is platform config (routes and headers), not data. It is the one allowed JSON.
+    if (str_starts_with($entryName, 'public_html/') && str_ends_with($entryName, '.json') && $entryName !== 'public_html/vercel.json') {
         $securityViolations[] = "DATA LEAK: Found JSON file inside public_html: '{$entryName}'";
     }
 

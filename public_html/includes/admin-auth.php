@@ -37,7 +37,7 @@ class AdminAuth {
 
         $clientIp = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
         $ipHash = md5($clientIp . '_' . strtolower($username));
-        $lockFile = STORAGE_ROOT . '/tmp/admin_lock_' . $ipHash . '.json';
+        $lockFile = TMP_ROOT . '/admin_lock_' . $ipHash . '.json';
         $now = time();
 
         // 1. Check brute-force lockout

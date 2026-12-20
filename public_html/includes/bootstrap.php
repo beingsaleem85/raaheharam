@@ -14,6 +14,13 @@ if (is_dir(APP_ROOT . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR . 'c
     define('STORAGE_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'storage');
 }
 
+// Vercel (and other serverless hosts) run from a read-only filesystem. Only the temp dir is writable.
+define('IS_VERCEL', getenv('VERCEL') !== false && getenv('VERCEL') !== '');
+define('TMP_ROOT', IS_VERCEL ? sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'mts' : STORAGE_ROOT . DIRECTORY_SEPARATOR . 'tmp');
+if (!is_dir(TMP_ROOT)) {
+    @mkdir(TMP_ROOT, 0755, true);
+}
+
 define('INCLUDES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'includes');
 define('TEMPLATES_ROOT', PUBLIC_ROOT . DIRECTORY_SEPARATOR . 'templates');
 
@@ -50,6 +57,35 @@ class Config {
             self::$config = require $examplePath;
         } else {
             self::$config = [];
+        }
+
+        self::applyEnvOverrides();
+    }
+
+    /**
+     * Secrets can come from environment variables (Vercel project settings), so they
+     * never need to be committed. Any variable that is set wins over the config file.
+     */
+    private static function applyEnvOverrides(): void {
+        $map = [
+            'MTS_CSRF_SECRET'         => ['security', 'csrf_secret'],
+            'MTS_SUPABASE_URL'        => ['supabase', 'url'],
+            'MTS_SUPABASE_SERVICE_KEY'=> ['supabase', 'service_key'],
+            'MTS_SMTP_HOST'           => ['smtp', 'host'],
+            'MTS_SMTP_PORT'           => ['smtp', 'port'],
+            'MTS_SMTP_ENCRYPTION'     => ['smtp', 'encryption'],
+            'MTS_SMTP_USERNAME'       => ['smtp', 'username'],
+            'MTS_SMTP_PASSWORD'       => ['smtp', 'password'],
+            'MTS_MAIL_FROM_EMAIL'     => ['mail', 'from_email'],
+            'MTS_MAIL_TO_EMAIL'       => ['mail', 'to_email'],
+            'MTS_TURNSTILE_SITE_KEY'  => ['security', 'turnstile_site_key'],
+            'MTS_TURNSTILE_SECRET_KEY'=> ['security', 'turnstile_secret_key'],
+        ];
+        foreach ($map as $envName => [$section, $key]) {
+            $value = getenv($envName);
+            if ($value !== false && $value !== '') {
+                self::$config[$section][$key] = $key === 'port' ? (int)$value : $value;
+            }
         }
     }
 
