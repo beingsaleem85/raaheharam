@@ -13,6 +13,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// 0. On Vercel the local JSON fallback cannot be written. Without Supabase an entry would be
+// accepted but never saved, so refuse the submission instead of losing it silently.
+if (IS_VERCEL && !SupabaseClient::isConfigured()) {
+    http_response_code(503);
+    echo json_encode(['success' => false, 'message' => 'Lucky draw registration is temporarily unavailable. Please contact us on WhatsApp.']);
+    exit;
+}
+
 // 1. Honeypot check
 if (!empty($_POST['website_hp'])) {
     // Silent success for automated bots
@@ -35,7 +43,7 @@ if (!CSRF::validateToken($csrfToken)) {
 // 3. Rate Limiting (Max 5 submissions per hour per IP)
 $clientIp = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 $ipHash = md5($clientIp);
-$rateLimitFile = STORAGE_ROOT . '/tmp/rate_ld_' . $ipHash . '.json';
+$rateLimitFile = TMP_ROOT . '/rate_ld_' . $ipHash . '.json';
 $now = time();
 $window = 3600; // 1 hour
 $maxAttempts = 5;
@@ -158,7 +166,7 @@ if (file_exists($dataFile)) {
 $entryCode = sprintf('UPLD-%s-%06d', $year, $seqNumber);
 
 // 7. Temporary attachment handling & zero permanent disk storage policy
-$tmpDir = STORAGE_ROOT . '/tmp';
+$tmpDir = TMP_ROOT;
 if (!is_dir($tmpDir)) {
     @mkdir($tmpDir, 0755, true);
 }
