@@ -61,24 +61,46 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 4. Copy-to-clipboard for Bank Details
+  // The async Clipboard API needs a secure context (HTTPS or localhost). Otherwise
+  // fall back to a hidden textarea with execCommand('copy').
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('Copy not supported'));
+    });
+  }
+
   document.querySelectorAll('.btn-copy').forEach(button => {
     button.addEventListener('click', () => {
       const targetId = button.getAttribute('data-target');
       const targetElem = document.getElementById(targetId);
-      if (targetElem) {
-        const textToCopy = targetElem.innerText.trim();
-        navigator.clipboard.writeText(textToCopy).then(() => {
-          const originalText = button.innerText;
-          button.innerText = 'Copied!';
-          button.classList.add('copied');
-          setTimeout(() => {
-            button.innerText = originalText;
-            button.classList.remove('copied');
-          }, 2000);
-        }).catch(err => {
-          console.warn('Clipboard write failed:', err);
-        });
-      }
+      if (!targetElem) return;
+
+      const originalText = button.dataset.label || button.innerText;
+      button.dataset.label = originalText;
+      copyText(targetElem.innerText.trim()).then(() => {
+        button.innerText = 'Copied!';
+        button.classList.add('copied');
+      }).catch(() => {
+        button.innerText = 'Copy failed';
+      }).finally(() => {
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      });
     });
   });
 

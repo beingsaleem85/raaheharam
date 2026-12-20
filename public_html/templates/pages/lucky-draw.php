@@ -213,6 +213,14 @@ require TEMPLATES_ROOT . '/partials/header.php';
           </div>
         </div>
 
+        <?php if (Turnstile::enabled()): ?>
+        <!-- Optional bot check (config security.captcha_enabled) -->
+        <div class="form-field">
+          <div class="cf-turnstile" data-sitekey="<?= htmlspecialchars(Turnstile::siteKey(), ENT_QUOTES, 'UTF-8') ?>"></div>
+          <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        </div>
+        <?php endif; ?>
+
         <!-- Submit Button -->
         <div class="form-submit-wrap">
           <button 
