@@ -66,7 +66,9 @@ return [
     // Security Settings
     'security' => [
         'csrf_secret'      => 'CHANGE_THIS_TO_A_RANDOM_LONG_STRING_FOR_HMAC_ENCRYPTION',
-        'captcha_enabled'  => false,
+        'captcha_enabled'  => false, // true turns on Cloudflare Turnstile for lucky draw (needs both keys below)
+        'turnstile_site_key'   => '', // public key, shown in the browser
+        'turnstile_secret_key' => '', // secret key, server only: never commit a real value here
         'session_lifetime' => 86400, // 24 hours
         'allowed_origins'  => ['*'], // CORS allowed origins for API
     ],

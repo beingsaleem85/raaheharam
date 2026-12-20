@@ -117,6 +117,28 @@ if (!empty($errors)) {
     exit;
 }
 
+// 5b. Optional Turnstile check (only when enabled in config)
+if (Turnstile::enabled() && !Turnstile::verify((string)($_POST['cf-turnstile-response'] ?? ''), $clientIp)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Security check failed. Please complete the verification and try again.']);
+    exit;
+}
+
+// 5c. Duplicate detection. Policy: warn (default, allow and flag), block, or allow.
+$duplicateOf = LuckyDrawDuplicates::find([
+    'cnic_or_passport' => $cnic,
+    'phone' => $phone,
+    'email' => $email,
+], LuckyDrawDuplicates::loadExisting());
+if (!empty($duplicateOf) && LuckyDrawDuplicates::policy() === 'block') {
+    http_response_code(409);
+    echo json_encode([
+        'success' => false,
+        'message' => 'An entry with this CNIC/passport, or with this phone and email, is already registered. Please contact us on WhatsApp if you need help.'
+    ]);
+    exit;
+}
+
 // Record submission attempt
 $attempts[] = $now;
 @file_put_contents($rateLimitFile, json_encode(array_values($attempts)));
@@ -161,6 +183,9 @@ try {
         'status' => 'pending',
         'ip_address' => $clientIp,
         'user_agent' => substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255),
+        // Flag for the admin team. Warn policy still accepts the entry.
+        'possible_duplicate' => !empty($duplicateOf),
+        'duplicate_of' => implode(',', $duplicateOf),
     ];
 
     // Dispatch transactional email with screenshot attached
