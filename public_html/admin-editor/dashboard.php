@@ -768,22 +768,22 @@ $mediaList = ContentRepository::getMediaList();
                   </div>
                   <div class="form-group">
                     <label class="form-label">Bank Name</label>
-                    <input type="text" id="ld_bank_name" class="form-control" value="<?= htmlspecialchars($ldSettings['bank_name'] ?? 'Meezan Bank Limited', ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="text" id="ld_bank_name" class="form-control" value="<?= htmlspecialchars($ldSettings['bank_name'] ?? '[Bank Name]', ENT_QUOTES, 'UTF-8') ?>">
                   </div>
                   <div class="form-group">
                     <label class="form-label">Account Title</label>
-                    <input type="text" id="ld_acc_title" class="form-control" value="<?= htmlspecialchars($ldSettings['account_title'] ?? 'Marvelous Travel Services', ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="text" id="ld_acc_title" class="form-control" value="<?= htmlspecialchars($ldSettings['account_title'] ?? '[Account Title / MTS]', ENT_QUOTES, 'UTF-8') ?>">
                   </div>
                 </div>
 
                 <div>
                   <div class="form-group">
                     <label class="form-label">Account Number</label>
-                    <input type="text" id="ld_acc_no" class="form-control" value="<?= htmlspecialchars($ldSettings['account_number'] ?? '0102-0103456789', ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="text" id="ld_acc_no" class="form-control" value="<?= htmlspecialchars($ldSettings['account_number'] ?? '00000000000000', ENT_QUOTES, 'UTF-8') ?>">
                   </div>
                   <div class="form-group">
                     <label class="form-label">IBAN</label>
-                    <input type="text" id="ld_iban" class="form-control" value="<?= htmlspecialchars($ldSettings['iban'] ?? 'PK00MEZN0001020103456789', ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="text" id="ld_iban" class="form-control" value="<?= htmlspecialchars($ldSettings['iban'] ?? 'PK00XXXX0000000000000000', ENT_QUOTES, 'UTF-8') ?>">
                   </div>
                   <div class="form-group">
                     <label class="form-label">QR Payment Slip Image URL</label>
